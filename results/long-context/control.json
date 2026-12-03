@@ -1,0 +1,7 @@
+{
+  "bigram_bpc": 3.6014482416390714,
+  "bigram_correct": 40,
+  "test_targets": 53760,
+  "choices": 4,
+  "questions": 192
+}

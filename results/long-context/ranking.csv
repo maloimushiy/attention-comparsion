@@ -1,0 +1,9 @@
+mode,train_context,correct,total,bigram
+full,1024,56,192,40
+sharp,1024,51,192,40
+hybrid,1024,57,192,40
+dsa,1024,53,192,40
+full,2048,52,192,40
+sharp,2048,49,192,40
+hybrid,2048,50,192,40
+dsa,2048,44,192,40

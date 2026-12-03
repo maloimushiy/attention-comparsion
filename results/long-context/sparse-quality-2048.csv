@@ -1,0 +1,5 @@
+model,backend,metric,value
+text,dense,test_bpc,3.598910809367763
+text,triton,test_bpc,3.598829689246176
+MQAR,dense,token_accuracy,0.8661651611328125
+MQAR,triton,token_accuracy,0.866241455078125

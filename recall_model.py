@@ -63,6 +63,8 @@ class Block(nn.Module):
     def __init__(self, mode, width=WIDTH, heads=HEADS):
         super().__init__()
         self.mode = mode
+        self.sparse_backend = "dense"
+        self.prefill_backend = "reference"
         self.heads = heads
         self.dim = width // heads
         self.norm = nn.LayerNorm(width)
@@ -89,6 +91,12 @@ class Block(nn.Module):
             return y.reshape(b, t, self.heads, self.dim).transpose(1, 2)
         return u, prev, heads(self.address(u)), heads(self.address(prev)), heads(self.value(u))
 
+    def sharp_attention(self, q, k, v):
+        if not self.training and self.prefill_backend == "prefix":
+            from fast_prefill import sharp_prefill
+            return sharp_prefill(q, k, v)
+        return linear_attention(q, k, v, 1., sharp=True)
+
     def finish(self, x, y):
         x = x + self.out(y.transpose(1, 2).reshape_as(x).to(x.dtype))
         return x + self.ff(x)
@@ -97,33 +105,41 @@ class Block(nn.Module):
         b, t, _ = x.shape
         u, prev, q, k, v = self.project(x)
         aux = x.new_zeros(())
-        if self.mode == "dsa":
+        if self.mode == "full":
+            y = F.scaled_dot_product_attention(q, k, v, is_causal=True)
+        elif self.mode == "dsa":
             # Shared learned top-k across the main attention heads.
             index_q = self.index_query(u).reshape(b, t, 2, 16).transpose(1, 2)
             index_scores = (index_q @ self.index_key(prev).transpose(-1, -2)[:, None]).relu()
             index_scores = (index_scores * self.gate(u).transpose(1, 2)[..., None]).sum(1)
             future = torch.ones(t, t, dtype=torch.bool, device=x.device).triu(1)
             index_scores = index_scores.float().masked_fill(future, -1e9)
-            scores = (q @ k.transpose(-2, -1)) * self.dim ** -0.5
-            scores = scores.masked_fill(future, -1e4)
-            if self.training:
-                target = scores.detach().float().softmax(-1).mean(1)
-                aux = -(target * index_scores.log_softmax(-1)).sum(-1).mean()
-            if not warm:
-                idx = index_scores.topk(min(16, t), dim=-1).indices
-                keep = torch.zeros_like(index_scores, dtype=torch.bool).scatter_(-1, idx, True)
-                scores = scores.masked_fill(~keep[:, None] | future, -1e4)
-            y = scores.softmax(-1) @ v
+            if not self.training and not warm and self.sparse_backend == "triton":
+                from sparse_read import sparse_read
+                indices = index_scores.topk(min(16, t), dim=-1).indices
+                y = sparse_read(q, k, v, indices)
+            else:
+                scores = (q @ k.transpose(-2, -1)) * self.dim ** -0.5
+                scores = scores.masked_fill(future, -1e4)
+                if self.training:
+                    target = scores.detach().float().softmax(-1).mean(1)
+                    aux = -(target * index_scores.log_softmax(-1)).sum(-1).mean()
+                if not warm:
+                    idx = index_scores.topk(min(16, t), dim=-1).indices
+                    keep = torch.zeros_like(index_scores, dtype=torch.bool).scatter_(-1, idx, True)
+                    scores = scores.masked_fill(~keep[:, None] | future, -1e4)
+                y = scores.softmax(-1) @ v
         elif self.mode == "window":
             y = window_attention(q, k, v)
         elif self.mode == "hybrid":
             local = max(1, self.heads // 4)
             short = window_attention(q[:, :local], k[:, :local], v[:, :local])
-            long = linear_attention(q[:, local:], k[:, local:], v[:, local:], 1., sharp=True)
+            long = self.sharp_attention(q[:, local:], k[:, local:], v[:, local:])
             y = torch.cat((short, long), dim=1)
+        elif self.mode == "sharp":
+            y = self.sharp_attention(q, k, v)
         else:
-            y = linear_attention(q, k, v, 0.99 if self.mode == "decay" else 1.0,
-                                 sharp=self.mode == "sharp")
+            y = linear_attention(q, k, v, 0.99 if self.mode == "decay" else 1.0)
         return self.finish(x, y), aux
 
 
