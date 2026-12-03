@@ -3,3 +3,5 @@ __pycache__/
 runs/
 *.pt
 .DS_Store
+
+data/mqar-v1/

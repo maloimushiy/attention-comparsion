@@ -4,6 +4,7 @@ from torch import nn
 import torch.nn.functional as F
 
 WIDTH, HEADS, LENGTH, VOCAB = 128, 4, 512, 1024
+SIZES = {"base": (128, 4, 2), "large": (256, 8, 4), "xl": (384, 12, 6)}
 DIM = WIDTH // HEADS
 
 
@@ -37,32 +38,64 @@ def linear_attention(q, k, v, decay, chunk=32, sharp=False):
     return (read[..., :-1] / read[..., -1:].clamp_min(1e-6)).reshape(b, h, t, d)
 
 
+def window_attention(q, k, v, window=64):
+    """Causal sliding window; every query sees at most the last window tokens."""
+    b, h, length, d = q.shape
+    padding = (-length) % window
+    blocks = (length + padding) // window
+    queries = F.pad(q, (0, 0, 0, padding)).reshape(b, h, blocks, window, d)
+
+    def halo(x):
+        padded = F.pad(x, (0, 0, window - 1, padding))
+        return padded.unfold(2, 2 * window - 1, window).transpose(-1, -2)
+
+    i = torch.arange(window, device=q.device)[:, None]
+    j = torch.arange(2 * window - 1, device=q.device)
+    allowed = (j >= i) & (j < i + window)
+    start = torch.arange(blocks, device=q.device)[:, None, None] * window
+    allowed = allowed & (start + j >= window - 1)
+    scores = (queries @ halo(k).transpose(-2, -1)) * d**-0.5
+    output = scores.masked_fill(~allowed, float("-inf")).softmax(-1) @ halo(v)
+    return output.reshape(b, h, blocks * window, d)[:, :, :length]
+
+
 class Block(nn.Module):
-    def __init__(self, mode):
+    def __init__(self, mode, width=WIDTH, heads=HEADS):
         super().__init__()
         self.mode = mode
-        self.norm = nn.LayerNorm(WIDTH)
-        self.address = nn.Linear(WIDTH, WIDTH, bias=False)
-        self.value = nn.Linear(WIDTH, WIDTH, bias=False)
-        self.out = nn.Linear(WIDTH, WIDTH, bias=False)
-        self.ff = nn.Sequential(nn.LayerNorm(WIDTH), nn.Linear(WIDTH, WIDTH * 2),
-                                nn.GELU(), nn.Linear(WIDTH * 2, WIDTH))
+        self.heads = heads
+        self.dim = width // heads
+        self.norm = nn.LayerNorm(width)
+        self.address = nn.Linear(width, width, bias=False)
+        self.value = nn.Linear(width, width, bias=False)
+        self.out = nn.Linear(width, width, bias=False)
+        self.ff = nn.Sequential(nn.LayerNorm(width), nn.Linear(width, width * 2),
+                                nn.GELU(), nn.Linear(width * 2, width))
         if mode == "dsa":
-            self.index_key = nn.Linear(WIDTH, 16, bias=False)
-            self.index_query = nn.Linear(WIDTH, 32, bias=False)
-            self.gate = nn.Linear(WIDTH, 2)
+            self.index_key = nn.Linear(width, 16, bias=False)
+            self.index_query = nn.Linear(width, 32, bias=False)
+            self.gate = nn.Linear(width, 2)
             with torch.no_grad():
                 self.index_query.weight.copy_(self.index_key.weight.repeat(2, 1))
                 self.gate.weight.zero_()
                 self.gate.bias.fill_(0.5)
 
-    def forward(self, x, warm=False):
+    def project(self, x, previous=None):
         b, t, _ = x.shape
         u = self.norm(x)
-        prev = F.pad(u[:, :-1], (0, 0, 1, 0))
+        prev = (F.pad(u[:, :-1], (0, 0, 1, 0)) if previous is None
+                else torch.cat((previous, u[:, :-1]), dim=1))
         def heads(y):
-            return y.reshape(b, t, HEADS, DIM).transpose(1, 2)
-        q, k, v = heads(self.address(u)), heads(self.address(prev)), heads(self.value(u))
+            return y.reshape(b, t, self.heads, self.dim).transpose(1, 2)
+        return u, prev, heads(self.address(u)), heads(self.address(prev)), heads(self.value(u))
+
+    def finish(self, x, y):
+        x = x + self.out(y.transpose(1, 2).reshape_as(x).to(x.dtype))
+        return x + self.ff(x)
+
+    def forward(self, x, warm=False):
+        b, t, _ = x.shape
+        u, prev, q, k, v = self.project(x)
         aux = x.new_zeros(())
         if self.mode == "dsa":
             # Shared learned top-k across the main attention heads.
@@ -71,7 +104,7 @@ class Block(nn.Module):
             index_scores = (index_scores * self.gate(u).transpose(1, 2)[..., None]).sum(1)
             future = torch.ones(t, t, dtype=torch.bool, device=x.device).triu(1)
             index_scores = index_scores.float().masked_fill(future, -1e9)
-            scores = (q @ k.transpose(-2, -1)) * DIM ** -0.5
+            scores = (q @ k.transpose(-2, -1)) * self.dim ** -0.5
             scores = scores.masked_fill(future, -1e4)
             if self.training:
                 target = scores.detach().float().softmax(-1).mean(1)
@@ -81,20 +114,57 @@ class Block(nn.Module):
                 keep = torch.zeros_like(index_scores, dtype=torch.bool).scatter_(-1, idx, True)
                 scores = scores.masked_fill(~keep[:, None] | future, -1e4)
             y = scores.softmax(-1) @ v
+        elif self.mode == "window":
+            y = window_attention(q, k, v)
+        elif self.mode == "hybrid":
+            local = max(1, self.heads // 4)
+            short = window_attention(q[:, :local], k[:, :local], v[:, :local])
+            long = linear_attention(q[:, local:], k[:, local:], v[:, local:], 1., sharp=True)
+            y = torch.cat((short, long), dim=1)
         else:
             y = linear_attention(q, k, v, 0.99 if self.mode == "decay" else 1.0,
                                  sharp=self.mode == "sharp")
-        x = x + self.out(y.transpose(1, 2).reshape(b, t, WIDTH).to(x.dtype))
-        return x + self.ff(x), aux
+        return self.finish(x, y), aux
 
 
 class RecallModel(nn.Module):
-    def __init__(self, mode):
+    def __init__(self, mode, width=WIDTH, heads=HEADS, layers=2):
         super().__init__()
-        self.embed = nn.Embedding(VOCAB, WIDTH)
-        self.blocks = nn.ModuleList(Block(mode) for _ in range(2))
-        self.norm = nn.LayerNorm(WIDTH)
-        self.classifier = nn.Linear(WIDTH, VOCAB, bias=False)
+        if heads < 1 or width < 1 or width % heads or layers < 1 or (mode == "hybrid" and heads < 2):
+            raise ValueError("Invalid head count, width or depth")
+        if mode not in {"linear", "decay", "dsa", "sharp", "window", "hybrid"}:
+            raise ValueError(f"Unknown attention mode: {mode}")
+        self.embed = nn.Embedding(VOCAB, width)
+        self.blocks = nn.ModuleList(Block(mode, width, heads) for _ in range(layers))
+        self.norm = nn.LayerNorm(width)
+        self.classifier = nn.Linear(width, VOCAB, bias=False)
+
+    @torch.inference_mode()
+    def decode(self, tokens, cache=None):
+        """Decode 1..32 known tokens, returning all logits and reusable per-layer state."""
+        from linear_decode import triton_chunk
+
+        if self.training or self.blocks[0].mode not in {"linear", "decay", "sharp"}:
+            raise ValueError("decode requires a linear-attention model in eval mode")
+        if tokens.ndim != 2 or not 1 <= tokens.size(1) <= 32 or not tokens.is_cuda:
+            raise ValueError("expected CUDA token IDs [batch, 1..32]")
+        if cache is not None and len(cache) != len(self.blocks):
+            raise ValueError("expected one cache entry per layer")
+        x = self.embed(tokens)
+        next_cache = []
+        for i, block in enumerate(self.blocks):
+            if cache is None:
+                previous = None
+                state = torch.zeros(x.size(0), block.heads, block.dim, block.dim + 1, device=x.device)
+            else:
+                previous, state = cache[i]
+            u, _, q, k, v = block.project(x, previous)
+            q, k, v = (z.permute(2, 0, 1, 3).float().contiguous() for z in (q, k, v))
+            y, state = triton_chunk(q, k, v, state, decay=0.99 if block.mode == "decay" else 1.0,
+                                    sharp=block.mode == "sharp")
+            x = block.finish(x, y.permute(1, 2, 0, 3))
+            next_cache.append((u[:, -1:].clone(), state))
+        return self.classifier(self.norm(x)), next_cache
 
     def forward(self, tokens, positions, warm=False):
         x = self.embed(tokens)

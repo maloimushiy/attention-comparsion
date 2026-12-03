@@ -1,0 +1,117 @@
+{
+  "version": "mqar-v1",
+  "vocab": 1024,
+  "generator_commit": "30922c4100992a245a23103a790ad737ea8ede4c",
+  "numpy": "2.4.2",
+  "distinct_sequences": 23040,
+  "shards": [
+    {
+      "file": "train-512-8.npz",
+      "split": "train",
+      "length": 512,
+      "keys": 8,
+      "examples": 6400,
+      "seed": 100081,
+      "sha256": "19af28a3608d38eb24b6a473127c0f1bf441abe071b3a42aa5ab5c0efab0f211"
+    },
+    {
+      "file": "train-512-32.npz",
+      "split": "train",
+      "length": 512,
+      "keys": 32,
+      "examples": 6400,
+      "seed": 100105,
+      "sha256": "211e52f348ee782279bd4df7fa735d7f4c423e119fbc40e2d54b00c99133d1cd"
+    },
+    {
+      "file": "train-512-128.npz",
+      "split": "train",
+      "length": 512,
+      "keys": 128,
+      "examples": 6400,
+      "seed": 100201,
+      "sha256": "2ea841f004eca9475e598890367d1ff2906c52a89d5d0f5b26920b0d3e442714"
+    },
+    {
+      "file": "val-512-8.npz",
+      "split": "val",
+      "length": 512,
+      "keys": 8,
+      "examples": 256,
+      "seed": 713049,
+      "sha256": "fccaa43d31c0375b7d1a525f450d91c9277590ab13f945499a6812a1e47ddcad"
+    },
+    {
+      "file": "val-512-32.npz",
+      "split": "val",
+      "length": 512,
+      "keys": 32,
+      "examples": 256,
+      "seed": 713073,
+      "sha256": "edf7c9f0eff85db00ae7d235fd637f6388c013b2aeedf01386e7b91a85d8089d"
+    },
+    {
+      "file": "val-512-128.npz",
+      "split": "val",
+      "length": 512,
+      "keys": 128,
+      "examples": 256,
+      "seed": 713169,
+      "sha256": "757129391a93c13f4b33ab4441b3cb27d13d220608202f2e61c165c39b28d8db"
+    },
+    {
+      "file": "test-512-8.npz",
+      "split": "test",
+      "length": 512,
+      "keys": 8,
+      "examples": 512,
+      "seed": 642025,
+      "sha256": "1019466aa22c1df81e577fb7dc5af4512cd28f31f192956ccfbc6a4f5e2298fc"
+    },
+    {
+      "file": "test-512-32.npz",
+      "split": "test",
+      "length": 512,
+      "keys": 32,
+      "examples": 512,
+      "seed": 642049,
+      "sha256": "945e29b1e05984c9fa176b43d2984423a8791e11e09e65201308eae41a909e9b"
+    },
+    {
+      "file": "test-512-128.npz",
+      "split": "test",
+      "length": 512,
+      "keys": 128,
+      "examples": 512,
+      "seed": 642145,
+      "sha256": "b6443239b87cbe083a643b1490224a07267b1cdea44ce6e79971665d16bdcc1b"
+    },
+    {
+      "file": "long-768-32.npz",
+      "split": "long",
+      "length": 768,
+      "keys": 32,
+      "examples": 512,
+      "seed": 826343,
+      "sha256": "67510bc2da677cb7b53b0ef01db52dd759671890fefd85860652dec2baa79e50"
+    },
+    {
+      "file": "long-768-128.npz",
+      "split": "long",
+      "length": 768,
+      "keys": 128,
+      "examples": 512,
+      "seed": 826439,
+      "sha256": "77f7d5ddb187533effe5cef2ed47de297cf3a0a246d01c9e883d463ab38ca97d"
+    },
+    {
+      "file": "long-768-192.npz",
+      "split": "long",
+      "length": 768,
+      "keys": 192,
+      "examples": 512,
+      "seed": 826503,
+      "sha256": "80619a2c3e31ab5a560392da328a1e73736f1945906c608557d466bb1bafa0df"
+    }
+  ]
+}

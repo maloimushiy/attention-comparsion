@@ -67,6 +67,42 @@ def evaluate(model, args, folder):
         writer.writerows(rows)
 
 
+def train_checkpoint(model, args, folder, next_batch, extra_meta):
+    opt = torch.optim.AdamW(model.parameters(), lr=0.0015, weight_decay=0.01, fused=True)
+    meta = {**vars(args), **extra_meta, "test_seed": EVAL_SEED, "gpu": torch.cuda.get_device_name(),
+            "torch": torch.__version__, "parameters": sum(p.numel() for p in model.parameters())}
+    torch.cuda.synchronize()
+    start = time.perf_counter()
+    with (folder / "train.csv").open("w", buffering=1) as f:
+        writer = csv.writer(f, lineterminator="\n")
+        writer.writerow(["step", "keys", "ce", "accuracy", "seconds"])
+        for i in range(args.steps):
+            keys = LOADS[i % len(LOADS)]
+            x, pos, target = next_batch(i, keys)
+            lr = 0.0015 * min((i+1)/50, 1) * (0.25 + 0.75*(1+math.cos(math.pi*i/args.steps))/2)
+            opt.param_groups[0]["lr"] = lr
+            opt.zero_grad(set_to_none=True)
+            with torch.autocast("cuda", dtype=torch.bfloat16):
+                logits, aux = model(x, pos, warm=i < 96)
+                ce = F.cross_entropy(logits.flatten(0, 1), target.flatten())
+                loss = ce + 0.1 * aux
+            loss.backward()
+            torch.nn.utils.clip_grad_norm_(model.parameters(), 1.)
+            opt.step()
+            if i < 3 or i % 30 < 3 or i+1 == args.steps:
+                if not torch.isfinite(ce):
+                    raise RuntimeError("nonfinite cross entropy")
+                writer.writerow([i+1, keys, ce.item(), (logits.argmax(-1)==target).float().mean().item(),
+                                 round(time.perf_counter()-start, 3)])
+    torch.cuda.synchronize()
+    meta["train_seconds"] = time.perf_counter()-start
+    meta["train_peak_alloc_mib"] = torch.cuda.max_memory_allocated()/2**20
+    (folder / "meta.json").write_text(json.dumps(meta, indent=2))
+    checkpoint = folder / "final.pt"
+    torch.save(model.state_dict(), checkpoint.with_suffix(".tmp"))
+    checkpoint.with_suffix(".tmp").replace(checkpoint)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("model", choices=["linear", "decay", "dsa", "sharp"])
@@ -87,38 +123,7 @@ def main():
         if checkpoint.exists():
             raise FileExistsError(checkpoint)
         tasks = {k: stream(k, 100000 + args.seed + k) for k in LOADS}
-        opt = torch.optim.AdamW(model.parameters(), lr=0.0015, weight_decay=0.01, fused=True)
-        meta = {**vars(args), "test_seed": EVAL_SEED, "gpu": torch.cuda.get_device_name(),
-                "torch": torch.__version__, "parameters": sum(p.numel() for p in model.parameters())}
-        torch.cuda.synchronize()
-        start = time.perf_counter()
-        with (folder / "train.csv").open("w", buffering=1) as f:
-            writer = csv.writer(f, lineterminator="\n")
-            writer.writerow(["step", "keys", "ce", "accuracy", "seconds"])
-            for i in range(args.steps):
-                keys = LOADS[i % len(LOADS)]
-                x, pos, target = batch(tasks[keys], args.batch)
-                lr = 0.0015 * min((i+1)/50, 1) * (0.25 + 0.75*(1+math.cos(math.pi*i/args.steps))/2)
-                opt.param_groups[0]["lr"] = lr
-                opt.zero_grad(set_to_none=True)
-                with torch.autocast("cuda", dtype=torch.bfloat16):
-                    logits, aux = model(x, pos, warm=i < 96)
-                    ce = F.cross_entropy(logits.flatten(0, 1), target.flatten())
-                    loss = ce + 0.1 * aux
-                loss.backward()
-                torch.nn.utils.clip_grad_norm_(model.parameters(), 1.)
-                opt.step()
-                if i < 3 or i % 30 < 3 or i+1 == args.steps:
-                    if not torch.isfinite(ce):
-                        raise RuntimeError("nonfinite cross entropy")
-                    writer.writerow([i+1, keys, ce.item(), (logits.argmax(-1)==target).float().mean().item(),
-                                     round(time.perf_counter()-start, 3)])
-        torch.cuda.synchronize()
-        meta["train_seconds"] = time.perf_counter()-start
-        meta["train_peak_alloc_mib"] = torch.cuda.max_memory_allocated()/2**20
-        (folder / "meta.json").write_text(json.dumps(meta, indent=2))
-        torch.save(model.state_dict(), checkpoint.with_suffix(".tmp"))
-        checkpoint.with_suffix(".tmp").replace(checkpoint)
+        train_checkpoint(model, args, folder, lambda i, k: batch(tasks[k], args.batch), {})
     evaluate(model, args, folder)
 
 
