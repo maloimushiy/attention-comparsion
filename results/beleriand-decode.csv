@@ -1,0 +1,9 @@
+gpu,torch,triton,dtype,batch,heads,dim,decay,backend,p50_us,p20_us,p80_us
+NVIDIA RTX A4000,2.8.0+cu128,3.4.0,float32,1,4,32,1.0,torch_eager,33.792,33.792,34.816
+NVIDIA RTX A4000,2.8.0+cu128,3.4.0,float32,1,4,32,1.0,triton,5.12,5.12,5.12
+NVIDIA RTX A4000,2.8.0+cu128,3.4.0,float32,16,4,32,1.0,torch_eager,38.912,37.888,38.912
+NVIDIA RTX A4000,2.8.0+cu128,3.4.0,float32,16,4,32,1.0,triton,6.144,5.12,6.144
+NVIDIA RTX A4000,2.8.0+cu128,3.4.0,float32,1,4,32,0.99,torch_eager,28.672,27.648,28.672
+NVIDIA RTX A4000,2.8.0+cu128,3.4.0,float32,1,4,32,0.99,triton,4.096,4.096,5.037
+NVIDIA RTX A4000,2.8.0+cu128,3.4.0,float32,16,4,32,0.99,torch_eager,31.744,31.744,32.768
+NVIDIA RTX A4000,2.8.0+cu128,3.4.0,float32,16,4,32,0.99,triton,6.144,5.12,6.144
