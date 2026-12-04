@@ -1,0 +1,47 @@
+{
+  "args": {
+    "device": "cuda",
+    "label": "compare-dec",
+    "batch_size": 16,
+    "steps": 1200,
+    "seed": 73,
+    "train_length": 512,
+    "lengths": [
+      1024,
+      2048
+    ],
+    "ranks": [
+      32,
+      64
+    ],
+    "eval_stride": 128,
+    "head_dim": 32,
+    "rope_dim": 16,
+    "layers": 2,
+    "lr": 0.0008,
+    "warmup": 20,
+    "reps": 100,
+    "dtype": null,
+    "out_dir": "runs/mla-73",
+    "test_limit": null
+  },
+  "corpus_sha256": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+  "train_schedule_sha256": "f3a44b15244e0b1f680bbfb88bd9d1330ad5958928cb4d1b80c27db76c559d3e",
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "device_name": "NVIDIA RTX A4000",
+  "capability": [
+    8,
+    6
+  ],
+  "dtype": "bf16",
+  "backend": "flash",
+  "command": "python -u run_mla.py --device cuda --seed 73 --label compare-dec --out-dir runs/mla-73",
+  "code_sha256": {
+    "attention_lab/mla_experiment.py": "f82c3e09e0061078343e208cef58765519ac2ebc97b551a64337a3cd6ec9426b",
+    "attention_lab/mla.py": "7941c3dbf94c81d1b2b7bd71193912dad1388be01eade38493cd00f9a39a5b1e",
+    "attention_lab/model.py": "7c1504e5ab61bb1fdd6c7f5b5f8b2ba56695874dcb291eac30a80545f5dd4e55",
+    "attention_lab/kv_heads.py": "25d0ff77eda2c8718a4cceaa7e6e1446d227d1a95ab4fd4ffa49616545ce9305",
+    "run_mla.py": "e9425e3b24463c9c42e50fd507758b6e63304dfe0f222c2c0d0ae581941fddd3"
+  }
+}

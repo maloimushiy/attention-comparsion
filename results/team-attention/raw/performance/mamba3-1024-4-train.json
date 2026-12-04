@@ -1,0 +1,17 @@
+{
+  "arch": "mamba3",
+  "length": 1024,
+  "batch": 4,
+  "phase": "train",
+  "warmup": 5,
+  "reps": 20,
+  "free_bytes_before": 2511732736,
+  "gpu": "NVIDIA RTX A4000",
+  "torch": "2.8.0+cu128",
+  "train_ms": 237.3539581298828,
+  "train_p95_ms": 243.97881011962892,
+  "train_tokens_s": 17256.92730078098,
+  "parameters": 550688,
+  "peak_bytes": 305561088,
+  "status": "ok"
+}

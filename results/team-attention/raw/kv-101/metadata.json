@@ -1,0 +1,39 @@
+{
+  "args": {
+    "device": "cuda",
+    "label": "compare-dec",
+    "batch_size": 16,
+    "steps": 1200,
+    "seed": 101,
+    "train_length": 512,
+    "lengths": [
+      1024,
+      2048
+    ],
+    "eval_stride": 128,
+    "head_dim": 32,
+    "layers": 2,
+    "lr": 0.0008,
+    "warmup": 20,
+    "reps": 100,
+    "dtype": null,
+    "out_dir": "runs/kv-101",
+    "test_limit": null
+  },
+  "corpus_sha256": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+  "train_schedule_sha256": "6d0b8c486e06dae5240be2306ca9c8977d6bf265f1a70d273afab0006a4c7dcc",
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "device_name": "NVIDIA RTX A4000",
+  "capability": [
+    8,
+    6
+  ],
+  "dtype": "bf16",
+  "backend": "flash",
+  "command": "python -u run_kv_heads.py --device cuda --seed 101 --label compare-dec --out-dir runs/kv-101",
+  "code_sha256": {
+    "attention_lab/kv_heads.py": "25d0ff77eda2c8718a4cceaa7e6e1446d227d1a95ab4fd4ffa49616545ce9305",
+    "attention_lab/model.py": "7c1504e5ab61bb1fdd6c7f5b5f8b2ba56695874dcb291eac30a80545f5dd4e55"
+  }
+}

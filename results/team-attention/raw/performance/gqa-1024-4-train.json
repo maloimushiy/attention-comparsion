@@ -1,0 +1,17 @@
+{
+  "arch": "gqa",
+  "length": 1024,
+  "batch": 4,
+  "phase": "train",
+  "warmup": 5,
+  "reps": 20,
+  "free_bytes_before": 2511732736,
+  "gpu": "NVIDIA RTX A4000",
+  "torch": "2.8.0+cu128",
+  "train_ms": 28.651007652282715,
+  "train_p95_ms": 31.34028720855713,
+  "train_tokens_s": 142961.81306117724,
+  "parameters": 426624,
+  "peak_bytes": 82889216,
+  "status": "ok"
+}

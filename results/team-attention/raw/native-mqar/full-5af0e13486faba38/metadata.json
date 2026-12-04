@@ -1,0 +1,70 @@
+{
+  "hardware": {
+    "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.39",
+    "python": "3.12.14 (main, Sep  2 2026, 23:27:36) [GCC 15.3.0]",
+    "versions": {
+      "torch": "2.8.0+cu128",
+      "triton": "3.4.0",
+      "flash-linear-attention": null,
+      "mamba-ssm": null,
+      "numpy": "2.4.2",
+      "transformers": "4.53.0"
+    },
+    "cuda": "12.8",
+    "device": "cuda",
+    "upstream": "30922c4100992a245a23103a790ad737ea8ede4c",
+    "gpu": "NVIDIA RTX A4000",
+    "sm": [
+      8,
+      6
+    ],
+    "vram": 16749428736,
+    "driver": "610.57.04",
+    "source_sha256": "8f43a6ac0a4ae47881ca31d8c2109860a682ca43b641df35cb79cb3d88c9dafb"
+  },
+  "protocol": {
+    "profile": "full",
+    "device": "cuda",
+    "architectures": [
+      "full",
+      "gqa",
+      "mqa",
+      "window"
+    ],
+    "tasks": [
+      "mqar"
+    ],
+    "steps": 1200,
+    "batch": 16,
+    "seeds": [
+      73,
+      101,
+      137
+    ],
+    "lengths": [
+      512
+    ],
+    "batches": [
+      16
+    ],
+    "reps": 100,
+    "warmup": 20,
+    "mqar_hint": false,
+    "sdpa_backend": "flash",
+    "product_backend": "triton",
+    "mamba_backend": "portable",
+    "state_sweep": false,
+    "legacy": false,
+    "long_eval": false,
+    "legacy_hint": true,
+    "mqar_source": "upstream",
+    "skip_quality": false,
+    "skip_performance": true,
+    "archs": [
+      "full",
+      "gqa",
+      "mqa",
+      "window"
+    ]
+  }
+}

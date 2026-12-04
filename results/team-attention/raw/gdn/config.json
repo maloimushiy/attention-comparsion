@@ -1,0 +1,68 @@
+{
+  "device": "cuda",
+  "label": "gpu",
+  "batch_size": 16,
+  "steps": 1200,
+  "seeds": [
+    73,
+    101,
+    137
+  ],
+  "eval_size": 512,
+  "warmup": 20,
+  "reps": 100,
+  "mqar_source": "upstream",
+  "architectures": [
+    "full",
+    "gdn"
+  ],
+  "output": "runs/gdn",
+  "width": 128,
+  "heads": 4,
+  "layers": 2,
+  "head_dim": 32,
+  "ffn_width": 256,
+  "length": 512,
+  "loads": [
+    8,
+    32,
+    128
+  ],
+  "mqar_hint": false,
+  "embedding_init_std": 0.02,
+  "gdn_expand_k": 1.0,
+  "gdn_expand_v": 1.0,
+  "gdn_chunk_size": 64,
+  "gdn_conv": 4,
+  "upstream_commit": "30922c4100992a245a23103a790ad737ea8ede4c",
+  "optimizer": "AdamW",
+  "peak_lr": 0.0015,
+  "warmup_steps": 50,
+  "weight_decay": 0.01,
+  "grad_clip": 1.0,
+  "command": "python -u run_gdn.py --device cuda --seeds 73,101,137 --batch-size 16 --mqar-source upstream --output runs/gdn",
+  "hardware": {
+    "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.39",
+    "python": "3.12.14 (main, Sep  2 2026, 23:27:36) [GCC 15.3.0]",
+    "versions": {
+      "torch": "2.8.0+cu128",
+      "triton": "3.4.0",
+      "flash-linear-attention": null,
+      "mamba-ssm": null,
+      "numpy": "2.4.2",
+      "transformers": "4.53.0"
+    },
+    "cuda": "12.8",
+    "device": "cuda",
+    "upstream": "30922c4100992a245a23103a790ad737ea8ede4c",
+    "gpu": "NVIDIA RTX A4000",
+    "sm": [
+      8,
+      6
+    ],
+    "vram": 16749428736,
+    "driver": "610.57.04",
+    "source_sha256": "8f43a6ac0a4ae47881ca31d8c2109860a682ca43b641df35cb79cb3d88c9dafb"
+  },
+  "issue2_source_sha256": "2e0a3cb220f5565e19eac29cd2675188272ac9df73f7cd9dfcfd7bb19b5d40fa"
+}

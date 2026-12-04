@@ -1,0 +1,17 @@
+{
+  "arch": "mla_r32",
+  "length": 1024,
+  "batch": 4,
+  "phase": "train",
+  "warmup": 5,
+  "reps": 20,
+  "free_bytes_before": 2511732736,
+  "gpu": "NVIDIA RTX A4000",
+  "torch": "2.8.0+cu128",
+  "train_ms": 31.15827178955078,
+  "train_p95_ms": 34.02564640045166,
+  "train_tokens_s": 131457.86864127786,
+  "parameters": 418496,
+  "peak_bytes": 86611456,
+  "status": "ok"
+}

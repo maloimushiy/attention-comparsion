@@ -1,0 +1,17 @@
+{
+  "8": {
+    "forward_max_abs": 0.0,
+    "gradient_max_abs": 0.0,
+    "decode_max_abs": 0.0
+  },
+  "2": {
+    "forward_max_abs": 0.0,
+    "gradient_max_abs": 0.0,
+    "decode_max_abs": 0.0
+  },
+  "1": {
+    "forward_max_abs": 0.0,
+    "gradient_max_abs": 0.0,
+    "decode_max_abs": 0.0
+  }
+}
