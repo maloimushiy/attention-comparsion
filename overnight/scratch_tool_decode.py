@@ -11,7 +11,7 @@ from scratch_sft import DATA, OUTPUT, encode, generation, loss_batch, write_json
 
 
 @torch.inference_mode()
-def prepare(model, tok, rows, reverse):
+def prepare(model, tok, rows, reverse, lookup=None):
     prepared = []
     for row in rows:
         if reverse:
@@ -20,13 +20,18 @@ def prepare(model, tok, rows, reverse):
         opening = '{"name":'
         # Candidate strings consist solely of the names listed in the prompt.
         names = [entry["function"]["name"] for entry in row["tools"]]
-        queries = []
-        for name in names:
-            queries.append({"pre": ex["pre"] + tok.encode(opening).ids,
-                            "ans": tok.encode(json.dumps(name, ensure_ascii=False)).ids})
-        losses = loss_batch(model, queries, False)
-        j = min(range(len(names)), key=lambda k: losses[k]/len(queries[k]["ans"]))
-        forced = opening + json.dumps(names[j], ensure_ascii=False) + ',"arguments":'
+        if lookup is None:
+            queries = []
+            for name in names:
+                queries.append({"pre": ex["pre"] + tok.encode(opening).ids,
+                                "ans": tok.encode(json.dumps(name, ensure_ascii=False)).ids})
+            losses = loss_batch(model, queries, False)
+            j = min(range(len(names)), key=lambda k: losses[k]/len(queries[k]["ans"]))
+            selected = names[j]
+        else:
+            selected = lookup[row["id"]]
+            assert selected in names
+        forced = opening + json.dumps(selected, ensure_ascii=False) + ',"arguments":'
         prepared.append({**ex, "pre": ex["pre"] + tok.encode(forced).ids, "forced_text": forced})
     return prepared
 
@@ -39,10 +44,11 @@ def main():
     model = load_gpt(args.weights, device="cuda")
     tok = Tokenizer.from_file("results/overnight/scratch/tokenizer.json")
     rows = [r for s in (DATA/"test.jsonl").read_text().splitlines() if (r:=json.loads(s))["source"]=="tools"]
-    for reverse in (False, True):
-        group = prepare(model, tok, rows, reverse)
+    router_rows = [json.loads(s) for s in (OUTPUT/"retrieval-router.jsonl").read_text().splitlines()]
+    lookup = {r["id"]: r["pred"] for r in router_rows}
+    for label, reverse, route in (("original", False, None), ("reversed", True, None), ("retrieval", False, lookup)):
+        group = prepare(model, tok, rows, reverse, route)
         preds = generation(model, tok, group)
-        label = "reversed" if reverse else "original"
         write_jsonl(OUTPUT/f"{args.name}-schema-{label}.jsonl", preds)
 
 

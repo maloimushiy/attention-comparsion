@@ -5,3 +5,7 @@ Take the validation-selected 12.288M-prediction TinyStories checkpoints of both 
 ## Selection under a function schema
 
 As an inference-only diagnostic for the 27M instruction models, restrict the generated function name to the three supplied names, choosing the one with the highest average name-token log probability after the JSON name prefix. Generate the argument object freely afterwards. Check exact complete calls on the same held-out queries and on a menu permutation. The model sees each complete schema and the question. No answer key is used to assemble a completion. This estimates the value of constraining a small model's output.
+
+## Retrieval baseline for a small decoder
+
+After inspecting initial free-generation results, compare a lexical tool selector with the 27M decoder. Fit word and character TF-IDF only on training queries and schemas. Rank the three presented schemas either directly by their text or by nearest training query for each available function (with schema similarity as fallback for unseen names). Pick the blend on the validation split. At test time generate arguments with the fixed chosen name. Report name selection and exact calls, with held-out query IDs and a seen-function breakdown. This is an exploratory, composite system.
