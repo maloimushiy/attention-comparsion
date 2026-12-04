@@ -1,3 +1,13 @@
+## Запуск всех новых экспериментов
+
+```bash
+python run_experiments.py
+```
+
+[Инструкция по установке и запуску](README_RUN_ALL.md).
+
+> **Основной и расширенный набор экспериментов:** [README_LAB.md](README_LAB.md).
+
 # Efficient Attention
 
 Командный проект Efficient NN. Сравниваем качество, время и память полного, линейного и рекуррентного внимания на синтетической задаче поиска значения по ключу. Общую постановку и генератор можно взять из [репозитория курса](https://github.com/On-Point-RND/transformer-architecture-generalization).

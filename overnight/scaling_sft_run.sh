@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # One matched checkpoint. Call only on an allocated GPU after pretraining ends.
 set -euo pipefail
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.."
 mode=${1:?full or hybrid}
 scale=${2:?base or 300m}
 phase=${3:?train or score}

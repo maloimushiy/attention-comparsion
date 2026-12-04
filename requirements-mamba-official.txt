@@ -1,0 +1,2 @@
+-r requirements-gpu.txt
+mamba-ssm==2.3.2.post1

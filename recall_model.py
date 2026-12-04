@@ -10,32 +10,9 @@ DIM = WIDTH // HEADS
 
 def linear_attention(q, k, v, decay, chunk=32, sharp=False):
     """ELU+1 causal attention. Inter-chunk memory and intra-chunk dot products."""
-    b, h, t, d = q.shape
-    if t % chunk:
-        raise ValueError("chunk size must divide sequence length")
-    if sharp:
-        # Positive normalized addresses; L2 normalization fixes the temperature scale.
-        def features(x):
-            unit = F.normalize(x.float(), dim=-1)
-            return (4 * d**0.5 * unit).softmax(-1)
-        q, k = features(q), features(k)
-    else:
-        q, k = F.elu(q.float()) + 1, F.elu(k.float()) + 1
-    q, k, v = [x.reshape(b, h, t // chunk, chunk, d) for x in (q, k, v)]
-    v = F.pad(v, (0, 1), value=1)
-    pos = torch.arange(chunk, device=q.device)
-    lag = pos[:, None] - pos
-    within = ((decay ** lag.clamp_min(0).float()) * (lag >= 0)).to(q.dtype)
-    weights = (q @ k.transpose(-2, -1)) * within
-    local = weights @ v
-    writes = (k * (decay ** (chunk - 1 - pos).float())[..., None]).transpose(-2, -1) @ v
-    n = t // chunk
-    gap = torch.arange(n, device=q.device)
-    gap = gap[:, None] - gap - 1
-    carry = ((decay ** (chunk * gap.clamp_min(0)).float()) * (gap >= 0)).to(writes.dtype)
-    memory = torch.einsum("ij,bhjdf->bhidf", carry, writes)
-    read = local + (q @ memory) * (decay ** (pos + 1).float())[..., None]
-    return (read[..., :-1] / read[..., -1:].clamp_min(1e-6)).reshape(b, h, t, d)
+    from attention_lab.linear import features, positive_attention
+    kind = "sharp" if sharp else "linear"
+    return positive_attention(features(q, kind), features(k, kind), v, decay, chunk)
 
 
 def window_attention(q, k, v, window=64):
@@ -60,9 +37,10 @@ def window_attention(q, k, v, window=64):
 
 
 class Block(nn.Module):
-    def __init__(self, mode, width=WIDTH, heads=HEADS):
+    def __init__(self, mode, width=WIDTH, heads=HEADS, mqar_hint=True):
         super().__init__()
         self.mode = mode
+        self.mqar_hint = mqar_hint
         self.sparse_backend = "dense"
         self.prefill_backend = "reference"
         self.heads = heads
@@ -70,6 +48,8 @@ class Block(nn.Module):
         self.norm = nn.LayerNorm(width)
         self.address = nn.Linear(width, width, bias=False)
         self.value = nn.Linear(width, width, bias=False)
+        if not mqar_hint:
+            self.key = nn.Linear(width, width, bias=False)
         self.out = nn.Linear(width, width, bias=False)
         self.ff = nn.Sequential(nn.LayerNorm(width), nn.Linear(width, width * 2),
                                 nn.GELU(), nn.Linear(width * 2, width))
@@ -89,7 +69,7 @@ class Block(nn.Module):
                 else torch.cat((previous, u[:, :-1]), dim=1))
         def heads(y):
             return y.reshape(b, t, self.heads, self.dim).transpose(1, 2)
-        return u, prev, heads(self.address(u)), heads(self.address(prev)), heads(self.value(u))
+        return u, prev if self.mqar_hint else u, heads(self.address(u)), heads(self.address(prev) if self.mqar_hint else self.key(u)), heads(self.value(u))
 
     def sharp_attention(self, q, k, v):
         if not self.training and self.prefill_backend == "prefix":
@@ -108,27 +88,17 @@ class Block(nn.Module):
         if self.mode == "full":
             y = F.scaled_dot_product_attention(q, k, v, is_causal=True)
         elif self.mode == "dsa":
-            # Shared learned top-k across the main attention heads.
-            index_q = self.index_query(u).reshape(b, t, 2, 16).transpose(1, 2)
-            index_scores = (index_q @ self.index_key(prev).transpose(-1, -2)[:, None]).relu()
-            index_scores = (index_scores * self.gate(u).transpose(1, 2)[..., None]).sum(1)
-            future = torch.ones(t, t, dtype=torch.bool, device=x.device).triu(1)
-            index_scores = index_scores.float().masked_fill(future, -1e9)
+            from attention_lab.sparse import dsa_attention
+            iq = self.index_query(u.detach()).reshape(b,t,2,16)
+            ik = self.index_key(prev.detach())
+            gate = self.gate(u.detach())
             if not self.training and not warm and self.sparse_backend == "triton":
+                from overnight.dsa_selector import tiled_select
                 from sparse_read import sparse_read
-                indices = index_scores.topk(min(16, t), dim=-1).indices
-                y = sparse_read(q, k, v, indices)
+                idx = tiled_select(iq.to(torch.bfloat16), ik.to(torch.bfloat16), gate.to(torch.bfloat16))
+                y = sparse_read(q,k,v,idx)
             else:
-                scores = (q @ k.transpose(-2, -1)) * self.dim ** -0.5
-                scores = scores.masked_fill(future, -1e4)
-                if self.training:
-                    target = scores.detach().float().softmax(-1).mean(1)
-                    aux = -(target * index_scores.log_softmax(-1)).sum(-1).mean()
-                if not warm:
-                    idx = index_scores.topk(min(16, t), dim=-1).indices
-                    keep = torch.zeros_like(index_scores, dtype=torch.bool).scatter_(-1, idx, True)
-                    scores = scores.masked_fill(~keep[:, None] | future, -1e4)
-                y = scores.softmax(-1) @ v
+                y, aux = dsa_attention(q,k,v,iq,ik,gate,warm=warm,training=self.training)
         elif self.mode == "window":
             y = window_attention(q, k, v)
         elif self.mode == "hybrid":
@@ -144,14 +114,14 @@ class Block(nn.Module):
 
 
 class RecallModel(nn.Module):
-    def __init__(self, mode, width=WIDTH, heads=HEADS, layers=2):
+    def __init__(self, mode, width=WIDTH, heads=HEADS, layers=2, mqar_hint=True):
         super().__init__()
         if heads < 1 or width < 1 or width % heads or layers < 1 or (mode == "hybrid" and heads < 2):
             raise ValueError("Invalid head count, width or depth")
-        if mode not in {"linear", "decay", "dsa", "sharp", "window", "hybrid"}:
+        if mode not in {"full", "linear", "decay", "dsa", "sharp", "window", "hybrid"}:
             raise ValueError(f"Unknown attention mode: {mode}")
         self.embed = nn.Embedding(VOCAB, width)
-        self.blocks = nn.ModuleList(Block(mode, width, heads) for _ in range(layers))
+        self.blocks = nn.ModuleList(Block(mode, width, heads, mqar_hint) for _ in range(layers))
         self.norm = nn.LayerNorm(width)
         self.classifier = nn.Linear(width, VOCAB, bias=False)
 

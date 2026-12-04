@@ -47,23 +47,8 @@ def features(x, variant):
 
 
 def positive_attention(q, k, v, variant):
-    b, h, t, d = q.shape
-    c = 32
-    assert t % c == 0
-    q, k = [features(z, variant).reshape(b, h, t // c, c, -1) for z in (q, k)]
-    v = v.reshape(b, h, t // c, c, d)
-    local_weights = (q @ k.transpose(-2, -1)).tril()
-    local = local_weights @ v
-    writes = k.transpose(-2, -1) @ v
-    state = F.pad(writes.float().cumsum(2)[:, :, :-1], (0, 0, 0, 0, 1, 0)).to(
-        writes.dtype
-    )
-    key_state = F.pad(k.sum(-2).cumsum(2)[:, :, :-1], (0, 0, 1, 0))
-    num = local.float() + (q @ state).float()
-    den = local_weights.float().sum(-1, keepdim=True) + (
-        q * key_state.unsqueeze(-2)
-    ).sum(-1, keepdim=True)
-    return (num / den.clamp_min(1e-6)).reshape(b, h, t, d)
+    from attention_lab.linear import positive_attention as scan
+    return scan(features(q,variant),features(k,variant),v)
 
 
 def check():

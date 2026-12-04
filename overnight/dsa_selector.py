@@ -58,6 +58,8 @@ def _tile(
     Partial,
     T: tl.constexpr,
     NT: tl.constexpr,
+    QSTART: tl.constexpr,
+    QCOUNT: tl.constexpr,
     SQ: tl.constexpr,
     SK: tl.constexpr,
     SG: tl.constexpr,
@@ -67,9 +69,10 @@ def _tile(
     RECENT: tl.constexpr,
 ):
     tile_q, tile_k, b = tl.program_id(0), tl.program_id(1), tl.program_id(2)
-    qi = tile_q * BQ + tl.arange(0, BQ)
+    local_q = tile_q * BQ + tl.arange(0, BQ)
+    qi = QSTART + local_q
     ki = tile_k * BK + tl.arange(0, BK)
-    if tile_k * BK < (tile_q + 1) * BQ:
+    if tile_k * BK < QSTART + (tile_q + 1) * BQ:
         winners = _top_tile(
             Q, K, G, b, qi, ki, tl.arange(0, 16), T, SQ, SK, SG, BQ, BK, R, RECENT
         )
@@ -77,9 +80,9 @@ def _tile(
         winners = tl.full((BQ, R), -2147483648, tl.int32)
     ri = tl.arange(0, R)
     tl.store(
-        Partial + ((b * T + qi[:, None]) * NT + tile_k) * R + ri[None, :],
+        Partial + ((b * QCOUNT + local_q[:, None]) * NT + tile_k) * R + ri[None, :],
         winners,
-        qi[:, None] < T,
+        local_q[:, None] < QCOUNT,
     )
 
 
@@ -100,7 +103,7 @@ def tiled_select(q, k, gate, recent=0):
     if q.ndim != 4 or q.shape[2:] != (2, 16):
         raise ValueError("expected two indexer heads with 16 channels")
     b, t = q.shape[:2]
-    if not b or not 1 <= t <= 32768 or k.shape != (b, t, 16) or gate.shape != (b, t, 2):
+    if not b or not 1 <= t or k.shape != (b, t, 16) or gate.shape != (b, t, 2):
         raise ValueError("invalid indexer shape or sequence length")
     if not q.is_cuda or any(
         x.device != q.device or x.dtype != torch.bfloat16 for x in (q, k, gate)
@@ -108,31 +111,28 @@ def tiled_select(q, k, gate, recent=0):
         raise ValueError("expected BF16 activations on one CUDA device")
     if torch.is_grad_enabled() and any(x.requires_grad for x in (q, k, gate)):
         raise ValueError("inference-only indexer")
-    bq, bk, r = 16, 128, 16
-    nt = triton.cdiv(t, bk)
-    out = torch.empty((b, t, r), device=q.device, dtype=torch.int32)
+    if t > 32768:
+        # Не используем 15-битную упаковку индекса за пределами её диапазона.
+        from attention_lab.sparse import select
+        parts = []
+        for start in range(0,t,64):
+            end=min(t,start+64)
+            idx,_,_=select(q[:,start:end],k[:,:end],gate[:,start:end],start,16,recent)
+            parts.append(idx.int())
+        return torch.cat(parts,dim=1)
+    bq,bk,r=16,128,16
+    parts=[]
+    # Вместо B*T*NT*R выделяем не более B*256*NT*R за раз.
     with torch.cuda.device(q.device):
-        partial = torch.empty((b, t, nt, r), device=q.device, dtype=torch.int32)
-        _tile[(triton.cdiv(t, bq), nt, b)](
-            q,
-            k,
-            gate,
-            partial,
-            t,
-            nt,
-            q.stride(),
-            k.stride(),
-            gate.stride(),
-            bq,
-            bk,
-            r,
-            recent,
-            num_warps=4,
-        )
-        _merge[(b * t,)](
-            partial, out, nt, r, triton.next_power_of_2(nt * r), num_warps=4
-        )
-    return out
+        for start in range(0,t,256):
+            count=min(256,t-start)
+            nt=triton.cdiv(start+count,bk)
+            partial=torch.empty((b,count,nt,r),device=q.device,dtype=torch.int32)
+            out=torch.empty((b,count,r),device=q.device,dtype=torch.int32)
+            _tile[(triton.cdiv(count,bq),nt,b)](q,k,gate,partial,t,nt,start,count,q.stride(),k.stride(),gate.stride(),bq,bk,r,recent,num_warps=4)
+            _merge[(b*count,)](partial,out,nt,r,triton.next_power_of_2(nt*r),num_warps=4)
+            parts.append(out)
+    return torch.cat(parts,dim=1)
 
 
 def fast_forward(self, x, warm=False):
@@ -140,10 +140,10 @@ def fast_forward(self, x, warm=False):
 
     if self.training or warm:
         raise ValueError("tiled DSA is for sparse inference")
-    u, _, q, k, v = self.project(x)
+    u, prev, q, k, v = self.project(x)
     b, t, _ = u.shape
     idx = tiled_select(
-        self.index_query(u).reshape(b, t, 2, 16), self.index_key(u), self.gate(u)
+        self.index_query(u).reshape(b, t, 2, 16), self.index_key(prev), self.gate(u)
     )
     y = sparse_read(q, k, v, idx)
     return self.finish(x, y), x.new_zeros(())

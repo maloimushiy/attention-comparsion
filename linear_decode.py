@@ -2,8 +2,12 @@
 
 import torch
 import torch.nn.functional as F
-import triton
-import triton.language as tl
+try:
+    import triton
+    import triton.language as tl
+except ImportError:
+    triton = None
+    tl = None
 
 
 def torch_step(q, k, v, state, decay=1.0, sharp=False):
@@ -19,42 +23,45 @@ def torch_step(q, k, v, state, decay=1.0, sharp=False):
     return read[..., :-1] / read[..., -1:].clamp_min(1e-6), updated
 
 
-@triton.jit
-def _features(x, idx, D: tl.constexpr, SHARP: tl.constexpr):
-    if SHARP:
-        norm = tl.sqrt(tl.sum(x * x, axis=0))
-        logits = x * (4 * D**0.5 / tl.maximum(norm, 1.e-12))
-        logits = tl.where(idx < D, logits, -float("inf"))
-        weights = tl.exp(logits - tl.max(logits, axis=0))
-        return weights / tl.sum(weights, axis=0)
-    return tl.where(idx < D, tl.where(x >= 0, x + 1., tl.exp(tl.minimum(x, 0.))), 0.)
+if triton is not None:
+    @triton.jit
+    def _features(x, idx, D: tl.constexpr, SHARP: tl.constexpr):
+        if SHARP:
+            norm = tl.sqrt(tl.sum(x * x, axis=0))
+            logits = x * (4 * D**0.5 / tl.maximum(norm, 1.e-12))
+            logits = tl.where(idx < D, logits, -float("inf"))
+            weights = tl.exp(logits - tl.max(logits, axis=0))
+            return weights / tl.sum(weights, axis=0)
+        return tl.where(idx < D, tl.where(x >= 0, x + 1., tl.exp(tl.minimum(x, 0.))), 0.)
 
 
-@triton.jit
-def _decode(Q, K, V, State, Updated, Out, D: tl.constexpr, BLOCK: tl.constexpr,
-            DECAY: tl.constexpr, STEPS: tl.constexpr, HEADS_TOTAL: tl.constexpr, SHARP: tl.constexpr):
-    head = tl.program_id(0)
-    idx = tl.arange(0, BLOCK)
-    row = (head * D + idx) * (D + 1)
-    addr = row[:, None] + idx[None, :]
-    valid = (idx[:, None] < D) & (idx[None, :] < D)
-    state = tl.load(State + addr, valid, other=0.)
-    z = tl.load(State + row + D, idx < D, other=0.)
-    # One program retains this head's state for the whole known token block.
-    for t in range(STEPS):
-        offset = (t * HEADS_TOTAL + head) * D + idx
-        q = _features(tl.load(Q + offset, idx < D, other=0.), idx, D, SHARP)
-        k = _features(tl.load(K + offset, idx < D, other=0.), idx, D, SHARP)
-        v = tl.load(V + offset, idx < D, other=0.)
-        state = DECAY * state + k[:, None] * v[None, :]
-        z = DECAY * z + k
-        y = tl.sum(q[:, None] * state, axis=0) / tl.maximum(tl.sum(q * z, axis=0), 1.e-6)
-        tl.store(Out + offset, y, idx < D)
-    tl.store(Updated + addr, state, valid)
-    tl.store(Updated + row + D, z, idx < D)
+    @triton.jit
+    def _decode(Q, K, V, State, Updated, Out, D: tl.constexpr, BLOCK: tl.constexpr,
+                DECAY: tl.constexpr, STEPS: tl.constexpr, HEADS_TOTAL: tl.constexpr, SHARP: tl.constexpr):
+        head = tl.program_id(0)
+        idx = tl.arange(0, BLOCK)
+        row = (head * D + idx) * (D + 1)
+        addr = row[:, None] + idx[None, :]
+        valid = (idx[:, None] < D) & (idx[None, :] < D)
+        state = tl.load(State + addr, valid, other=0.)
+        z = tl.load(State + row + D, idx < D, other=0.)
+        # One program retains this head's state for the whole known token block.
+        for t in range(STEPS):
+            offset = (t * HEADS_TOTAL + head) * D + idx
+            q = _features(tl.load(Q + offset, idx < D, other=0.), idx, D, SHARP)
+            k = _features(tl.load(K + offset, idx < D, other=0.), idx, D, SHARP)
+            v = tl.load(V + offset, idx < D, other=0.)
+            state = DECAY * state + k[:, None] * v[None, :]
+            z = DECAY * z + k
+            y = tl.sum(q[:, None] * state, axis=0) / tl.maximum(tl.sum(q * z, axis=0), 1.e-6)
+            tl.store(Out + offset, y, idx < D)
+        tl.store(Updated + addr, state, valid)
+        tl.store(Updated + row + D, z, idx < D)
 
 
 def _launch(q, k, v, state, decay, sharp, steps):
+    if triton is None:
+        raise RuntimeError("Triton is required for CUDA decode")
     batch, heads, dim = q.shape[-3:]
     if k.shape != q.shape or v.shape != q.shape:
         raise ValueError("q, k and v must have identical shapes")

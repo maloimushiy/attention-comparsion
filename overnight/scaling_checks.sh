@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # Run from the repository root with a dedicated CUDA_VISIBLE_DEVICES.
 set -euo pipefail
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.."
 export OMP_NUM_THREADS=2 TOKENIZERS_PARALLELISM=false
-py="${PYTHON:-$HOME/.conda/envs/effdl/bin/python}"
+py="${PYTHON:-python3}"
 phase=${1:?tasks, timing, or heldout}
 mode=${2:?full or hybrid}
 scale=${3:?base or 300m}

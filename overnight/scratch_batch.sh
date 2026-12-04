@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Reproduce the two completed 27M TinyStories pilots on an available GPU.
 set -euo pipefail
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.."
 PY=${PYTHON:-python}
 RUN=runs/overnight-scratch
 case "${1:-}" in

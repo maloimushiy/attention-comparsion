@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
 # Run from the repository root; the caller sets CUDA_VISIBLE_DEVICES.
 set -euo pipefail
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.."
 export OMP_NUM_THREADS=2 TOKENIZERS_PARALLELISM=false TRANSFORMERS_VERBOSITY=error
 export PYTHONPATH="runs/overnight/bench/deps${PYTHONPATH:+:$PYTHONPATH}"
 export NLTK_DATA="$PWD/runs/overnight/bench/nltk_data"
-py="${PYTHON:-$HOME/.conda/envs/effdl/bin/python}"
+py="${PYTHON:-python3}"
 out=results/overnight/bench
 kind=${1:?specify qwen or scratch}
 name=${2:?model label}

@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # The supplied lane owns these exact models on one allocated GPU.
 set -euo pipefail
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.."
 root=runs/overnight-scaling
 logs=runs/overnight/scaling-sft
 out=results/overnight/scaling-sft

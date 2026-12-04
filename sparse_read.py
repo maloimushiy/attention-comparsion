@@ -46,8 +46,9 @@ def _read(
     ).to(tl.float32)
     scores = tl.sum(query[None, :] * key, axis=1) * D**-0.5
     scores = tl.where(used, scores, -float("inf"))
-    weights = tl.exp(scores - tl.max(scores, axis=0))
-    weights = weights / tl.sum(weights, axis=0)
+    maximum = tl.max(scores, axis=0)
+    weights = tl.where(used, tl.exp(scores - tl.where(maximum == -float("inf"), 0., maximum)), 0.)
+    weights = weights / tl.maximum(tl.sum(weights, axis=0), 1.e-20)
     out = tl.sum(weights[:, None] * val, axis=0)
     tl.store(Out + ((b * H + h) * T + t) * D + d, out, mask=d < D)
 

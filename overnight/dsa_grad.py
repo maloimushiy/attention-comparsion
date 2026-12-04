@@ -47,8 +47,9 @@ def _backward(
         V + b * SV[0] + h * SV[1] + idx[:, None] * SV[2] + d[None, :] * SV[3], mask, 0
     ).to(tl.float32)
     logits = tl.where(used, tl.sum(q[None, :] * k, axis=1) * D**-0.5, -float("inf"))
-    weights = tl.exp(logits - tl.max(logits, axis=0))
-    weights = weights / tl.sum(weights, axis=0)
+    maximum = tl.max(logits, axis=0)
+    weights = tl.where(used, tl.exp(logits - tl.where(maximum == -float("inf"), 0., maximum)), 0.)
+    weights = weights / tl.maximum(tl.sum(weights, axis=0), 1.e-20)
     dv = weights[:, None] * grad[None, :]
     dprob = tl.sum(grad[None, :] * v, axis=1)
     ds = (dprob - tl.sum(weights * dprob, axis=0)) * weights * D**-0.5

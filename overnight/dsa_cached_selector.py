@@ -3,7 +3,10 @@ import torch
 import triton
 import triton.language as tl
 
-from dsa_selector import _merge, _top_tile
+try:
+    from .dsa_selector import _merge, _top_tile
+except ImportError:
+    from dsa_selector import _merge, _top_tile
 
 
 @triton.jit
@@ -40,11 +43,23 @@ def _select_last(query, keys, gate, position, device_position):
     b, cap, d = keys.shape
     if d != 16 or query.shape != (b, 1, 2, 16) or gate.shape != (b, 1, 2):
         raise ValueError("Invalid cached lightning-indexer shapes")
-    if not 1 <= cap <= 32768:
+    if not 1 <= cap:
         raise ValueError("Invalid cached position or capacity")
     if not keys.is_cuda or any(x.device != keys.device or x.dtype != torch.bfloat16
                                for x in (keys, query, gate)):
         raise ValueError("Expected BF16 tensors on one CUDA device")
+    if cap > 32768:
+        # Вне диапазона 15-битной упаковки используем точный индексатор.
+        # position может быть scalar CUDA Tensor (CUDA Graph); host sync не нужен.
+        with torch.autocast(keys.device.type, enabled=False):
+            raw=(torch.einsum('bqhd,bkd->bhqk', query.float(),keys.float()).relu()*gate.float().transpose(1,2).unsqueeze(-1)).sum(1)[:,0]
+        j=torch.arange(cap,device=keys.device)
+        allowed=j<=position
+        ranked=raw.masked_fill(~allowed,-torch.inf).masked_fill(allowed & (j>position-8),torch.inf)
+        threshold=ranked.topk(16,dim=-1).values[:,-1:]
+        above=ranked>threshold; equal=(ranked==threshold)&allowed
+        chosen=above | (equal & (equal.flip(-1).cumsum(-1).flip(-1)<=16-above.sum(-1,keepdim=True)))
+        return j.expand_as(ranked).masked_fill(~chosen,-1).topk(16,dim=-1).values.int()
     nt = triton.cdiv(cap, 128)
     partial = torch.empty((b, nt, 16), device=keys.device, dtype=torch.int32)
     out = torch.empty((b, 16), device=keys.device, dtype=torch.int32)
