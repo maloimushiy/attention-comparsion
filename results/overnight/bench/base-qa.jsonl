@@ -1,0 +1,1252 @@
+{"task": "ARC-Easy", "idx": 232, "gold": 2, "guess": 2, "correct": 1, "tokens": 60, "logits": [4.5, 7.40625, 14.0625, 6.15625]}
+{"task": "ARC-Easy", "idx": 324, "gold": 1, "guess": 1, "correct": 1, "tokens": 76, "logits": [9.3125, 9.8125, 7.5, 7.09375]}
+{"task": "ARC-Easy", "idx": 218, "gold": 1, "guess": 3, "correct": 0, "tokens": 99, "logits": [8.8125, 9.9375, 10.0, 10.75]}
+{"task": "ARC-Easy", "idx": 62, "gold": 2, "guess": 2, "correct": 1, "tokens": 64, "logits": [9.0, 11.5, 13.125, 5.28125]}
+{"task": "ARC-Easy", "idx": 566, "gold": 0, "guess": 0, "correct": 1, "tokens": 73, "logits": [10.6875, 10.5625, 8.3125, 8.9375]}
+{"task": "ARC-Easy", "idx": 151, "gold": 3, "guess": 1, "correct": 0, "tokens": 67, "logits": [7.6875, 12.125, 7.9375, 12.125]}
+{"task": "ARC-Easy", "idx": 486, "gold": 2, "guess": 2, "correct": 1, "tokens": 69, "logits": [7.59375, 9.1875, 14.0, 4.9375]}
+{"task": "ARC-Easy", "idx": 146, "gold": 1, "guess": 1, "correct": 1, "tokens": 63, "logits": [3.65625, 13.6875, 3.015625, 2.859375]}
+{"task": "ARC-Easy", "idx": 485, "gold": 0, "guess": 0, "correct": 1, "tokens": 72, "logits": [11.8125, 5.46875, 1.8359375, 3.15625]}
+{"task": "ARC-Easy", "idx": 478, "gold": 1, "guess": 1, "correct": 1, "tokens": 71, "logits": [5.0625, 14.3125, 5.1875, 3.578125]}
+{"task": "ARC-Easy", "idx": 504, "gold": 3, "guess": 2, "correct": 0, "tokens": 70, "logits": [8.1875, 8.875, 12.5625, 12.375]}
+{"task": "ARC-Easy", "idx": 433, "gold": 3, "guess": 3, "correct": 1, "tokens": 115, "logits": [7.75, 8.6875, 9.75, 11.5]}
+{"task": "ARC-Easy", "idx": 53, "gold": 1, "guess": 1, "correct": 1, "tokens": 84, "logits": [11.75, 12.3125, 10.375, 10.1875]}
+{"task": "ARC-Easy", "idx": 70, "gold": 3, "guess": 3, "correct": 1, "tokens": 78, "logits": [3.109375, 6.1875, 9.6875, 12.125]}
+{"task": "ARC-Easy", "idx": 569, "gold": 3, "guess": 3, "correct": 1, "tokens": 110, "logits": [8.8125, 7.0, 7.21875, 14.5]}
+{"task": "ARC-Easy", "idx": 390, "gold": 3, "guess": 3, "correct": 1, "tokens": 75, "logits": [8.4375, 11.0, 12.125, 14.9375]}
+{"task": "ARC-Easy", "idx": 362, "gold": 0, "guess": 0, "correct": 1, "tokens": 60, "logits": [11.1875, 3.96875, 3.0625, 3.3125]}
+{"task": "ARC-Easy", "idx": 181, "gold": 0, "guess": 0, "correct": 1, "tokens": 79, "logits": [12.8125, 5.875, 4.75, 4.0]}
+{"task": "ARC-Easy", "idx": 503, "gold": 2, "guess": 2, "correct": 1, "tokens": 63, "logits": [11.75, 11.3125, 13.0, 8.1875]}
+{"task": "ARC-Easy", "idx": 100, "gold": 0, "guess": 0, "correct": 1, "tokens": 61, "logits": [12.0, 5.53125, 6.8125, 7.34375]}
+{"task": "ARC-Easy", "idx": 444, "gold": 3, "guess": 1, "correct": 0, "tokens": 81, "logits": [7.25, 13.75, 13.3125, 5.125]}
+{"task": "ARC-Easy", "idx": 23, "gold": 0, "guess": 0, "correct": 1, "tokens": 76, "logits": [11.625, 7.21875, 2.390625, 2.390625]}
+{"task": "ARC-Easy", "idx": 105, "gold": 3, "guess": 2, "correct": 0, "tokens": 64, "logits": [10.5, 9.3125, 12.3125, 12.125]}
+{"task": "ARC-Easy", "idx": 199, "gold": 0, "guess": 0, "correct": 1, "tokens": 72, "logits": [10.9375, 8.4375, 5.46875, 8.5625]}
+{"task": "ARC-Easy", "idx": 138, "gold": 1, "guess": 1, "correct": 1, "tokens": 63, "logits": [5.1875, 14.5625, 5.21875, 4.875]}
+{"task": "ARC-Easy", "idx": 224, "gold": 2, "guess": 3, "correct": 0, "tokens": 66, "logits": [8.25, 7.125, 8.5, 12.1875]}
+{"task": "ARC-Easy", "idx": 271, "gold": 2, "guess": 2, "correct": 1, "tokens": 67, "logits": [2.75, 4.90625, 12.375, 2.6875]}
+{"task": "ARC-Easy", "idx": 3, "gold": 0, "guess": 0, "correct": 1, "tokens": 86, "logits": [11.4375, 3.90625, 3.09375, 6.03125]}
+{"task": "ARC-Easy", "idx": 246, "gold": 3, "guess": 0, "correct": 0, "tokens": 94, "logits": [11.0, 10.25, 10.375, 10.375]}
+{"task": "ARC-Easy", "idx": 535, "gold": 2, "guess": 2, "correct": 1, "tokens": 87, "logits": [12.1875, 13.1875, 14.625, 9.0625]}
+{"task": "ARC-Easy", "idx": 377, "gold": 2, "guess": 1, "correct": 0, "tokens": 85, "logits": [11.875, 12.5625, 11.25, 9.8125]}
+{"task": "ARC-Easy", "idx": 489, "gold": 0, "guess": 0, "correct": 1, "tokens": 63, "logits": [11.9375, 6.375, 4.6875, 2.765625]}
+{"task": "ARC-Easy", "idx": 563, "gold": 1, "guess": 1, "correct": 1, "tokens": 112, "logits": [8.125, 11.625, 7.8125, 6.625]}
+{"task": "ARC-Easy", "idx": 164, "gold": 0, "guess": 0, "correct": 1, "tokens": 79, "logits": [12.875, 7.96875, 11.8125, 7.3125]}
+{"task": "ARC-Easy", "idx": 533, "gold": 3, "guess": 3, "correct": 1, "tokens": 102, "logits": [6.46875, 7.65625, 8.5, 12.25]}
+{"task": "ARC-Easy", "idx": 219, "gold": 1, "guess": 2, "correct": 0, "tokens": 70, "logits": [7.15625, 11.0625, 13.4375, 7.5625]}
+{"task": "ARC-Easy", "idx": 71, "gold": 3, "guess": 3, "correct": 1, "tokens": 84, "logits": [4.59375, 3.625, 6.40625, 13.0]}
+{"task": "ARC-Easy", "idx": 315, "gold": 1, "guess": 1, "correct": 1, "tokens": 89, "logits": [11.0625, 13.0, 12.9375, 10.75]}
+{"task": "ARC-Easy", "idx": 180, "gold": 0, "guess": 1, "correct": 0, "tokens": 66, "logits": [11.375, 12.3125, 7.78125, 7.875]}
+{"task": "ARC-Easy", "idx": 418, "gold": 2, "guess": 2, "correct": 1, "tokens": 92, "logits": [11.75, 12.375, 13.9375, 11.625]}
+{"task": "ARC-Easy", "idx": 97, "gold": 3, "guess": 3, "correct": 1, "tokens": 65, "logits": [4.71875, 3.515625, 7.75, 12.8125]}
+{"task": "ARC-Easy", "idx": 318, "gold": 2, "guess": 2, "correct": 1, "tokens": 73, "logits": [10.9375, 11.375, 12.5625, 10.3125]}
+{"task": "ARC-Easy", "idx": 13, "gold": 2, "guess": 2, "correct": 1, "tokens": 81, "logits": [9.75, 10.9375, 11.0, 7.53125]}
+{"task": "ARC-Easy", "idx": 160, "gold": 1, "guess": 1, "correct": 1, "tokens": 109, "logits": [10.25, 13.0, 10.0, 9.125]}
+{"task": "ARC-Easy", "idx": 213, "gold": 2, "guess": 2, "correct": 1, "tokens": 90, "logits": [5.9375, 6.8125, 13.4375, 6.3125]}
+{"task": "ARC-Easy", "idx": 304, "gold": 1, "guess": 1, "correct": 1, "tokens": 62, "logits": [6.4375, 13.75, 6.21875, 4.53125]}
+{"task": "ARC-Easy", "idx": 187, "gold": 1, "guess": 1, "correct": 1, "tokens": 79, "logits": [11.375, 12.4375, 12.375, 11.1875]}
+{"task": "ARC-Easy", "idx": 436, "gold": 2, "guess": 2, "correct": 1, "tokens": 98, "logits": [7.4375, 5.78125, 13.625, 3.625]}
+{"task": "ARC-Easy", "idx": 556, "gold": 0, "guess": 0, "correct": 1, "tokens": 103, "logits": [12.1875, 4.875, 3.875, 5.59375]}
+{"task": "ARC-Easy", "idx": 202, "gold": 2, "guess": 0, "correct": 0, "tokens": 76, "logits": [11.8125, 10.1875, 10.5625, 7.0625]}
+{"task": "ARC-Easy", "idx": 282, "gold": 2, "guess": 2, "correct": 1, "tokens": 67, "logits": [2.859375, 4.4375, 13.8125, 2.21875]}
+{"task": "ARC-Easy", "idx": 239, "gold": 3, "guess": 3, "correct": 1, "tokens": 66, "logits": [2.484375, 5.25, 2.46875, 13.0625]}
+{"task": "ARC-Easy", "idx": 506, "gold": 1, "guess": 1, "correct": 1, "tokens": 116, "logits": [9.5, 13.375, 11.3125, 9.125]}
+{"task": "ARC-Easy", "idx": 524, "gold": 2, "guess": 1, "correct": 0, "tokens": 101, "logits": [9.125, 10.6875, 10.0625, 9.5625]}
+{"task": "ARC-Easy", "idx": 206, "gold": 1, "guess": 1, "correct": 1, "tokens": 114, "logits": [4.40625, 14.625, 5.6875, 5.46875]}
+{"task": "ARC-Easy", "idx": 348, "gold": 3, "guess": 3, "correct": 1, "tokens": 67, "logits": [4.40625, 7.25, 7.1875, 13.4375]}
+{"task": "ARC-Easy", "idx": 531, "gold": 1, "guess": 1, "correct": 1, "tokens": 99, "logits": [5.3125, 13.25, 5.0, 4.46875]}
+{"task": "ARC-Easy", "idx": 210, "gold": 3, "guess": 1, "correct": 0, "tokens": 113, "logits": [10.3125, 13.875, 9.625, 9.6875]}
+{"task": "ARC-Easy", "idx": 327, "gold": 1, "guess": 0, "correct": 0, "tokens": 74, "logits": [10.625, 9.4375, 7.40625, 6.03125]}
+{"task": "ARC-Easy", "idx": 106, "gold": 3, "guess": 3, "correct": 1, "tokens": 74, "logits": [9.6875, 8.25, 9.75, 12.125]}
+{"task": "ARC-Easy", "idx": 465, "gold": 2, "guess": 2, "correct": 1, "tokens": 69, "logits": [8.5625, 6.78125, 14.25, 6.5625]}
+{"task": "ARC-Easy", "idx": 90, "gold": 2, "guess": 2, "correct": 1, "tokens": 123, "logits": [8.625, 9.8125, 13.375, 8.875]}
+{"task": "ARC-Easy", "idx": 128, "gold": 1, "guess": 1, "correct": 1, "tokens": 68, "logits": [9.25, 11.8125, 7.5, 9.3125]}
+{"task": "ARC-Easy", "idx": 453, "gold": 3, "guess": 3, "correct": 1, "tokens": 55, "logits": [2.5625, 3.890625, 4.46875, 12.375]}
+{"task": "ARC-Easy", "idx": 165, "gold": 3, "guess": 3, "correct": 1, "tokens": 68, "logits": [2.84375, 5.25, 3.796875, 13.3125]}
+{"task": "ARC-Easy", "idx": 445, "gold": 0, "guess": 0, "correct": 1, "tokens": 59, "logits": [11.9375, 8.3125, 5.53125, 5.25]}
+{"task": "ARC-Easy", "idx": 249, "gold": 1, "guess": 1, "correct": 1, "tokens": 62, "logits": [5.15625, 14.5625, 3.5, 4.90625]}
+{"task": "ARC-Easy", "idx": 91, "gold": 2, "guess": 1, "correct": 0, "tokens": 136, "logits": [10.6875, 12.5625, 10.1875, 8.0]}
+{"task": "ARC-Easy", "idx": 530, "gold": 3, "guess": 3, "correct": 1, "tokens": 61, "logits": [8.1875, 7.625, 7.3125, 12.4375]}
+{"task": "ARC-Easy", "idx": 118, "gold": 0, "guess": 2, "correct": 0, "tokens": 68, "logits": [12.375, 9.625, 12.9375, 7.78125]}
+{"task": "ARC-Easy", "idx": 54, "gold": 2, "guess": 2, "correct": 1, "tokens": 82, "logits": [3.359375, 5.8125, 13.8125, 3.640625]}
+{"task": "ARC-Easy", "idx": 428, "gold": 1, "guess": 0, "correct": 0, "tokens": 83, "logits": [11.4375, 10.6875, 6.5625, 6.65625]}
+{"task": "ARC-Easy", "idx": 98, "gold": 1, "guess": 1, "correct": 1, "tokens": 118, "logits": [10.875, 11.375, 10.0625, 9.3125]}
+{"task": "ARC-Easy", "idx": 335, "gold": 2, "guess": 2, "correct": 1, "tokens": 57, "logits": [5.59375, 6.625, 15.3125, 4.125]}
+{"task": "ARC-Easy", "idx": 361, "gold": 2, "guess": 2, "correct": 1, "tokens": 66, "logits": [3.234375, 4.28125, 14.9375, 2.765625]}
+{"task": "ARC-Easy", "idx": 515, "gold": 2, "guess": 2, "correct": 1, "tokens": 79, "logits": [4.09375, 7.28125, 16.375, 3.734375]}
+{"task": "ARC-Easy", "idx": 93, "gold": 0, "guess": 0, "correct": 1, "tokens": 62, "logits": [12.5, 9.25, 9.375, 7.40625]}
+{"task": "ARC-Easy", "idx": 497, "gold": 1, "guess": 3, "correct": 0, "tokens": 81, "logits": [10.8125, 10.6875, 10.0625, 12.25]}
+{"task": "ARC-Easy", "idx": 167, "gold": 1, "guess": 1, "correct": 1, "tokens": 58, "logits": [8.0, 9.6875, 2.265625, 3.5625]}
+{"task": "ARC-Easy", "idx": 509, "gold": 0, "guess": 0, "correct": 1, "tokens": 67, "logits": [10.4375, 7.65625, 8.3125, 7.40625]}
+{"task": "ARC-Easy", "idx": 409, "gold": 0, "guess": 0, "correct": 1, "tokens": 90, "logits": [11.9375, 11.8125, 10.8125, 9.75]}
+{"task": "ARC-Easy", "idx": 30, "gold": 1, "guess": 1, "correct": 1, "tokens": 62, "logits": [3.9375, 13.5, 4.8125, 4.125]}
+{"task": "ARC-Easy", "idx": 482, "gold": 3, "guess": 0, "correct": 0, "tokens": 77, "logits": [10.625, 5.1875, 5.15625, 3.203125]}
+{"task": "ARC-Easy", "idx": 539, "gold": 0, "guess": 0, "correct": 1, "tokens": 66, "logits": [9.25, 2.234375, 2.4375, 1.046875]}
+{"task": "ARC-Easy", "idx": 460, "gold": 2, "guess": 2, "correct": 1, "tokens": 79, "logits": [5.5, 6.5, 13.9375, 4.71875]}
+{"task": "ARC-Easy", "idx": 468, "gold": 0, "guess": 0, "correct": 1, "tokens": 107, "logits": [11.4375, 10.4375, 9.1875, 9.125]}
+{"task": "ARC-Easy", "idx": 275, "gold": 0, "guess": 2, "correct": 0, "tokens": 73, "logits": [10.25, 10.875, 11.1875, 4.15625]}
+{"task": "ARC-Easy", "idx": 435, "gold": 1, "guess": 1, "correct": 1, "tokens": 115, "logits": [9.0625, 12.25, 9.4375, 7.78125]}
+{"task": "ARC-Easy", "idx": 230, "gold": 0, "guess": 0, "correct": 1, "tokens": 91, "logits": [10.75, 8.375, 9.5, 9.375]}
+{"task": "ARC-Easy", "idx": 393, "gold": 3, "guess": 0, "correct": 0, "tokens": 59, "logits": [10.1875, 9.25, 10.125, 9.0]}
+{"task": "ARC-Easy", "idx": 194, "gold": 3, "guess": 0, "correct": 0, "tokens": 69, "logits": [11.75, 9.5625, 8.4375, 10.0]}
+{"task": "ARC-Easy", "idx": 141, "gold": 2, "guess": 2, "correct": 1, "tokens": 88, "logits": [6.4375, 7.53125, 12.875, 4.96875]}
+{"task": "ARC-Easy", "idx": 163, "gold": 3, "guess": 3, "correct": 1, "tokens": 61, "logits": [5.75, 6.125, 9.125, 15.4375]}
+{"task": "ARC-Easy", "idx": 488, "gold": 0, "guess": 2, "correct": 0, "tokens": 82, "logits": [11.625, 8.8125, 12.9375, 6.34375]}
+{"task": "ARC-Easy", "idx": 522, "gold": 2, "guess": 0, "correct": 0, "tokens": 64, "logits": [13.8125, 8.875, 9.375, 6.21875]}
+{"task": "ARC-Easy", "idx": 356, "gold": 0, "guess": 0, "correct": 1, "tokens": 140, "logits": [12.0, 5.125, 4.3125, 5.96875]}
+{"task": "ARC-Easy", "idx": 326, "gold": 2, "guess": 2, "correct": 1, "tokens": 79, "logits": [6.53125, 12.5625, 13.75, 7.46875]}
+{"task": "ARC-Easy", "idx": 458, "gold": 0, "guess": 0, "correct": 1, "tokens": 64, "logits": [10.875, 9.875, 8.625, 8.125]}
+{"task": "ARC-Easy", "idx": 280, "gold": 3, "guess": 3, "correct": 1, "tokens": 72, "logits": [3.9375, 5.1875, 4.09375, 14.125]}
+{"task": "ARC-Easy", "idx": 64, "gold": 0, "guess": 3, "correct": 0, "tokens": 102, "logits": [10.0625, 10.125, 8.6875, 12.5625]}
+{"task": "ARC-Easy", "idx": 443, "gold": 2, "guess": 2, "correct": 1, "tokens": 66, "logits": [4.0625, 6.375, 14.0, 3.3125]}
+{"task": "ARC-Easy", "idx": 311, "gold": 3, "guess": 2, "correct": 0, "tokens": 75, "logits": [5.65625, 10.1875, 13.8125, 13.625]}
+{"task": "ARC-Easy", "idx": 518, "gold": 3, "guess": 1, "correct": 0, "tokens": 77, "logits": [10.0625, 12.25, 7.0625, 7.59375]}
+{"task": "ARC-Easy", "idx": 238, "gold": 2, "guess": 2, "correct": 1, "tokens": 93, "logits": [9.75, 9.8125, 12.4375, 10.125]}
+{"task": "ARC-Easy", "idx": 520, "gold": 1, "guess": 1, "correct": 1, "tokens": 92, "logits": [9.0625, 10.3125, 9.5625, 8.3125]}
+{"task": "ARC-Easy", "idx": 35, "gold": 3, "guess": 0, "correct": 0, "tokens": 105, "logits": [12.875, 8.125, 9.5, 10.25]}
+{"task": "ARC-Easy", "idx": 42, "gold": 3, "guess": 3, "correct": 1, "tokens": 75, "logits": [5.46875, 4.84375, 9.5625, 13.3125]}
+{"task": "ARC-Easy", "idx": 87, "gold": 1, "guess": 2, "correct": 0, "tokens": 67, "logits": [8.75, 10.5625, 12.6875, 7.71875]}
+{"task": "ARC-Easy", "idx": 432, "gold": 1, "guess": 1, "correct": 1, "tokens": 74, "logits": [4.96875, 14.75, 5.3125, 4.9375]}
+{"task": "ARC-Easy", "idx": 24, "gold": 0, "guess": 0, "correct": 1, "tokens": 62, "logits": [10.0625, 2.828125, 1.3828125, 4.0]}
+{"task": "ARC-Easy", "idx": 320, "gold": 1, "guess": 1, "correct": 1, "tokens": 62, "logits": [3.515625, 11.6875, 2.5625, 3.296875]}
+{"task": "ARC-Easy", "idx": 484, "gold": 1, "guess": 1, "correct": 1, "tokens": 89, "logits": [6.8125, 14.1875, 10.3125, 7.46875]}
+{"task": "ARC-Easy", "idx": 510, "gold": 3, "guess": 3, "correct": 1, "tokens": 83, "logits": [10.6875, 10.75, 10.625, 11.375]}
+{"task": "ARC-Easy", "idx": 162, "gold": 1, "guess": 1, "correct": 1, "tokens": 92, "logits": [5.34375, 13.5, 5.875, 5.34375]}
+{"task": "ARC-Easy", "idx": 250, "gold": 0, "guess": 0, "correct": 1, "tokens": 130, "logits": [12.1875, 6.5, 4.90625, 6.65625]}
+{"task": "ARC-Easy", "idx": 420, "gold": 2, "guess": 2, "correct": 1, "tokens": 101, "logits": [7.5625, 10.3125, 13.75, 6.875]}
+{"task": "ARC-Easy", "idx": 291, "gold": 3, "guess": 3, "correct": 1, "tokens": 67, "logits": [5.5625, 6.90625, 8.4375, 11.625]}
+{"task": "ARC-Easy", "idx": 229, "gold": 0, "guess": 0, "correct": 1, "tokens": 60, "logits": [11.25, 4.1875, 2.828125, 2.78125]}
+{"task": "ARC-Easy", "idx": 82, "gold": 3, "guess": 3, "correct": 1, "tokens": 61, "logits": [1.890625, 4.71875, 4.34375, 13.5]}
+{"task": "ARC-Easy", "idx": 185, "gold": 1, "guess": 1, "correct": 1, "tokens": 91, "logits": [9.3125, 12.625, 8.375, 7.34375]}
+{"task": "ARC-Easy", "idx": 294, "gold": 2, "guess": 2, "correct": 1, "tokens": 128, "logits": [7.6875, 7.03125, 14.1875, 8.5]}
+{"task": "ARC-Easy", "idx": 323, "gold": 3, "guess": 3, "correct": 1, "tokens": 75, "logits": [7.15625, 6.8125, 10.0625, 13.375]}
+{"task": "ARC-Easy", "idx": 298, "gold": 0, "guess": 0, "correct": 1, "tokens": 59, "logits": [10.0, 2.625, 1.9140625, 4.28125]}
+{"task": "ARC-Easy", "idx": 306, "gold": 2, "guess": 3, "correct": 0, "tokens": 76, "logits": [10.875, 11.3125, 12.875, 13.0]}
+{"task": "ARC-Easy", "idx": 389, "gold": 0, "guess": 0, "correct": 1, "tokens": 61, "logits": [11.625, 3.1875, 5.3125, 3.078125]}
+{"task": "ARC-Easy", "idx": 550, "gold": 2, "guess": 2, "correct": 1, "tokens": 72, "logits": [5.34375, 12.6875, 13.9375, 5.75]}
+{"task": "ARC-Easy", "idx": 22, "gold": 2, "guess": 2, "correct": 1, "tokens": 82, "logits": [4.75, 11.125, 13.625, 7.1875]}
+{"task": "ARC-Easy", "idx": 490, "gold": 1, "guess": 1, "correct": 1, "tokens": 61, "logits": [3.734375, 14.125, 4.21875, 3.8125]}
+{"task": "ARC-Challenge", "idx": 239, "gold": 1, "guess": 1, "correct": 1, "tokens": 66, "logits": [9.6875, 12.625, 12.0625, 8.5625]}
+{"task": "ARC-Challenge", "idx": 61, "gold": 0, "guess": 1, "correct": 0, "tokens": 103, "logits": [11.4375, 11.625, 11.3125, 10.3125]}
+{"task": "ARC-Challenge", "idx": 250, "gold": 3, "guess": 2, "correct": 0, "tokens": 69, "logits": [8.3125, 9.625, 12.4375, 9.9375]}
+{"task": "ARC-Challenge", "idx": 290, "gold": 0, "guess": 0, "correct": 1, "tokens": 61, "logits": [8.5, 6.4375, 5.625, 5.3125]}
+{"task": "ARC-Challenge", "idx": 172, "gold": 1, "guess": 1, "correct": 1, "tokens": 86, "logits": [3.71875, 12.5, 2.84375, 4.71875]}
+{"task": "ARC-Challenge", "idx": 161, "gold": 1, "guess": 1, "correct": 1, "tokens": 95, "logits": [8.625, 12.1875, 9.4375, 9.5]}
+{"task": "ARC-Challenge", "idx": 208, "gold": 3, "guess": 3, "correct": 1, "tokens": 71, "logits": [8.25, 8.1875, 8.625, 14.4375]}
+{"task": "ARC-Challenge", "idx": 152, "gold": 2, "guess": 2, "correct": 1, "tokens": 90, "logits": [5.15625, 6.0625, 14.0, 9.125]}
+{"task": "ARC-Challenge", "idx": 122, "gold": 1, "guess": 1, "correct": 1, "tokens": 121, "logits": [8.0625, 13.375, 9.125, 8.625]}
+{"task": "ARC-Challenge", "idx": 286, "gold": 2, "guess": 2, "correct": 1, "tokens": 72, "logits": [9.5625, 7.125, 13.125, 4.875]}
+{"task": "ARC-Challenge", "idx": 134, "gold": 3, "guess": 1, "correct": 0, "tokens": 96, "logits": [11.4375, 12.8125, 9.125, 8.875]}
+{"task": "ARC-Challenge", "idx": 283, "gold": 2, "guess": 2, "correct": 1, "tokens": 136, "logits": [11.125, 11.75, 11.875, 9.25]}
+{"task": "ARC-Challenge", "idx": 95, "gold": 3, "guess": 2, "correct": 0, "tokens": 119, "logits": [10.1875, 10.625, 10.875, 10.8125]}
+{"task": "ARC-Challenge", "idx": 43, "gold": 3, "guess": 1, "correct": 0, "tokens": 127, "logits": [11.5, 11.75, 10.4375, 9.5]}
+{"task": "ARC-Challenge", "idx": 48, "gold": 3, "guess": 2, "correct": 0, "tokens": 131, "logits": [11.9375, 11.125, 12.5625, 9.1875]}
+{"task": "ARC-Challenge", "idx": 133, "gold": 3, "guess": 2, "correct": 0, "tokens": 125, "logits": [10.8125, 10.0, 12.75, 9.4375]}
+{"task": "ARC-Challenge", "idx": 87, "gold": 2, "guess": 2, "correct": 1, "tokens": 78, "logits": [8.5, 11.0625, 14.375, 6.21875]}
+{"task": "ARC-Challenge", "idx": 69, "gold": 1, "guess": 0, "correct": 0, "tokens": 97, "logits": [11.1875, 11.0625, 6.78125, 7.46875]}
+{"task": "ARC-Challenge", "idx": 289, "gold": 1, "guess": 1, "correct": 1, "tokens": 147, "logits": [10.0625, 11.6875, 11.5, 9.625]}
+{"task": "ARC-Challenge", "idx": 153, "gold": 2, "guess": 2, "correct": 1, "tokens": 93, "logits": [10.9375, 10.9375, 11.1875, 10.8125]}
+{"task": "ARC-Challenge", "idx": 282, "gold": 2, "guess": 3, "correct": 0, "tokens": 92, "logits": [6.625, 6.84375, 12.125, 12.8125]}
+{"task": "ARC-Challenge", "idx": 18, "gold": 0, "guess": 2, "correct": 0, "tokens": 84, "logits": [10.8125, 8.8125, 11.6875, 7.5625]}
+{"task": "ARC-Challenge", "idx": 89, "gold": 2, "guess": 2, "correct": 1, "tokens": 139, "logits": [9.9375, 10.25, 12.375, 9.75]}
+{"task": "ARC-Challenge", "idx": 189, "gold": 2, "guess": 2, "correct": 1, "tokens": 59, "logits": [9.25, 9.875, 10.9375, 8.1875]}
+{"task": "ARC-Challenge", "idx": 199, "gold": 0, "guess": 0, "correct": 1, "tokens": 86, "logits": [14.25, 7.03125, 5.21875, 6.28125]}
+{"task": "ARC-Challenge", "idx": 29, "gold": 0, "guess": 2, "correct": 0, "tokens": 73, "logits": [12.5, 14.1875, 14.4375, 9.5]}
+{"task": "ARC-Challenge", "idx": 238, "gold": 3, "guess": 1, "correct": 0, "tokens": 100, "logits": [11.3125, 12.25, 9.8125, 8.875]}
+{"task": "ARC-Challenge", "idx": 244, "gold": 1, "guess": 3, "correct": 0, "tokens": 65, "logits": [8.8125, 8.0625, 10.875, 12.0]}
+{"task": "ARC-Challenge", "idx": 106, "gold": 1, "guess": 1, "correct": 1, "tokens": 82, "logits": [7.5, 13.375, 6.40625, 7.6875]}
+{"task": "ARC-Challenge", "idx": 92, "gold": 2, "guess": 2, "correct": 1, "tokens": 91, "logits": [9.4375, 12.3125, 13.125, 10.5]}
+{"task": "ARC-Challenge", "idx": 276, "gold": 2, "guess": 0, "correct": 0, "tokens": 69, "logits": [12.1875, 8.1875, 8.625, 5.78125]}
+{"task": "ARC-Challenge", "idx": 38, "gold": 2, "guess": 2, "correct": 1, "tokens": 99, "logits": [8.75, 8.125, 13.125, 5.125]}
+{"task": "ARC-Challenge", "idx": 53, "gold": 1, "guess": 1, "correct": 1, "tokens": 75, "logits": [8.9375, 13.3125, 7.28125, 7.3125]}
+{"task": "ARC-Challenge", "idx": 119, "gold": 2, "guess": 1, "correct": 0, "tokens": 101, "logits": [9.8125, 13.5, 10.9375, 9.375]}
+{"task": "ARC-Challenge", "idx": 70, "gold": 1, "guess": 1, "correct": 1, "tokens": 83, "logits": [7.6875, 12.6875, 5.0, 6.34375]}
+{"task": "ARC-Challenge", "idx": 231, "gold": 3, "guess": 3, "correct": 1, "tokens": 93, "logits": [5.78125, 8.125, 10.875, 13.1875]}
+{"task": "ARC-Challenge", "idx": 131, "gold": 0, "guess": 1, "correct": 0, "tokens": 153, "logits": [10.4375, 11.6875, 11.0, 10.875]}
+{"task": "ARC-Challenge", "idx": 278, "gold": 3, "guess": 2, "correct": 0, "tokens": 73, "logits": [9.8125, 9.875, 11.125, 8.125]}
+{"task": "ARC-Challenge", "idx": 59, "gold": 3, "guess": 3, "correct": 1, "tokens": 128, "logits": [6.09375, 9.0, 10.6875, 12.6875]}
+{"task": "ARC-Challenge", "idx": 148, "gold": 0, "guess": 0, "correct": 1, "tokens": 97, "logits": [11.1875, 8.125, 6.1875, 3.234375]}
+{"task": "ARC-Challenge", "idx": 147, "gold": 2, "guess": 1, "correct": 0, "tokens": 70, "logits": [9.3125, 15.5, 11.75, 9.9375]}
+{"task": "ARC-Challenge", "idx": 280, "gold": 2, "guess": 2, "correct": 1, "tokens": 114, "logits": [8.75, 7.8125, 11.9375, 4.375]}
+{"task": "ARC-Challenge", "idx": 203, "gold": 0, "guess": 0, "correct": 1, "tokens": 113, "logits": [13.125, 7.46875, 5.375, 6.46875]}
+{"task": "ARC-Challenge", "idx": 201, "gold": 2, "guess": 2, "correct": 1, "tokens": 114, "logits": [9.6875, 10.5, 14.3125, 8.3125]}
+{"task": "ARC-Challenge", "idx": 241, "gold": 1, "guess": 2, "correct": 0, "tokens": 77, "logits": [10.1875, 12.875, 13.75]}
+{"task": "ARC-Challenge", "idx": 190, "gold": 0, "guess": 1, "correct": 0, "tokens": 57, "logits": [8.9375, 12.6875, 10.875, 8.9375]}
+{"task": "ARC-Challenge", "idx": 99, "gold": 0, "guess": 1, "correct": 0, "tokens": 81, "logits": [8.0, 13.5625, 10.5625, 6.09375]}
+{"task": "ARC-Challenge", "idx": 230, "gold": 0, "guess": 0, "correct": 1, "tokens": 91, "logits": [10.75, 9.0625, 5.5625, 5.5625]}
+{"task": "ARC-Challenge", "idx": 229, "gold": 1, "guess": 1, "correct": 1, "tokens": 71, "logits": [11.5, 12.6875, 10.875, 7.25]}
+{"task": "ARC-Challenge", "idx": 58, "gold": 1, "guess": 2, "correct": 0, "tokens": 61, "logits": [3.609375, 8.6875, 10.8125, 6.28125]}
+{"task": "ARC-Challenge", "idx": 136, "gold": 1, "guess": 1, "correct": 1, "tokens": 72, "logits": [9.625, 14.875, 9.6875, 8.25]}
+{"task": "ARC-Challenge", "idx": 253, "gold": 3, "guess": 1, "correct": 0, "tokens": 88, "logits": [10.625, 11.3125, 7.125, 7.09375]}
+{"task": "ARC-Challenge", "idx": 52, "gold": 1, "guess": 1, "correct": 1, "tokens": 96, "logits": [6.46875, 14.3125, 8.8125, 6.53125]}
+{"task": "ARC-Challenge", "idx": 254, "gold": 3, "guess": 0, "correct": 0, "tokens": 128, "logits": [11.6875, 6.75, 7.3125, 9.375]}
+{"task": "ARC-Challenge", "idx": 198, "gold": 3, "guess": 1, "correct": 0, "tokens": 65, "logits": [11.6875, 12.4375, 12.3125, 7.53125]}
+{"task": "ARC-Challenge", "idx": 132, "gold": 2, "guess": 2, "correct": 1, "tokens": 143, "logits": [11.0, 10.6875, 12.5, 10.25]}
+{"task": "ARC-Challenge", "idx": 68, "gold": 0, "guess": 1, "correct": 0, "tokens": 95, "logits": [10.6875, 12.3125, 11.0625, 10.6875]}
+{"task": "ARC-Challenge", "idx": 72, "gold": 2, "guess": 0, "correct": 0, "tokens": 89, "logits": [11.1875, 10.0625, 6.375, 7.75]}
+{"task": "ARC-Challenge", "idx": 40, "gold": 2, "guess": 0, "correct": 0, "tokens": 119, "logits": [11.0, 9.625, 9.6875, 9.875]}
+{"task": "ARC-Challenge", "idx": 174, "gold": 3, "guess": 1, "correct": 0, "tokens": 73, "logits": [10.4375, 12.25, 12.0, 11.375]}
+{"task": "ARC-Challenge", "idx": 54, "gold": 0, "guess": 0, "correct": 1, "tokens": 68, "logits": [13.125, 12.9375, 10.5625, 8.5]}
+{"task": "ARC-Challenge", "idx": 117, "gold": 1, "guess": 2, "correct": 0, "tokens": 81, "logits": [10.3125, 11.125, 11.875, 8.0]}
+{"task": "ARC-Challenge", "idx": 64, "gold": 1, "guess": 1, "correct": 1, "tokens": 111, "logits": [8.8125, 11.9375, 11.6875, 11.125]}
+{"task": "ARC-Challenge", "idx": 25, "gold": 0, "guess": 0, "correct": 1, "tokens": 95, "logits": [11.125, 8.5625, 5.90625, 5.59375]}
+{"task": "ARC-Challenge", "idx": 274, "gold": 2, "guess": 0, "correct": 0, "tokens": 85, "logits": [11.625, 11.0, 11.4375, 9.875]}
+{"task": "ARC-Challenge", "idx": 140, "gold": 2, "guess": 1, "correct": 0, "tokens": 58, "logits": [11.1875, 15.0, 11.25, 8.1875]}
+{"task": "ARC-Challenge", "idx": 191, "gold": 0, "guess": 1, "correct": 0, "tokens": 99, "logits": [8.0625, 12.0, 11.3125, 8.9375]}
+{"task": "ARC-Challenge", "idx": 287, "gold": 2, "guess": 1, "correct": 0, "tokens": 101, "logits": [9.5625, 12.6875, 8.3125, 8.0]}
+{"task": "ARC-Challenge", "idx": 85, "gold": 2, "guess": 0, "correct": 0, "tokens": 63, "logits": [10.8125, 9.75, 8.75, 10.5]}
+{"task": "ARC-Challenge", "idx": 187, "gold": 2, "guess": 2, "correct": 1, "tokens": 81, "logits": [3.515625, 7.28125, 13.5625, 4.6875]}
+{"task": "ARC-Challenge", "idx": 47, "gold": 1, "guess": 1, "correct": 1, "tokens": 63, "logits": [8.75, 10.1875, 9.0, 7.59375]}
+{"task": "ARC-Challenge", "idx": 232, "gold": 1, "guess": 1, "correct": 1, "tokens": 65, "logits": [5.59375, 13.875, 6.59375, 4.90625]}
+{"task": "ARC-Challenge", "idx": 221, "gold": 1, "guess": 0, "correct": 0, "tokens": 74, "logits": [9.4375, 9.4375, 6.625, 7.09375]}
+{"task": "ARC-Challenge", "idx": 125, "gold": 0, "guess": 3, "correct": 0, "tokens": 67, "logits": [8.5625, 7.25, 8.0625, 9.0625]}
+{"task": "ARC-Challenge", "idx": 50, "gold": 2, "guess": 0, "correct": 0, "tokens": 110, "logits": [11.3125, 6.34375, 6.90625, 6.34375]}
+{"task": "ARC-Challenge", "idx": 279, "gold": 0, "guess": 2, "correct": 0, "tokens": 99, "logits": [11.0625, 10.75, 11.3125, 9.875]}
+{"task": "ARC-Challenge", "idx": 288, "gold": 2, "guess": 2, "correct": 1, "tokens": 126, "logits": [10.125, 12.0625, 12.1875, 9.625]}
+{"task": "ARC-Challenge", "idx": 60, "gold": 1, "guess": 1, "correct": 1, "tokens": 88, "logits": [8.125, 11.4375, 7.71875, 9.875]}
+{"task": "ARC-Challenge", "idx": 296, "gold": 1, "guess": 1, "correct": 1, "tokens": 81, "logits": [9.9375, 13.25, 8.25, 9.0625]}
+{"task": "ARC-Challenge", "idx": 219, "gold": 1, "guess": 1, "correct": 1, "tokens": 93, "logits": [12.1875, 12.375, 8.6875, 10.25]}
+{"task": "ARC-Challenge", "idx": 143, "gold": 1, "guess": 3, "correct": 0, "tokens": 85, "logits": [12.4375, 12.125, 10.5, 14.4375]}
+{"task": "ARC-Challenge", "idx": 83, "gold": 1, "guess": 1, "correct": 1, "tokens": 100, "logits": [11.125, 13.6875, 7.46875, 8.1875]}
+{"task": "ARC-Challenge", "idx": 213, "gold": 2, "guess": 1, "correct": 0, "tokens": 104, "logits": [11.5625, 13.0625, 9.9375, 9.5]}
+{"task": "ARC-Challenge", "idx": 179, "gold": 0, "guess": 0, "correct": 1, "tokens": 60, "logits": [11.625, 11.0625, 10.5625, 6.84375]}
+{"task": "ARC-Challenge", "idx": 228, "gold": 3, "guess": 1, "correct": 0, "tokens": 73, "logits": [9.625, 13.0, 12.125, 10.6875]}
+{"task": "ARC-Challenge", "idx": 268, "gold": 0, "guess": 1, "correct": 0, "tokens": 77, "logits": [9.0625, 12.875, 6.40625, 8.1875]}
+{"task": "ARC-Challenge", "idx": 251, "gold": 2, "guess": 2, "correct": 1, "tokens": 65, "logits": [7.21875, 8.875, 18.0, 6.0]}
+{"task": "ARC-Challenge", "idx": 56, "gold": 2, "guess": 2, "correct": 1, "tokens": 55, "logits": [6.71875, 13.1875, 13.5]}
+{"task": "ARC-Challenge", "idx": 252, "gold": 1, "guess": 1, "correct": 1, "tokens": 101, "logits": [10.375, 12.75, 8.875, 6.34375]}
+{"task": "ARC-Challenge", "idx": 111, "gold": 0, "guess": 1, "correct": 0, "tokens": 95, "logits": [5.4375, 11.9375, 8.625, 4.8125]}
+{"task": "ARC-Challenge", "idx": 159, "gold": 2, "guess": 2, "correct": 1, "tokens": 70, "logits": [10.3125, 11.0, 12.8125, 8.8125]}
+{"task": "ARC-Challenge", "idx": 90, "gold": 1, "guess": 1, "correct": 1, "tokens": 97, "logits": [10.5625, 11.1875, 9.875, 6.15625]}
+{"task": "ARC-Challenge", "idx": 37, "gold": 0, "guess": 0, "correct": 1, "tokens": 146, "logits": [12.0625, 5.9375, 5.96875, 11.9375]}
+{"task": "ARC-Challenge", "idx": 144, "gold": 1, "guess": 1, "correct": 1, "tokens": 117, "logits": [7.8125, 13.875, 9.5, 7.65625]}
+{"task": "ARC-Challenge", "idx": 93, "gold": 2, "guess": 0, "correct": 0, "tokens": 81, "logits": [11.1875, 10.9375, 11.125, 10.0]}
+{"task": "ARC-Challenge", "idx": 281, "gold": 0, "guess": 0, "correct": 1, "tokens": 132, "logits": [11.75, 9.375, 8.5, 8.625]}
+{"task": "ARC-Challenge", "idx": 104, "gold": 3, "guess": 1, "correct": 0, "tokens": 81, "logits": [9.4375, 9.75, 8.0625, 8.0625]}
+{"task": "ARC-Challenge", "idx": 192, "gold": 0, "guess": 0, "correct": 1, "tokens": 82, "logits": [9.9375, 7.71875, 6.71875, 7.40625]}
+{"task": "ARC-Challenge", "idx": 141, "gold": 2, "guess": 1, "correct": 0, "tokens": 113, "logits": [10.8125, 13.4375, 13.0625, 9.625]}
+{"task": "ARC-Challenge", "idx": 243, "gold": 0, "guess": 0, "correct": 1, "tokens": 59, "logits": [11.8125, 9.3125, 9.75, 7.625]}
+{"task": "ARC-Challenge", "idx": 154, "gold": 2, "guess": 0, "correct": 0, "tokens": 78, "logits": [12.8125, 10.125, 12.75, 11.875]}
+{"task": "ARC-Challenge", "idx": 82, "gold": 0, "guess": 0, "correct": 1, "tokens": 88, "logits": [10.25, 2.0, 1.390625, 2.625]}
+{"task": "ARC-Challenge", "idx": 79, "gold": 3, "guess": 1, "correct": 0, "tokens": 107, "logits": [9.4375, 11.375, 7.15625, 8.3125]}
+{"task": "ARC-Challenge", "idx": 14, "gold": 2, "guess": 2, "correct": 1, "tokens": 78, "logits": [4.125, 5.75, 12.875, 6.75]}
+{"task": "ARC-Challenge", "idx": 224, "gold": 3, "guess": 1, "correct": 0, "tokens": 92, "logits": [8.9375, 12.625, 6.40625, 9.0625]}
+{"task": "ARC-Challenge", "idx": 298, "gold": 0, "guess": 1, "correct": 0, "tokens": 116, "logits": [10.375, 10.6875, 9.5625, 8.6875]}
+{"task": "ARC-Challenge", "idx": 96, "gold": 0, "guess": 2, "correct": 0, "tokens": 82, "logits": [12.25, 8.6875, 13.125, 7.3125]}
+{"task": "ARC-Challenge", "idx": 256, "gold": 3, "guess": 1, "correct": 0, "tokens": 55, "logits": [10.75, 13.3125, 11.5, 9.0625]}
+{"task": "ARC-Challenge", "idx": 246, "gold": 3, "guess": 0, "correct": 0, "tokens": 83, "logits": [10.9375, 9.4375, 6.5625, 8.5625]}
+{"task": "ARC-Challenge", "idx": 135, "gold": 3, "guess": 3, "correct": 1, "tokens": 84, "logits": [7.90625, 5.84375, 6.65625, 8.6875]}
+{"task": "ARC-Challenge", "idx": 261, "gold": 3, "guess": 3, "correct": 1, "tokens": 66, "logits": [8.25, 9.25, 6.5625, 14.5]}
+{"task": "ARC-Challenge", "idx": 267, "gold": 3, "guess": 3, "correct": 1, "tokens": 97, "logits": [9.875, 8.5625, 8.4375, 10.3125]}
+{"task": "ARC-Challenge", "idx": 258, "gold": 2, "guess": 1, "correct": 0, "tokens": 69, "logits": [10.8125, 12.0, 11.5, 8.375]}
+{"task": "ARC-Challenge", "idx": 182, "gold": 0, "guess": 1, "correct": 0, "tokens": 99, "logits": [7.71875, 12.125, 7.78125, 7.625]}
+{"task": "ARC-Challenge", "idx": 169, "gold": 0, "guess": 0, "correct": 1, "tokens": 81, "logits": [10.875, 4.875, 9.6875, 4.21875]}
+{"task": "ARC-Challenge", "idx": 204, "gold": 0, "guess": 0, "correct": 1, "tokens": 83, "logits": [11.1875, 7.6875, 8.5, 9.0625]}
+{"task": "ARC-Challenge", "idx": 218, "gold": 3, "guess": 0, "correct": 0, "tokens": 79, "logits": [9.0625, 7.375, 8.0, 9.0625]}
+{"task": "ARC-Challenge", "idx": 65, "gold": 2, "guess": 0, "correct": 0, "tokens": 74, "logits": [12.9375, 12.875, 9.875, 10.125]}
+{"task": "ARC-Challenge", "idx": 227, "gold": 0, "guess": 2, "correct": 0, "tokens": 105, "logits": [8.125, 9.1875, 11.6875, 11.0625]}
+{"task": "ARC-Challenge", "idx": 30, "gold": 3, "guess": 1, "correct": 0, "tokens": 156, "logits": [10.4375, 10.75, 10.1875, 10.75]}
+{"task": "ARC-Challenge", "idx": 284, "gold": 2, "guess": 2, "correct": 1, "tokens": 77, "logits": [6.90625, 9.125, 11.125, 6.25]}
+{"task": "ARC-Challenge", "idx": 98, "gold": 2, "guess": 2, "correct": 1, "tokens": 87, "logits": [7.6875, 11.0, 11.5625, 9.0]}
+{"task": "ARC-Challenge", "idx": 264, "gold": 2, "guess": 1, "correct": 0, "tokens": 60, "logits": [4.4375, 13.4375, 3.921875, 1.4765625]}
+{"task": "ARC-Challenge", "idx": 28, "gold": 0, "guess": 0, "correct": 1, "tokens": 56, "logits": [10.3125, 9.375, 3.640625, 2.171875]}
+{"task": "ARC-Challenge", "idx": 127, "gold": 0, "guess": 1, "correct": 0, "tokens": 66, "logits": [10.125, 12.75, 9.1875, 9.25]}
+{"task": "ARC-Challenge", "idx": 202, "gold": 0, "guess": 3, "correct": 0, "tokens": 78, "logits": [8.625, 6.53125, 9.8125, 13.3125]}
+{"task": "ARC-Challenge", "idx": 46, "gold": 3, "guess": 3, "correct": 1, "tokens": 82, "logits": [8.75, 7.6875, 9.75, 13.3125]}
+{"task": "ARC-Challenge", "idx": 32, "gold": 3, "guess": 2, "correct": 0, "tokens": 178, "logits": [9.1875, 10.875, 11.25, 10.6875]}
+{"task": "OpenBookQA", "idx": 161, "gold": 2, "guess": 0, "correct": 0, "tokens": 78, "logits": [11.375, 10.625, 5.8125, 6.40625]}
+{"task": "OpenBookQA", "idx": 299, "gold": 1, "guess": 1, "correct": 1, "tokens": 77, "logits": [10.5, 12.875, 11.0625, 6.78125]}
+{"task": "OpenBookQA", "idx": 163, "gold": 0, "guess": 2, "correct": 0, "tokens": 71, "logits": [11.75, 9.25, 13.75, 5.59375]}
+{"task": "OpenBookQA", "idx": 87, "gold": 1, "guess": 3, "correct": 0, "tokens": 64, "logits": [3.3125, 6.75, 8.625, 12.4375]}
+{"task": "OpenBookQA", "idx": 338, "gold": 3, "guess": 0, "correct": 0, "tokens": 76, "logits": [11.6875, 11.6875, 10.6875, 10.625]}
+{"task": "OpenBookQA", "idx": 359, "gold": 0, "guess": 0, "correct": 1, "tokens": 55, "logits": [12.75, 7.03125, 5.1875, 3.078125]}
+{"task": "OpenBookQA", "idx": 473, "gold": 3, "guess": 1, "correct": 0, "tokens": 53, "logits": [4.5625, 12.4375, 8.0, 10.5625]}
+{"task": "OpenBookQA", "idx": 269, "gold": 3, "guess": 1, "correct": 0, "tokens": 86, "logits": [10.125, 12.3125, 9.0625, 10.625]}
+{"task": "OpenBookQA", "idx": 248, "gold": 1, "guess": 1, "correct": 1, "tokens": 114, "logits": [9.75, 12.9375, 8.8125, 8.0625]}
+{"task": "OpenBookQA", "idx": 413, "gold": 3, "guess": 2, "correct": 0, "tokens": 72, "logits": [9.5625, 10.375, 10.75, 7.5625]}
+{"task": "OpenBookQA", "idx": 275, "gold": 1, "guess": 1, "correct": 1, "tokens": 85, "logits": [8.875, 10.875, 4.46875, 5.6875]}
+{"task": "OpenBookQA", "idx": 180, "gold": 2, "guess": 2, "correct": 1, "tokens": 74, "logits": [9.625, 7.5, 12.0625, 10.0]}
+{"task": "OpenBookQA", "idx": 261, "gold": 2, "guess": 0, "correct": 0, "tokens": 75, "logits": [12.6875, 6.46875, 7.28125, 5.96875]}
+{"task": "OpenBookQA", "idx": 187, "gold": 2, "guess": 1, "correct": 0, "tokens": 108, "logits": [10.4375, 12.6875, 12.5, 9.1875]}
+{"task": "OpenBookQA", "idx": 93, "gold": 3, "guess": 1, "correct": 0, "tokens": 54, "logits": [11.8125, 12.4375, 12.4375, 7.59375]}
+{"task": "OpenBookQA", "idx": 82, "gold": 3, "guess": 0, "correct": 0, "tokens": 57, "logits": [11.25, 11.25, 10.0625, 8.125]}
+{"task": "OpenBookQA", "idx": 474, "gold": 0, "guess": 1, "correct": 0, "tokens": 72, "logits": [11.5625, 13.5, 10.0, 8.9375]}
+{"task": "OpenBookQA", "idx": 461, "gold": 0, "guess": 3, "correct": 0, "tokens": 54, "logits": [7.8125, 6.875, 9.5625, 10.375]}
+{"task": "OpenBookQA", "idx": 30, "gold": 1, "guess": 1, "correct": 1, "tokens": 89, "logits": [6.03125, 13.625, 6.84375, 6.75]}
+{"task": "OpenBookQA", "idx": 290, "gold": 2, "guess": 2, "correct": 1, "tokens": 72, "logits": [6.5625, 11.6875, 13.9375, 4.5625]}
+{"task": "OpenBookQA", "idx": 277, "gold": 1, "guess": 1, "correct": 1, "tokens": 111, "logits": [8.5625, 11.6875, 6.21875, 6.84375]}
+{"task": "OpenBookQA", "idx": 381, "gold": 3, "guess": 3, "correct": 1, "tokens": 76, "logits": [10.1875, 9.0625, 9.0625, 12.9375]}
+{"task": "OpenBookQA", "idx": 6, "gold": 1, "guess": 1, "correct": 1, "tokens": 63, "logits": [8.625, 13.8125, 7.46875, 5.40625]}
+{"task": "OpenBookQA", "idx": 183, "gold": 2, "guess": 2, "correct": 1, "tokens": 79, "logits": [7.65625, 9.3125, 9.5625, 8.6875]}
+{"task": "OpenBookQA", "idx": 240, "gold": 3, "guess": 0, "correct": 0, "tokens": 57, "logits": [9.6875, 3.609375, 4.125, 5.1875]}
+{"task": "OpenBookQA", "idx": 59, "gold": 1, "guess": 1, "correct": 1, "tokens": 84, "logits": [5.125, 13.4375, 6.59375, 6.40625]}
+{"task": "OpenBookQA", "idx": 331, "gold": 0, "guess": 0, "correct": 1, "tokens": 73, "logits": [11.5, 10.3125, 8.0625, 7.78125]}
+{"task": "OpenBookQA", "idx": 220, "gold": 2, "guess": 3, "correct": 0, "tokens": 56, "logits": [10.8125, 11.4375, 11.3125, 12.1875]}
+{"task": "OpenBookQA", "idx": 479, "gold": 3, "guess": 3, "correct": 1, "tokens": 66, "logits": [10.4375, 11.9375, 8.75, 12.375]}
+{"task": "OpenBookQA", "idx": 263, "gold": 0, "guess": 0, "correct": 1, "tokens": 81, "logits": [10.5625, 6.3125, 7.125, 8.125]}
+{"task": "OpenBookQA", "idx": 271, "gold": 2, "guess": 1, "correct": 0, "tokens": 70, "logits": [12.875, 14.9375, 10.5, 10.125]}
+{"task": "OpenBookQA", "idx": 469, "gold": 1, "guess": 1, "correct": 1, "tokens": 72, "logits": [10.0, 13.25, 10.3125, 6.65625]}
+{"task": "OpenBookQA", "idx": 204, "gold": 2, "guess": 2, "correct": 1, "tokens": 70, "logits": [8.5625, 9.625, 13.75, 4.3125]}
+{"task": "OpenBookQA", "idx": 133, "gold": 0, "guess": 1, "correct": 0, "tokens": 57, "logits": [10.0, 15.125, 6.875, 7.21875]}
+{"task": "OpenBookQA", "idx": 3, "gold": 0, "guess": 1, "correct": 0, "tokens": 62, "logits": [12.4375, 13.5625, 11.1875, 11.25]}
+{"task": "OpenBookQA", "idx": 415, "gold": 3, "guess": 1, "correct": 0, "tokens": 62, "logits": [10.0625, 10.75, 6.21875, 5.96875]}
+{"task": "OpenBookQA", "idx": 427, "gold": 0, "guess": 0, "correct": 1, "tokens": 61, "logits": [12.625, 8.25, 6.59375, 4.5]}
+{"task": "OpenBookQA", "idx": 62, "gold": 1, "guess": 1, "correct": 1, "tokens": 97, "logits": [8.4375, 13.9375, 8.1875, 10.375]}
+{"task": "OpenBookQA", "idx": 494, "gold": 1, "guess": 1, "correct": 1, "tokens": 61, "logits": [10.125, 14.8125, 8.0625, 7.75]}
+{"task": "OpenBookQA", "idx": 171, "gold": 3, "guess": 3, "correct": 1, "tokens": 51, "logits": [7.375, 9.8125, 9.5625, 12.125]}
+{"task": "OpenBookQA", "idx": 471, "gold": 2, "guess": 0, "correct": 0, "tokens": 63, "logits": [11.6875, 11.3125, 10.1875, 9.75]}
+{"task": "OpenBookQA", "idx": 286, "gold": 0, "guess": 0, "correct": 1, "tokens": 62, "logits": [12.625, 11.625, 10.8125, 8.0625]}
+{"task": "OpenBookQA", "idx": 374, "gold": 2, "guess": 2, "correct": 1, "tokens": 68, "logits": [11.1875, 9.0625, 13.5, 10.4375]}
+{"task": "OpenBookQA", "idx": 140, "gold": 0, "guess": 0, "correct": 1, "tokens": 66, "logits": [11.375, 9.0, 10.625, 6.34375]}
+{"task": "OpenBookQA", "idx": 318, "gold": 0, "guess": 1, "correct": 0, "tokens": 69, "logits": [11.5625, 12.3125, 9.3125, 10.0625]}
+{"task": "OpenBookQA", "idx": 73, "gold": 3, "guess": 3, "correct": 1, "tokens": 57, "logits": [5.9375, 6.4375, 6.25, 15.375]}
+{"task": "OpenBookQA", "idx": 406, "gold": 1, "guess": 1, "correct": 1, "tokens": 81, "logits": [11.25, 12.0, 11.8125, 9.6875]}
+{"task": "OpenBookQA", "idx": 445, "gold": 3, "guess": 0, "correct": 0, "tokens": 69, "logits": [10.6875, 8.875, 6.8125, 7.03125]}
+{"task": "OpenBookQA", "idx": 224, "gold": 1, "guess": 1, "correct": 1, "tokens": 75, "logits": [10.75, 12.375, 10.0, 9.25]}
+{"task": "OpenBookQA", "idx": 150, "gold": 0, "guess": 1, "correct": 0, "tokens": 60, "logits": [9.4375, 12.25, 7.5, 8.5]}
+{"task": "OpenBookQA", "idx": 420, "gold": 3, "guess": 0, "correct": 0, "tokens": 60, "logits": [9.4375, 7.90625, 5.0, 8.0]}
+{"task": "OpenBookQA", "idx": 105, "gold": 3, "guess": 3, "correct": 1, "tokens": 68, "logits": [8.8125, 8.375, 8.125, 15.0625]}
+{"task": "OpenBookQA", "idx": 228, "gold": 2, "guess": 3, "correct": 0, "tokens": 57, "logits": [9.3125, 7.625, 6.53125, 9.5]}
+{"task": "OpenBookQA", "idx": 416, "gold": 0, "guess": 0, "correct": 1, "tokens": 73, "logits": [12.5625, 10.0, 11.6875, 11.625]}
+{"task": "OpenBookQA", "idx": 162, "gold": 3, "guess": 3, "correct": 1, "tokens": 53, "logits": [8.375, 8.5, 8.0, 11.6875]}
+{"task": "OpenBookQA", "idx": 434, "gold": 3, "guess": 3, "correct": 1, "tokens": 114, "logits": [6.84375, 6.21875, 7.8125, 13.6875]}
+{"task": "OpenBookQA", "idx": 135, "gold": 1, "guess": 1, "correct": 1, "tokens": 62, "logits": [6.375, 14.0, 3.734375, 5.78125]}
+{"task": "OpenBookQA", "idx": 365, "gold": 0, "guess": 1, "correct": 0, "tokens": 84, "logits": [9.625, 11.0, 7.5, 7.84375]}
+{"task": "OpenBookQA", "idx": 70, "gold": 0, "guess": 0, "correct": 1, "tokens": 77, "logits": [11.375, 6.03125, 6.4375, 4.6875]}
+{"task": "OpenBookQA", "idx": 75, "gold": 3, "guess": 3, "correct": 1, "tokens": 55, "logits": [5.25, 6.96875, 7.0625, 11.1875]}
+{"task": "OpenBookQA", "idx": 443, "gold": 3, "guess": 2, "correct": 0, "tokens": 60, "logits": [9.5, 9.125, 14.375, 8.1875]}
+{"task": "OpenBookQA", "idx": 198, "gold": 1, "guess": 1, "correct": 1, "tokens": 76, "logits": [10.625, 13.375, 8.8125, 6.5625]}
+{"task": "OpenBookQA", "idx": 481, "gold": 3, "guess": 3, "correct": 1, "tokens": 62, "logits": [6.71875, 9.125, 10.25, 14.6875]}
+{"task": "OpenBookQA", "idx": 193, "gold": 3, "guess": 2, "correct": 0, "tokens": 58, "logits": [8.6875, 10.1875, 10.9375, 7.84375]}
+{"task": "OpenBookQA", "idx": 409, "gold": 1, "guess": 1, "correct": 1, "tokens": 60, "logits": [7.9375, 13.0625, 8.375, 8.25]}
+{"task": "OpenBookQA", "idx": 51, "gold": 1, "guess": 1, "correct": 1, "tokens": 76, "logits": [6.9375, 13.5625, 7.0, 5.1875]}
+{"task": "OpenBookQA", "idx": 401, "gold": 3, "guess": 0, "correct": 0, "tokens": 59, "logits": [9.375, 2.84375, 0.1943359375, 0.431640625]}
+{"task": "OpenBookQA", "idx": 322, "gold": 0, "guess": 0, "correct": 1, "tokens": 70, "logits": [12.6875, 8.5625, 8.1875, 4.875]}
+{"task": "OpenBookQA", "idx": 311, "gold": 0, "guess": 0, "correct": 1, "tokens": 55, "logits": [10.0625, 5.75, 4.59375, 3.84375]}
+{"task": "OpenBookQA", "idx": 138, "gold": 3, "guess": 2, "correct": 0, "tokens": 63, "logits": [10.6875, 13.0625, 13.8125, 10.9375]}
+{"task": "OpenBookQA", "idx": 308, "gold": 2, "guess": 1, "correct": 0, "tokens": 54, "logits": [9.9375, 14.3125, 10.3125, 8.3125]}
+{"task": "OpenBookQA", "idx": 219, "gold": 2, "guess": 2, "correct": 1, "tokens": 65, "logits": [10.25, 9.8125, 12.5, 7.84375]}
+{"task": "OpenBookQA", "idx": 418, "gold": 3, "guess": 3, "correct": 1, "tokens": 66, "logits": [4.40625, 5.375, 11.0, 12.8125]}
+{"task": "OpenBookQA", "idx": 346, "gold": 3, "guess": 0, "correct": 0, "tokens": 63, "logits": [12.25, 9.8125, 9.5, 11.625]}
+{"task": "OpenBookQA", "idx": 325, "gold": 0, "guess": 1, "correct": 0, "tokens": 54, "logits": [8.0, 11.75, 7.875, 7.46875]}
+{"task": "OpenBookQA", "idx": 179, "gold": 1, "guess": 1, "correct": 1, "tokens": 58, "logits": [5.8125, 15.25, 6.5625, 5.21875]}
+{"task": "OpenBookQA", "idx": 329, "gold": 0, "guess": 0, "correct": 1, "tokens": 69, "logits": [11.5625, 4.375, 3.828125, 3.5]}
+{"task": "OpenBookQA", "idx": 281, "gold": 0, "guess": 3, "correct": 0, "tokens": 66, "logits": [11.3125, 10.0, 11.375, 11.4375]}
+{"task": "OpenBookQA", "idx": 375, "gold": 3, "guess": 1, "correct": 0, "tokens": 70, "logits": [9.125, 12.875, 12.1875, 11.4375]}
+{"task": "OpenBookQA", "idx": 268, "gold": 1, "guess": 1, "correct": 1, "tokens": 64, "logits": [4.8125, 12.9375, 3.28125, 3.625]}
+{"task": "OpenBookQA", "idx": 496, "gold": 3, "guess": 1, "correct": 0, "tokens": 60, "logits": [12.375, 13.125, 10.25, 12.0]}
+{"task": "OpenBookQA", "idx": 211, "gold": 1, "guess": 1, "correct": 1, "tokens": 74, "logits": [9.125, 12.5, 7.71875, 8.6875]}
+{"task": "OpenBookQA", "idx": 28, "gold": 1, "guess": 1, "correct": 1, "tokens": 73, "logits": [10.1875, 12.8125, 9.1875, 8.5625]}
+{"task": "OpenBookQA", "idx": 276, "gold": 1, "guess": 2, "correct": 0, "tokens": 67, "logits": [9.5625, 10.5, 11.375, 6.75]}
+{"task": "OpenBookQA", "idx": 316, "gold": 2, "guess": 2, "correct": 1, "tokens": 78, "logits": [8.375, 12.625, 13.25, 7.875]}
+{"task": "OpenBookQA", "idx": 467, "gold": 0, "guess": 0, "correct": 1, "tokens": 52, "logits": [11.0, 7.1875, 7.46875, 8.875]}
+{"task": "OpenBookQA", "idx": 387, "gold": 1, "guess": 1, "correct": 1, "tokens": 80, "logits": [9.1875, 13.0625, 8.25, 6.09375]}
+{"task": "OpenBookQA", "idx": 368, "gold": 0, "guess": 0, "correct": 1, "tokens": 62, "logits": [10.875, 2.5625, 1.5703125, 1.875]}
+{"task": "OpenBookQA", "idx": 489, "gold": 3, "guess": 3, "correct": 1, "tokens": 56, "logits": [4.21875, 5.875, 7.375, 13.8125]}
+{"task": "OpenBookQA", "idx": 492, "gold": 2, "guess": 3, "correct": 0, "tokens": 62, "logits": [8.75, 9.5625, 8.75, 11.9375]}
+{"task": "OpenBookQA", "idx": 246, "gold": 0, "guess": 3, "correct": 0, "tokens": 74, "logits": [8.8125, 9.8125, 10.3125, 12.625]}
+{"task": "OpenBookQA", "idx": 417, "gold": 0, "guess": 0, "correct": 1, "tokens": 58, "logits": [12.75, 10.6875, 12.4375, 9.1875]}
+{"task": "OpenBookQA", "idx": 394, "gold": 1, "guess": 1, "correct": 1, "tokens": 65, "logits": [5.8125, 13.4375, 4.875, 4.34375]}
+{"task": "OpenBookQA", "idx": 172, "gold": 0, "guess": 3, "correct": 0, "tokens": 82, "logits": [10.4375, 6.625, 7.59375, 11.0]}
+{"task": "OpenBookQA", "idx": 141, "gold": 2, "guess": 0, "correct": 0, "tokens": 69, "logits": [11.375, 10.75, 9.625, 9.125]}
+{"task": "OpenBookQA", "idx": 460, "gold": 3, "guess": 2, "correct": 0, "tokens": 60, "logits": [7.46875, 8.625, 11.0625, 9.0625]}
+{"task": "OpenBookQA", "idx": 493, "gold": 2, "guess": 3, "correct": 0, "tokens": 78, "logits": [8.4375, 9.125, 12.0, 12.875]}
+{"task": "OpenBookQA", "idx": 428, "gold": 3, "guess": 2, "correct": 0, "tokens": 59, "logits": [3.390625, 5.9375, 13.75, 4.90625]}
+{"task": "OpenBookQA", "idx": 199, "gold": 3, "guess": 3, "correct": 1, "tokens": 75, "logits": [9.0, 10.1875, 8.375, 11.6875]}
+{"task": "OpenBookQA", "idx": 472, "gold": 3, "guess": 3, "correct": 1, "tokens": 54, "logits": [10.0625, 8.4375, 10.125, 12.75]}
+{"task": "OpenBookQA", "idx": 234, "gold": 0, "guess": 3, "correct": 0, "tokens": 59, "logits": [6.5, 5.625, 7.21875, 14.0625]}
+{"task": "OpenBookQA", "idx": 226, "gold": 3, "guess": 3, "correct": 1, "tokens": 76, "logits": [7.28125, 7.5625, 8.8125, 12.4375]}
+{"task": "OpenBookQA", "idx": 404, "gold": 0, "guess": 1, "correct": 0, "tokens": 79, "logits": [11.25, 12.125, 8.875, 6.84375]}
+{"task": "OpenBookQA", "idx": 366, "gold": 1, "guess": 1, "correct": 1, "tokens": 75, "logits": [10.75, 13.8125, 9.25, 7.4375]}
+{"task": "OpenBookQA", "idx": 11, "gold": 0, "guess": 0, "correct": 1, "tokens": 70, "logits": [11.9375, 8.6875, 7.34375, 7.3125]}
+{"task": "OpenBookQA", "idx": 305, "gold": 0, "guess": 2, "correct": 0, "tokens": 83, "logits": [12.25, 11.25, 14.9375, 11.375]}
+{"task": "OpenBookQA", "idx": 257, "gold": 1, "guess": 1, "correct": 1, "tokens": 60, "logits": [12.8125, 13.0625, 8.0, 9.375]}
+{"task": "OpenBookQA", "idx": 81, "gold": 3, "guess": 1, "correct": 0, "tokens": 65, "logits": [8.875, 10.9375, 7.8125, 10.5625]}
+{"task": "OpenBookQA", "idx": 72, "gold": 1, "guess": 1, "correct": 1, "tokens": 55, "logits": [7.84375, 14.125, 11.8125, 7.46875]}
+{"task": "OpenBookQA", "idx": 152, "gold": 3, "guess": 0, "correct": 0, "tokens": 56, "logits": [11.9375, 9.75, 11.625, 9.8125]}
+{"task": "OpenBookQA", "idx": 439, "gold": 3, "guess": 0, "correct": 0, "tokens": 56, "logits": [11.5, 7.0, 7.375, 5.4375]}
+{"task": "OpenBookQA", "idx": 91, "gold": 2, "guess": 2, "correct": 1, "tokens": 60, "logits": [9.1875, 8.8125, 10.9375, 7.71875]}
+{"task": "OpenBookQA", "idx": 454, "gold": 1, "guess": 1, "correct": 1, "tokens": 76, "logits": [8.4375, 14.125, 10.1875, 8.9375]}
+{"task": "OpenBookQA", "idx": 143, "gold": 0, "guess": 0, "correct": 1, "tokens": 59, "logits": [11.8125, 11.6875, 9.25, 7.625]}
+{"task": "OpenBookQA", "idx": 54, "gold": 0, "guess": 0, "correct": 1, "tokens": 54, "logits": [11.0, 5.65625, 3.8125, 3.296875]}
+{"task": "OpenBookQA", "idx": 405, "gold": 3, "guess": 3, "correct": 1, "tokens": 74, "logits": [10.8125, 8.6875, 6.75, 11.5625]}
+{"task": "OpenBookQA", "idx": 423, "gold": 3, "guess": 1, "correct": 0, "tokens": 87, "logits": [9.625, 11.75, 9.5, 10.1875]}
+{"task": "OpenBookQA", "idx": 131, "gold": 1, "guess": 1, "correct": 1, "tokens": 129, "logits": [8.875, 13.1875, 11.4375, 8.5625]}
+{"task": "OpenBookQA", "idx": 98, "gold": 3, "guess": 3, "correct": 1, "tokens": 65, "logits": [8.875, 7.25, 9.125, 13.5625]}
+{"task": "OpenBookQA", "idx": 485, "gold": 0, "guess": 0, "correct": 1, "tokens": 58, "logits": [13.4375, 7.4375, 11.125, 5.625]}
+{"task": "OpenBookQA", "idx": 245, "gold": 1, "guess": 1, "correct": 1, "tokens": 58, "logits": [9.9375, 13.8125, 7.78125, 7.875]}
+{"task": "OpenBookQA", "idx": 309, "gold": 2, "guess": 1, "correct": 0, "tokens": 58, "logits": [10.1875, 11.5, 7.875, 7.78125]}
+{"task": "OpenBookQA", "idx": 348, "gold": 2, "guess": 2, "correct": 1, "tokens": 86, "logits": [9.6875, 10.8125, 12.75, 9.9375]}
+{"task": "OpenBookQA", "idx": 373, "gold": 2, "guess": 2, "correct": 1, "tokens": 69, "logits": [8.0, 11.125, 12.3125, 9.8125]}
+{"task": "OpenBookQA", "idx": 50, "gold": 1, "guess": 1, "correct": 1, "tokens": 60, "logits": [8.0, 11.5625, 5.78125, 4.96875]}
+{"task": "OpenBookQA", "idx": 39, "gold": 2, "guess": 1, "correct": 0, "tokens": 77, "logits": [9.125, 13.625, 11.25, 8.3125]}
+{"task": "OpenBookQA", "idx": 108, "gold": 1, "guess": 1, "correct": 1, "tokens": 65, "logits": [11.25, 11.5, 9.125, 8.125]}
+{"task": "OpenBookQA", "idx": 151, "gold": 0, "guess": 1, "correct": 0, "tokens": 74, "logits": [10.9375, 13.4375, 8.0, 8.8125]}
+{"task": "SciQ", "idx": 344, "gold": 0, "guess": 0, "correct": 1, "tokens": 171, "logits": [11.75, 4.84375, 3.0625, 4.75]}
+{"task": "SciQ", "idx": 531, "gold": 3, "guess": 3, "correct": 1, "tokens": 147, "logits": [6.8125, 6.4375, 3.890625, 13.875]}
+{"task": "SciQ", "idx": 138, "gold": 0, "guess": 0, "correct": 1, "tokens": 99, "logits": [12.4375, 12.0, 10.125, 8.6875]}
+{"task": "SciQ", "idx": 944, "gold": 1, "guess": 1, "correct": 1, "tokens": 158, "logits": [5.9375, 13.6875, 5.28125, 6.8125]}
+{"task": "SciQ", "idx": 617, "gold": 1, "guess": 1, "correct": 1, "tokens": 131, "logits": [8.875, 14.125, 4.6875, 4.34375]}
+{"task": "SciQ", "idx": 620, "gold": 2, "guess": 2, "correct": 1, "tokens": 177, "logits": [5.65625, 9.125, 14.75, 5.8125]}
+{"task": "SciQ", "idx": 928, "gold": 0, "guess": 0, "correct": 1, "tokens": 122, "logits": [13.625, 6.65625, 9.0, 5.1875]}
+{"task": "SciQ", "idx": 668, "gold": 0, "guess": 0, "correct": 1, "tokens": 196, "logits": [12.8125, 3.25, 3.609375, 3.0]}
+{"task": "SciQ", "idx": 165, "gold": 1, "guess": 1, "correct": 1, "tokens": 78, "logits": [10.1875, 12.3125, 7.53125, 6.03125]}
+{"task": "SciQ", "idx": 40, "gold": 0, "guess": 0, "correct": 1, "tokens": 108, "logits": [11.0, 6.46875, 2.59375, 4.6875]}
+{"task": "SciQ", "idx": 96, "gold": 1, "guess": 1, "correct": 1, "tokens": 151, "logits": [6.40625, 14.875, 6.40625, 6.90625]}
+{"task": "SciQ", "idx": 908, "gold": 1, "guess": 1, "correct": 1, "tokens": 91, "logits": [8.0625, 13.875, 7.34375, 7.28125]}
+{"task": "SciQ", "idx": 187, "gold": 1, "guess": 1, "correct": 1, "tokens": 193, "logits": [5.5, 14.8125, 3.5625, 5.625]}
+{"task": "SciQ", "idx": 998, "gold": 2, "guess": 2, "correct": 1, "tokens": 233, "logits": [5.375, 6.6875, 14.875, 7.1875]}
+{"task": "SciQ", "idx": 250, "gold": 1, "guess": 1, "correct": 1, "tokens": 302, "logits": [6.4375, 14.875, 5.25, 7.78125]}
+{"task": "SciQ", "idx": 291, "gold": 3, "guess": 3, "correct": 1, "tokens": 178, "logits": [5.09375, 4.34375, 11.6875, 12.625]}
+{"task": "SciQ", "idx": 21, "gold": 3, "guess": 3, "correct": 1, "tokens": 69, "logits": [3.234375, 6.6875, 5.1875, 11.125]}
+{"task": "SciQ", "idx": 334, "gold": 3, "guess": 3, "correct": 1, "tokens": 120, "logits": [6.34375, 5.5625, 4.40625, 13.1875]}
+{"task": "SciQ", "idx": 343, "gold": 2, "guess": 2, "correct": 1, "tokens": 134, "logits": [6.4375, 6.25, 14.4375, 5.09375]}
+{"task": "SciQ", "idx": 938, "gold": 0, "guess": 0, "correct": 1, "tokens": 109, "logits": [10.625, 7.6875, 5.71875, 6.5625]}
+{"task": "SciQ", "idx": 190, "gold": 3, "guess": 3, "correct": 1, "tokens": 120, "logits": [3.921875, 5.90625, 4.53125, 12.4375]}
+{"task": "SciQ", "idx": 988, "gold": 2, "guess": 2, "correct": 1, "tokens": 101, "logits": [7.03125, 12.25, 14.0625, 8.375]}
+{"task": "SciQ", "idx": 468, "gold": 2, "guess": 2, "correct": 1, "tokens": 130, "logits": [5.25, 8.75, 13.875, 5.90625]}
+{"task": "SciQ", "idx": 436, "gold": 1, "guess": 1, "correct": 1, "tokens": 93, "logits": [2.96875, 12.25, 0.62890625, 1.4921875]}
+{"task": "SciQ", "idx": 352, "gold": 1, "guess": 3, "correct": 0, "tokens": 65, "logits": [3.765625, 11.0, 6.4375, 12.4375]}
+{"task": "SciQ", "idx": 551, "gold": 0, "guess": 0, "correct": 1, "tokens": 130, "logits": [10.875, 5.875, 3.203125, 2.90625]}
+{"task": "SciQ", "idx": 596, "gold": 3, "guess": 0, "correct": 0, "tokens": 108, "logits": [10.6875, 10.1875, 10.5, 9.8125]}
+{"task": "SciQ", "idx": 13, "gold": 1, "guess": 1, "correct": 1, "tokens": 107, "logits": [7.1875, 15.5, 7.84375, 12.0]}
+{"task": "SciQ", "idx": 524, "gold": 0, "guess": 0, "correct": 1, "tokens": 72, "logits": [9.8125, 2.25, 1.3359375, 1.765625]}
+{"task": "SciQ", "idx": 718, "gold": 3, "guess": 3, "correct": 1, "tokens": 122, "logits": [5.4375, 6.21875, 9.5625, 14.375]}
+{"task": "SciQ", "idx": 337, "gold": 2, "guess": 2, "correct": 1, "tokens": 85, "logits": [4.5, 5.28125, 13.9375, 3.46875]}
+{"task": "SciQ", "idx": 969, "gold": 2, "guess": 2, "correct": 1, "tokens": 83, "logits": [5.5625, 5.8125, 14.5, 3.546875]}
+{"task": "SciQ", "idx": 573, "gold": 1, "guess": 1, "correct": 1, "tokens": 174, "logits": [2.671875, 12.9375, 2.1875, 3.234375]}
+{"task": "SciQ", "idx": 396, "gold": 0, "guess": 0, "correct": 1, "tokens": 143, "logits": [10.5625, 2.9375, 2.109375, 3.171875]}
+{"task": "SciQ", "idx": 528, "gold": 0, "guess": 0, "correct": 1, "tokens": 186, "logits": [12.6875, 9.1875, 6.96875, 8.0625]}
+{"task": "SciQ", "idx": 113, "gold": 0, "guess": 0, "correct": 1, "tokens": 120, "logits": [11.0, 1.453125, 2.609375, 3.8125]}
+{"task": "SciQ", "idx": 760, "gold": 3, "guess": 3, "correct": 1, "tokens": 132, "logits": [9.125, 12.0625, 5.21875, 12.6875]}
+{"task": "SciQ", "idx": 350, "gold": 2, "guess": 2, "correct": 1, "tokens": 80, "logits": [8.75, 8.3125, 13.4375, 6.125]}
+{"task": "SciQ", "idx": 616, "gold": 3, "guess": 3, "correct": 1, "tokens": 113, "logits": [6.6875, 7.5625, 6.625, 14.25]}
+{"task": "SciQ", "idx": 564, "gold": 1, "guess": 1, "correct": 1, "tokens": 185, "logits": [2.578125, 13.1875, 4.0625, 3.765625]}
+{"task": "SciQ", "idx": 876, "gold": 2, "guess": 2, "correct": 1, "tokens": 120, "logits": [6.375, 6.40625, 13.5, 10.625]}
+{"task": "SciQ", "idx": 292, "gold": 0, "guess": 0, "correct": 1, "tokens": 89, "logits": [12.0, 4.03125, 2.21875, 4.5625]}
+{"task": "SciQ", "idx": 625, "gold": 1, "guess": 1, "correct": 1, "tokens": 128, "logits": [5.28125, 13.5625, 4.625, 5.5625]}
+{"task": "SciQ", "idx": 454, "gold": 0, "guess": 2, "correct": 0, "tokens": 64, "logits": [6.46875, 6.0, 11.8125, 6.3125]}
+{"task": "SciQ", "idx": 839, "gold": 3, "guess": 3, "correct": 1, "tokens": 164, "logits": [4.65625, 5.78125, 8.625, 12.0625]}
+{"task": "SciQ", "idx": 708, "gold": 0, "guess": 0, "correct": 1, "tokens": 280, "logits": [10.5625, 2.03125, 1.5, 3.15625]}
+{"task": "SciQ", "idx": 967, "gold": 3, "guess": 3, "correct": 1, "tokens": 77, "logits": [5.0625, 6.46875, 6.0, 15.0]}
+{"task": "SciQ", "idx": 695, "gold": 0, "guess": 0, "correct": 1, "tokens": 218, "logits": [12.375, 6.84375, 4.0625, 6.4375]}
+{"task": "SciQ", "idx": 520, "gold": 3, "guess": 3, "correct": 1, "tokens": 135, "logits": [7.3125, 4.09375, 10.1875, 11.625]}
+{"task": "SciQ", "idx": 248, "gold": 1, "guess": 3, "correct": 0, "tokens": 56, "logits": [8.125, 11.125, 8.0625, 14.0625]}
+{"task": "SciQ", "idx": 240, "gold": 0, "guess": 0, "correct": 1, "tokens": 340, "logits": [12.25, 9.875, 8.4375, 7.5]}
+{"task": "SciQ", "idx": 844, "gold": 1, "guess": 3, "correct": 0, "tokens": 59, "logits": [5.21875, 10.625, 4.09375, 11.125]}
+{"task": "SciQ", "idx": 110, "gold": 1, "guess": 1, "correct": 1, "tokens": 94, "logits": [3.03125, 11.75, 1.1484375, 2.359375]}
+{"task": "SciQ", "idx": 771, "gold": 3, "guess": 3, "correct": 1, "tokens": 132, "logits": [2.515625, 5.28125, 6.90625, 13.75]}
+{"task": "SciQ", "idx": 235, "gold": 0, "guess": 0, "correct": 1, "tokens": 66, "logits": [9.625, 2.984375, 1.2421875, 1.7265625]}
+{"task": "SciQ", "idx": 270, "gold": 1, "guess": 1, "correct": 1, "tokens": 71, "logits": [5.53125, 13.875, 4.09375, 4.125]}
+{"task": "SciQ", "idx": 982, "gold": 0, "guess": 0, "correct": 1, "tokens": 209, "logits": [12.1875, 4.03125, 3.3125, 5.90625]}
+{"task": "SciQ", "idx": 201, "gold": 1, "guess": 1, "correct": 1, "tokens": 139, "logits": [5.5, 13.8125, 3.046875, 4.9375]}
+{"task": "SciQ", "idx": 763, "gold": 0, "guess": 2, "correct": 0, "tokens": 55, "logits": [10.6875, 7.03125, 13.0625, 10.625]}
+{"task": "SciQ", "idx": 569, "gold": 3, "guess": 3, "correct": 1, "tokens": 154, "logits": [5.90625, 7.4375, 8.6875, 13.5]}
+{"task": "SciQ", "idx": 593, "gold": 1, "guess": 2, "correct": 0, "tokens": 63, "logits": [6.875, 12.125, 12.875, 5.53125]}
+{"task": "SciQ", "idx": 230, "gold": 3, "guess": 3, "correct": 1, "tokens": 59, "logits": [5.09375, 5.90625, 5.75, 14.8125]}
+{"task": "SciQ", "idx": 58, "gold": 0, "guess": 0, "correct": 1, "tokens": 62, "logits": [10.0625, 0.341796875, 1.1015625, 1.6796875]}
+{"task": "SciQ", "idx": 736, "gold": 2, "guess": 2, "correct": 1, "tokens": 213, "logits": [4.125, 5.75, 13.375, 6.90625]}
+{"task": "SciQ", "idx": 84, "gold": 1, "guess": 1, "correct": 1, "tokens": 515, "logits": [6.90625, 14.1875, 5.71875, 6.0625]}
+{"task": "SciQ", "idx": 932, "gold": 1, "guess": 1, "correct": 1, "tokens": 181, "logits": [8.5625, 13.3125, 6.625, 5.4375]}
+{"task": "SciQ", "idx": 872, "gold": 2, "guess": 2, "correct": 1, "tokens": 111, "logits": [3.859375, 6.0625, 14.5, 2.78125]}
+{"task": "SciQ", "idx": 589, "gold": 2, "guess": 2, "correct": 1, "tokens": 141, "logits": [4.28125, 7.0625, 13.1875, 4.3125]}
+{"task": "SciQ", "idx": 889, "gold": 3, "guess": 3, "correct": 1, "tokens": 196, "logits": [10.1875, 10.25, 10.25, 12.4375]}
+{"task": "SciQ", "idx": 247, "gold": 0, "guess": 0, "correct": 1, "tokens": 93, "logits": [11.875, 6.09375, 3.671875, 4.75]}
+{"task": "SciQ", "idx": 544, "gold": 0, "guess": 0, "correct": 1, "tokens": 103, "logits": [11.5625, 6.8125, 7.5625, 10.125]}
+{"task": "SciQ", "idx": 238, "gold": 3, "guess": 0, "correct": 0, "tokens": 72, "logits": [11.1875, 6.0, 5.28125, 6.78125]}
+{"task": "SciQ", "idx": 244, "gold": 2, "guess": 2, "correct": 1, "tokens": 403, "logits": [4.4375, 6.8125, 13.875, 5.71875]}
+{"task": "SciQ", "idx": 852, "gold": 0, "guess": 0, "correct": 1, "tokens": 132, "logits": [12.6875, 4.78125, 3.375, 5.78125]}
+{"task": "SciQ", "idx": 588, "gold": 2, "guess": 2, "correct": 1, "tokens": 137, "logits": [4.78125, 7.3125, 13.875, 5.1875]}
+{"task": "SciQ", "idx": 780, "gold": 0, "guess": 0, "correct": 1, "tokens": 91, "logits": [12.1875, 2.828125, 1.2421875, 2.265625]}
+{"task": "SciQ", "idx": 725, "gold": 2, "guess": 2, "correct": 1, "tokens": 67, "logits": [10.8125, 9.8125, 13.6875, 6.375]}
+{"task": "SciQ", "idx": 494, "gold": 1, "guess": 1, "correct": 1, "tokens": 171, "logits": [4.59375, 14.5, 2.78125, 2.8125]}
+{"task": "SciQ", "idx": 522, "gold": 2, "guess": 2, "correct": 1, "tokens": 81, "logits": [5.71875, 4.84375, 14.125, 5.15625]}
+{"task": "SciQ", "idx": 916, "gold": 1, "guess": 1, "correct": 1, "tokens": 138, "logits": [9.0625, 12.3125, 11.625, 9.9375]}
+{"task": "SciQ", "idx": 920, "gold": 2, "guess": 2, "correct": 1, "tokens": 104, "logits": [3.828125, 7.3125, 12.0625, 11.75]}
+{"task": "SciQ", "idx": 38, "gold": 1, "guess": 1, "correct": 1, "tokens": 115, "logits": [6.90625, 13.0625, 3.953125, 5.25]}
+{"task": "SciQ", "idx": 195, "gold": 0, "guess": 0, "correct": 1, "tokens": 169, "logits": [11.125, 2.578125, 2.9375, 3.75]}
+{"task": "SciQ", "idx": 478, "gold": 2, "guess": 2, "correct": 1, "tokens": 84, "logits": [4.375, 4.375, 14.5, 4.21875]}
+{"task": "SciQ", "idx": 995, "gold": 2, "guess": 2, "correct": 1, "tokens": 155, "logits": [9.9375, 9.25, 14.1875, 5.5]}
+{"task": "SciQ", "idx": 752, "gold": 3, "guess": 3, "correct": 1, "tokens": 93, "logits": [4.53125, 4.71875, 4.75, 13.0]}
+{"task": "SciQ", "idx": 644, "gold": 0, "guess": 0, "correct": 1, "tokens": 382, "logits": [12.8125, 3.875, 3.03125, 5.375]}
+{"task": "SciQ", "idx": 271, "gold": 3, "guess": 3, "correct": 1, "tokens": 79, "logits": [9.6875, 8.6875, 10.625, 11.625]}
+{"task": "SciQ", "idx": 14, "gold": 2, "guess": 2, "correct": 1, "tokens": 184, "logits": [6.0, 6.34375, 14.0, 3.71875]}
+{"task": "SciQ", "idx": 664, "gold": 1, "guess": 1, "correct": 1, "tokens": 126, "logits": [8.25, 15.5625, 8.25, 8.375]}
+{"task": "SciQ", "idx": 379, "gold": 2, "guess": 2, "correct": 1, "tokens": 88, "logits": [3.0625, 4.3125, 13.1875, 4.40625]}
+{"task": "SciQ", "idx": 879, "gold": 0, "guess": 0, "correct": 1, "tokens": 199, "logits": [12.5625, 9.125, 3.859375, 4.625]}
+{"task": "SciQ", "idx": 957, "gold": 3, "guess": 3, "correct": 1, "tokens": 105, "logits": [8.0625, 7.78125, 7.0625, 14.5]}
+{"task": "SciQ", "idx": 622, "gold": 2, "guess": 2, "correct": 1, "tokens": 129, "logits": [8.8125, 9.25, 13.625, 5.4375]}
+{"task": "SciQ", "idx": 934, "gold": 0, "guess": 0, "correct": 1, "tokens": 113, "logits": [12.25, 9.9375, 5.375, 6.71875]}
+{"task": "SciQ", "idx": 177, "gold": 3, "guess": 2, "correct": 0, "tokens": 65, "logits": [9.875, 9.5625, 10.0625, 9.875]}
+{"task": "SciQ", "idx": 80, "gold": 1, "guess": 1, "correct": 1, "tokens": 112, "logits": [6.21875, 14.9375, 6.8125, 7.875]}
+{"task": "SciQ", "idx": 92, "gold": 3, "guess": 1, "correct": 0, "tokens": 286, "logits": [10.4375, 14.5, 10.9375, 12.0625]}
+{"task": "SciQ", "idx": 861, "gold": 3, "guess": 3, "correct": 1, "tokens": 145, "logits": [7.25, 6.21875, 10.25, 13.125]}
+{"task": "SciQ", "idx": 660, "gold": 1, "guess": 1, "correct": 1, "tokens": 237, "logits": [6.71875, 12.5625, 4.8125, 8.3125]}
+{"task": "SciQ", "idx": 136, "gold": 2, "guess": 2, "correct": 1, "tokens": 86, "logits": [6.5, 8.4375, 14.3125, 5.84375]}
+{"task": "SciQ", "idx": 815, "gold": 0, "guess": 0, "correct": 1, "tokens": 160, "logits": [11.125, 3.015625, 0.87109375, 2.578125]}
+{"task": "SciQ", "idx": 44, "gold": 1, "guess": 1, "correct": 1, "tokens": 263, "logits": [4.46875, 14.5625, 3.390625, 5.1875]}
+{"task": "SciQ", "idx": 184, "gold": 3, "guess": 3, "correct": 1, "tokens": 176, "logits": [9.5625, 9.1875, 5.25, 10.625]}
+{"task": "SciQ", "idx": 803, "gold": 0, "guess": 0, "correct": 1, "tokens": 62, "logits": [12.75, 6.625, 9.0, 3.40625]}
+{"task": "SciQ", "idx": 556, "gold": 3, "guess": 2, "correct": 0, "tokens": 63, "logits": [8.6875, 10.875, 13.875, 11.375]}
+{"task": "SciQ", "idx": 612, "gold": 2, "guess": 2, "correct": 1, "tokens": 157, "logits": [3.734375, 5.15625, 13.75, 6.75]}
+{"task": "SciQ", "idx": 430, "gold": 0, "guess": 0, "correct": 1, "tokens": 124, "logits": [9.0625, -0.2236328125, -1.171875, 1.3125]}
+{"task": "SciQ", "idx": 842, "gold": 1, "guess": 1, "correct": 1, "tokens": 96, "logits": [6.1875, 14.4375, 4.875, 5.78125]}
+{"task": "SciQ", "idx": 707, "gold": 1, "guess": 1, "correct": 1, "tokens": 186, "logits": [6.28125, 13.9375, 2.140625, 3.171875]}
+{"task": "SciQ", "idx": 130, "gold": 2, "guess": 2, "correct": 1, "tokens": 262, "logits": [8.6875, 6.90625, 14.125, 3.890625]}
+{"task": "SciQ", "idx": 943, "gold": 2, "guess": 2, "correct": 1, "tokens": 70, "logits": [4.6875, 6.5, 12.5, 2.78125]}
+{"task": "SciQ", "idx": 945, "gold": 0, "guess": 2, "correct": 0, "tokens": 64, "logits": [11.0625, 8.0625, 12.5625, 10.375]}
+{"task": "SciQ", "idx": 89, "gold": 3, "guess": 3, "correct": 1, "tokens": 93, "logits": [4.96875, 5.65625, 4.28125, 13.1875]}
+{"task": "SciQ", "idx": 683, "gold": 1, "guess": 1, "correct": 1, "tokens": 135, "logits": [6.5, 15.125, 4.0625, 5.8125]}
+{"task": "SciQ", "idx": 609, "gold": 1, "guess": 1, "correct": 1, "tokens": 384, "logits": [8.8125, 14.125, 5.1875, 5.5]}
+{"task": "SciQ", "idx": 413, "gold": 0, "guess": 0, "correct": 1, "tokens": 254, "logits": [11.75, 2.40625, 1.765625, 2.6875]}
+{"task": "SciQ", "idx": 232, "gold": 2, "guess": 2, "correct": 1, "tokens": 83, "logits": [9.5625, 13.75, 14.3125, 7.9375]}
+{"task": "SciQ", "idx": 361, "gold": 3, "guess": 3, "correct": 1, "tokens": 173, "logits": [7.15625, 6.6875, 6.8125, 14.6875]}
+{"task": "SciQ", "idx": 897, "gold": 3, "guess": 3, "correct": 1, "tokens": 113, "logits": [5.34375, 6.71875, 6.875, 13.0625]}
+{"task": "SciQ", "idx": 429, "gold": 3, "guess": 3, "correct": 1, "tokens": 116, "logits": [6.78125, 7.78125, 9.875, 15.125]}
+{"task": "SciQ", "idx": 527, "gold": 2, "guess": 2, "correct": 1, "tokens": 110, "logits": [5.84375, 6.1875, 13.25, 3.234375]}
+{"task": "SciQ", "idx": 890, "gold": 0, "guess": 0, "correct": 1, "tokens": 257, "logits": [12.125, 3.078125, 3.546875, 4.09375]}
+{"task": "SciQ", "idx": 287, "gold": 0, "guess": 0, "correct": 1, "tokens": 76, "logits": [13.75, 7.0, 6.6875, 12.1875]}
+{"task": "SciQ", "idx": 223, "gold": 3, "guess": 3, "correct": 1, "tokens": 80, "logits": [4.28125, 7.375, 6.0625, 14.5625]}
+{"task": "SciQ", "idx": 126, "gold": 1, "guess": 1, "correct": 1, "tokens": 137, "logits": [8.75, 13.4375, 5.3125, 8.3125]}
+{"task": "SciQ", "idx": 131, "gold": 2, "guess": 2, "correct": 1, "tokens": 116, "logits": [6.4375, 8.625, 15.0625, 7.71875]}
+{"task": "SciQ", "idx": 161, "gold": 3, "guess": 3, "correct": 1, "tokens": 80, "logits": [5.125, 5.40625, 4.09375, 12.75]}
+{"task": "WinoGrande", "idx": 283, "gold": 1, "guess": 1, "correct": 1, "tokens": 67, "logits": [9.5, 11.0625]}
+{"task": "WinoGrande", "idx": 403, "gold": 1, "guess": 1, "correct": 1, "tokens": 78, "logits": [10.5, 10.6875]}
+{"task": "WinoGrande", "idx": 1150, "gold": 1, "guess": 1, "correct": 1, "tokens": 63, "logits": [9.3125, 9.9375]}
+{"task": "WinoGrande", "idx": 394, "gold": 0, "guess": 0, "correct": 1, "tokens": 61, "logits": [12.3125, 8.5625]}
+{"task": "WinoGrande", "idx": 1094, "gold": 1, "guess": 0, "correct": 0, "tokens": 73, "logits": [9.9375, 9.0625]}
+{"task": "WinoGrande", "idx": 879, "gold": 1, "guess": 0, "correct": 0, "tokens": 65, "logits": [10.4375, 9.1875]}
+{"task": "WinoGrande", "idx": 1115, "gold": 0, "guess": 0, "correct": 1, "tokens": 69, "logits": [9.75, 9.4375]}
+{"task": "WinoGrande", "idx": 640, "gold": 1, "guess": 0, "correct": 0, "tokens": 61, "logits": [10.4375, 9.0625]}
+{"task": "WinoGrande", "idx": 1076, "gold": 0, "guess": 1, "correct": 0, "tokens": 63, "logits": [9.625, 12.25]}
+{"task": "WinoGrande", "idx": 347, "gold": 0, "guess": 1, "correct": 0, "tokens": 65, "logits": [10.5625, 12.625]}
+{"task": "WinoGrande", "idx": 410, "gold": 1, "guess": 0, "correct": 0, "tokens": 66, "logits": [10.9375, 10.0]}
+{"task": "WinoGrande", "idx": 377, "gold": 0, "guess": 0, "correct": 1, "tokens": 62, "logits": [10.8125, 10.5625]}
+{"task": "WinoGrande", "idx": 1027, "gold": 1, "guess": 0, "correct": 0, "tokens": 65, "logits": [10.0, 9.0]}
+{"task": "WinoGrande", "idx": 528, "gold": 1, "guess": 1, "correct": 1, "tokens": 61, "logits": [10.3125, 10.625]}
+{"task": "WinoGrande", "idx": 20, "gold": 1, "guess": 0, "correct": 0, "tokens": 78, "logits": [12.1875, 8.0625]}
+{"task": "WinoGrande", "idx": 1095, "gold": 1, "guess": 1, "correct": 1, "tokens": 74, "logits": [8.1875, 10.1875]}
+{"task": "WinoGrande", "idx": 948, "gold": 1, "guess": 1, "correct": 1, "tokens": 65, "logits": [8.0625, 12.25]}
+{"task": "WinoGrande", "idx": 560, "gold": 1, "guess": 1, "correct": 1, "tokens": 69, "logits": [9.375, 10.5625]}
+{"task": "WinoGrande", "idx": 588, "gold": 0, "guess": 1, "correct": 0, "tokens": 72, "logits": [9.5625, 11.25]}
+{"task": "WinoGrande", "idx": 1025, "gold": 1, "guess": 0, "correct": 0, "tokens": 61, "logits": [10.5625, 10.25]}
+{"task": "WinoGrande", "idx": 330, "gold": 0, "guess": 1, "correct": 0, "tokens": 64, "logits": [8.6875, 10.6875]}
+{"task": "WinoGrande", "idx": 723, "gold": 0, "guess": 1, "correct": 0, "tokens": 69, "logits": [10.0, 10.625]}
+{"task": "WinoGrande", "idx": 243, "gold": 0, "guess": 1, "correct": 0, "tokens": 63, "logits": [9.3125, 9.5]}
+{"task": "WinoGrande", "idx": 1202, "gold": 0, "guess": 1, "correct": 0, "tokens": 60, "logits": [10.375, 11.3125]}
+{"task": "WinoGrande", "idx": 439, "gold": 1, "guess": 0, "correct": 0, "tokens": 64, "logits": [9.25, 8.8125]}
+{"task": "WinoGrande", "idx": 190, "gold": 1, "guess": 1, "correct": 1, "tokens": 69, "logits": [8.4375, 13.0]}
+{"task": "WinoGrande", "idx": 1127, "gold": 0, "guess": 1, "correct": 0, "tokens": 59, "logits": [9.375, 9.9375]}
+{"task": "WinoGrande", "idx": 1052, "gold": 1, "guess": 0, "correct": 0, "tokens": 59, "logits": [10.4375, 7.5625]}
+{"task": "WinoGrande", "idx": 164, "gold": 0, "guess": 1, "correct": 0, "tokens": 62, "logits": [10.25, 10.875]}
+{"task": "WinoGrande", "idx": 672, "gold": 1, "guess": 0, "correct": 0, "tokens": 67, "logits": [10.625, 9.875]}
+{"task": "WinoGrande", "idx": 735, "gold": 0, "guess": 0, "correct": 1, "tokens": 63, "logits": [10.0625, 9.25]}
+{"task": "WinoGrande", "idx": 868, "gold": 1, "guess": 1, "correct": 1, "tokens": 66, "logits": [9.9375, 10.125]}
+{"task": "WinoGrande", "idx": 563, "gold": 0, "guess": 1, "correct": 0, "tokens": 64, "logits": [9.4375, 10.625]}
+{"task": "WinoGrande", "idx": 690, "gold": 1, "guess": 0, "correct": 0, "tokens": 61, "logits": [9.5625, 9.0625]}
+{"task": "WinoGrande", "idx": 335, "gold": 0, "guess": 0, "correct": 1, "tokens": 64, "logits": [9.6875, 9.0625]}
+{"task": "WinoGrande", "idx": 351, "gold": 0, "guess": 1, "correct": 0, "tokens": 63, "logits": [8.6875, 10.3125]}
+{"task": "WinoGrande", "idx": 1103, "gold": 1, "guess": 0, "correct": 0, "tokens": 63, "logits": [9.1875, 9.0625]}
+{"task": "WinoGrande", "idx": 727, "gold": 0, "guess": 1, "correct": 0, "tokens": 68, "logits": [9.3125, 10.6875]}
+{"task": "WinoGrande", "idx": 549, "gold": 1, "guess": 0, "correct": 0, "tokens": 63, "logits": [10.1875, 9.75]}
+{"task": "WinoGrande", "idx": 1184, "gold": 1, "guess": 1, "correct": 1, "tokens": 64, "logits": [11.125, 12.875]}
+{"task": "WinoGrande", "idx": 798, "gold": 0, "guess": 1, "correct": 0, "tokens": 61, "logits": [10.8125, 11.25]}
+{"task": "WinoGrande", "idx": 693, "gold": 1, "guess": 1, "correct": 1, "tokens": 69, "logits": [10.1875, 10.6875]}
+{"task": "WinoGrande", "idx": 1037, "gold": 1, "guess": 0, "correct": 0, "tokens": 64, "logits": [9.875, 8.6875]}
+{"task": "WinoGrande", "idx": 154, "gold": 1, "guess": 0, "correct": 0, "tokens": 68, "logits": [11.875, 7.8125]}
+{"task": "WinoGrande", "idx": 15, "gold": 0, "guess": 1, "correct": 0, "tokens": 71, "logits": [8.8125, 9.375]}
+{"task": "WinoGrande", "idx": 742, "gold": 1, "guess": 0, "correct": 0, "tokens": 62, "logits": [11.0625, 10.625]}
+{"task": "WinoGrande", "idx": 1241, "gold": 0, "guess": 1, "correct": 0, "tokens": 66, "logits": [10.25, 10.8125]}
+{"task": "WinoGrande", "idx": 191, "gold": 0, "guess": 0, "correct": 1, "tokens": 65, "logits": [11.0625, 10.5625]}
+{"task": "WinoGrande", "idx": 444, "gold": 0, "guess": 1, "correct": 0, "tokens": 64, "logits": [9.6875, 9.8125]}
+{"task": "WinoGrande", "idx": 336, "gold": 0, "guess": 0, "correct": 1, "tokens": 66, "logits": [10.3125, 9.75]}
+{"task": "WinoGrande", "idx": 586, "gold": 1, "guess": 0, "correct": 0, "tokens": 67, "logits": [11.5625, 11.5625]}
+{"task": "WinoGrande", "idx": 939, "gold": 1, "guess": 0, "correct": 0, "tokens": 65, "logits": [11.875, 9.5]}
+{"task": "WinoGrande", "idx": 213, "gold": 1, "guess": 1, "correct": 1, "tokens": 67, "logits": [9.875, 11.0625]}
+{"task": "WinoGrande", "idx": 689, "gold": 1, "guess": 1, "correct": 1, "tokens": 61, "logits": [9.625, 10.0]}
+{"task": "WinoGrande", "idx": 639, "gold": 1, "guess": 1, "correct": 1, "tokens": 61, "logits": [11.0625, 11.375]}
+{"task": "WinoGrande", "idx": 970, "gold": 1, "guess": 1, "correct": 1, "tokens": 61, "logits": [9.3125, 10.25]}
+{"task": "WinoGrande", "idx": 1070, "gold": 1, "guess": 0, "correct": 0, "tokens": 61, "logits": [11.3125, 9.8125]}
+{"task": "WinoGrande", "idx": 872, "gold": 1, "guess": 1, "correct": 1, "tokens": 64, "logits": [10.125, 11.3125]}
+{"task": "WinoGrande", "idx": 826, "gold": 0, "guess": 0, "correct": 1, "tokens": 65, "logits": [11.1875, 5.53125]}
+{"task": "WinoGrande", "idx": 1244, "gold": 0, "guess": 1, "correct": 0, "tokens": 61, "logits": [9.5625, 11.0625]}
+{"task": "WinoGrande", "idx": 450, "gold": 1, "guess": 0, "correct": 0, "tokens": 60, "logits": [10.625, 9.5625]}
+{"task": "WinoGrande", "idx": 609, "gold": 0, "guess": 1, "correct": 0, "tokens": 68, "logits": [8.25, 11.1875]}
+{"task": "WinoGrande", "idx": 340, "gold": 0, "guess": 0, "correct": 1, "tokens": 66, "logits": [11.625, 11.375]}
+{"task": "WinoGrande", "idx": 740, "gold": 0, "guess": 0, "correct": 1, "tokens": 65, "logits": [11.1875, 10.0]}
+{"task": "WinoGrande", "idx": 880, "gold": 0, "guess": 0, "correct": 1, "tokens": 60, "logits": [11.0625, 8.8125]}
+{"task": "WinoGrande", "idx": 1002, "gold": 0, "guess": 1, "correct": 0, "tokens": 60, "logits": [9.0, 10.625]}
+{"task": "WinoGrande", "idx": 501, "gold": 0, "guess": 0, "correct": 1, "tokens": 67, "logits": [11.75, 8.9375]}
+{"task": "WinoGrande", "idx": 807, "gold": 1, "guess": 1, "correct": 1, "tokens": 63, "logits": [8.125, 11.125]}
+{"task": "WinoGrande", "idx": 79, "gold": 0, "guess": 1, "correct": 0, "tokens": 64, "logits": [9.625, 11.0]}
+{"task": "WinoGrande", "idx": 352, "gold": 0, "guess": 1, "correct": 0, "tokens": 63, "logits": [9.375, 9.75]}
+{"task": "WinoGrande", "idx": 931, "gold": 0, "guess": 0, "correct": 1, "tokens": 66, "logits": [9.8125, 9.8125]}
+{"task": "WinoGrande", "idx": 44, "gold": 1, "guess": 0, "correct": 0, "tokens": 65, "logits": [9.9375, 9.4375]}
+{"task": "WinoGrande", "idx": 844, "gold": 1, "guess": 0, "correct": 0, "tokens": 69, "logits": [8.75, 7.71875]}
+{"task": "WinoGrande", "idx": 1139, "gold": 0, "guess": 1, "correct": 0, "tokens": 63, "logits": [10.25, 11.0]}
+{"task": "WinoGrande", "idx": 732, "gold": 1, "guess": 0, "correct": 0, "tokens": 64, "logits": [10.6875, 9.6875]}
+{"task": "WinoGrande", "idx": 973, "gold": 0, "guess": 0, "correct": 1, "tokens": 68, "logits": [10.1875, 10.1875]}
+{"task": "WinoGrande", "idx": 22, "gold": 1, "guess": 1, "correct": 1, "tokens": 62, "logits": [10.4375, 11.75]}
+{"task": "WinoGrande", "idx": 58, "gold": 1, "guess": 1, "correct": 1, "tokens": 66, "logits": [9.75, 10.5625]}
+{"task": "WinoGrande", "idx": 589, "gold": 0, "guess": 1, "correct": 0, "tokens": 62, "logits": [10.125, 11.25]}
+{"task": "WinoGrande", "idx": 1028, "gold": 1, "guess": 0, "correct": 0, "tokens": 71, "logits": [10.875, 6.375]}
+{"task": "WinoGrande", "idx": 387, "gold": 1, "guess": 0, "correct": 0, "tokens": 61, "logits": [10.6875, 9.9375]}
+{"task": "WinoGrande", "idx": 1240, "gold": 0, "guess": 1, "correct": 0, "tokens": 64, "logits": [9.875, 10.3125]}
+{"task": "WinoGrande", "idx": 959, "gold": 1, "guess": 0, "correct": 0, "tokens": 68, "logits": [11.8125, 7.75]}
+{"task": "WinoGrande", "idx": 728, "gold": 1, "guess": 1, "correct": 1, "tokens": 63, "logits": [10.4375, 11.0625]}
+{"task": "WinoGrande", "idx": 326, "gold": 1, "guess": 0, "correct": 0, "tokens": 62, "logits": [9.8125, 9.25]}
+{"task": "WinoGrande", "idx": 1123, "gold": 1, "guess": 0, "correct": 0, "tokens": 63, "logits": [10.375, 9.75]}
+{"task": "WinoGrande", "idx": 225, "gold": 0, "guess": 1, "correct": 0, "tokens": 66, "logits": [10.125, 11.9375]}
+{"task": "WinoGrande", "idx": 1210, "gold": 0, "guess": 1, "correct": 0, "tokens": 64, "logits": [10.875, 12.125]}
+{"task": "WinoGrande", "idx": 1228, "gold": 1, "guess": 1, "correct": 1, "tokens": 62, "logits": [9.4375, 11.6875]}
+{"task": "WinoGrande", "idx": 286, "gold": 1, "guess": 0, "correct": 0, "tokens": 63, "logits": [9.6875, 5.625]}
+{"task": "WinoGrande", "idx": 1179, "gold": 1, "guess": 1, "correct": 1, "tokens": 66, "logits": [9.75, 10.375]}
+{"task": "WinoGrande", "idx": 469, "gold": 0, "guess": 1, "correct": 0, "tokens": 61, "logits": [9.75, 10.3125]}
+{"task": "WinoGrande", "idx": 977, "gold": 1, "guess": 0, "correct": 0, "tokens": 63, "logits": [10.375, 4.46875]}
+{"task": "WinoGrande", "idx": 398, "gold": 1, "guess": 1, "correct": 1, "tokens": 63, "logits": [10.375, 10.5]}
+{"task": "WinoGrande", "idx": 832, "gold": 1, "guess": 0, "correct": 0, "tokens": 64, "logits": [10.6875, 10.5]}
+{"task": "WinoGrande", "idx": 1204, "gold": 1, "guess": 0, "correct": 0, "tokens": 72, "logits": [11.875, 11.125]}
+{"task": "WinoGrande", "idx": 1101, "gold": 0, "guess": 0, "correct": 1, "tokens": 70, "logits": [9.375, 8.625]}
+{"task": "WinoGrande", "idx": 745, "gold": 0, "guess": 1, "correct": 0, "tokens": 68, "logits": [10.5625, 11.375]}
+{"task": "WinoGrande", "idx": 565, "gold": 0, "guess": 1, "correct": 0, "tokens": 67, "logits": [9.1875, 9.375]}
+{"task": "WinoGrande", "idx": 440, "gold": 0, "guess": 1, "correct": 0, "tokens": 60, "logits": [8.8125, 9.5625]}
+{"task": "WinoGrande", "idx": 6, "gold": 1, "guess": 1, "correct": 1, "tokens": 68, "logits": [10.4375, 12.625]}
+{"task": "WinoGrande", "idx": 470, "gold": 0, "guess": 1, "correct": 0, "tokens": 67, "logits": [9.9375, 10.0625]}
+{"task": "WinoGrande", "idx": 1159, "gold": 1, "guess": 1, "correct": 1, "tokens": 63, "logits": [9.9375, 10.4375]}
+{"task": "WinoGrande", "idx": 1000, "gold": 0, "guess": 1, "correct": 0, "tokens": 63, "logits": [11.0, 11.125]}
+{"task": "WinoGrande", "idx": 1182, "gold": 1, "guess": 1, "correct": 1, "tokens": 66, "logits": [8.9375, 12.5]}
+{"task": "WinoGrande", "idx": 60, "gold": 1, "guess": 0, "correct": 0, "tokens": 60, "logits": [11.25, 10.125]}
+{"task": "WinoGrande", "idx": 1106, "gold": 1, "guess": 0, "correct": 0, "tokens": 69, "logits": [9.9375, 7.96875]}
+{"task": "WinoGrande", "idx": 308, "gold": 0, "guess": 1, "correct": 0, "tokens": 63, "logits": [11.125, 12.5]}
+{"task": "WinoGrande", "idx": 715, "gold": 1, "guess": 1, "correct": 1, "tokens": 64, "logits": [11.375, 12.5625]}
+{"task": "WinoGrande", "idx": 1224, "gold": 0, "guess": 0, "correct": 1, "tokens": 71, "logits": [11.5625, 10.9375]}
+{"task": "WinoGrande", "idx": 231, "gold": 0, "guess": 0, "correct": 1, "tokens": 68, "logits": [11.5, 8.375]}
+{"task": "WinoGrande", "idx": 137, "gold": 0, "guess": 1, "correct": 0, "tokens": 63, "logits": [8.875, 10.0]}
+{"task": "WinoGrande", "idx": 741, "gold": 1, "guess": 1, "correct": 1, "tokens": 68, "logits": [9.75, 10.3125]}
+{"task": "WinoGrande", "idx": 1010, "gold": 0, "guess": 0, "correct": 1, "tokens": 64, "logits": [10.5, 10.375]}
+{"task": "WinoGrande", "idx": 1250, "gold": 0, "guess": 0, "correct": 1, "tokens": 59, "logits": [9.3125, 9.3125]}
+{"task": "WinoGrande", "idx": 854, "gold": 0, "guess": 1, "correct": 0, "tokens": 63, "logits": [10.25, 10.75]}
+{"task": "WinoGrande", "idx": 667, "gold": 1, "guess": 1, "correct": 1, "tokens": 61, "logits": [9.0625, 10.5625]}
+{"task": "WinoGrande", "idx": 305, "gold": 1, "guess": 1, "correct": 1, "tokens": 59, "logits": [9.5625, 10.4375]}
+{"task": "WinoGrande", "idx": 864, "gold": 1, "guess": 1, "correct": 1, "tokens": 69, "logits": [9.8125, 9.875]}
+{"task": "WinoGrande", "idx": 915, "gold": 1, "guess": 1, "correct": 1, "tokens": 62, "logits": [9.1875, 11.125]}
+{"task": "WinoGrande", "idx": 1180, "gold": 0, "guess": 0, "correct": 1, "tokens": 61, "logits": [10.5, 10.25]}
+{"task": "WinoGrande", "idx": 898, "gold": 0, "guess": 0, "correct": 1, "tokens": 67, "logits": [11.0, 6.8125]}
+{"task": "WinoGrande", "idx": 292, "gold": 1, "guess": 0, "correct": 0, "tokens": 64, "logits": [10.25, 9.625]}
+{"task": "WinoGrande", "idx": 594, "gold": 0, "guess": 1, "correct": 0, "tokens": 67, "logits": [11.3125, 11.375]}
+{"task": "WinoGrande", "idx": 997, "gold": 1, "guess": 0, "correct": 0, "tokens": 62, "logits": [11.0, 10.1875]}
+{"task": "WinoGrande", "idx": 201, "gold": 1, "guess": 1, "correct": 1, "tokens": 62, "logits": [10.0625, 10.4375]}
+{"task": "WinoGrande", "idx": 65, "gold": 1, "guess": 0, "correct": 0, "tokens": 73, "logits": [10.4375, 10.1875]}
+{"task": "WinoGrande", "idx": 1061, "gold": 1, "guess": 1, "correct": 1, "tokens": 69, "logits": [8.875, 10.1875]}
+{"task": "BoolQ", "idx": 3031, "gold": 0, "guess": 1, "correct": 0, "tokens": 200, "logits": [11.625, 13.5]}
+{"task": "BoolQ", "idx": 439, "gold": 0, "guess": 1, "correct": 0, "tokens": 288, "logits": [11.75, 13.0]}
+{"task": "BoolQ", "idx": 2705, "gold": 0, "guess": 1, "correct": 0, "tokens": 70, "logits": [10.6875, 12.6875]}
+{"task": "BoolQ", "idx": 1961, "gold": 0, "guess": 0, "correct": 1, "tokens": 176, "logits": [12.1875, 11.9375]}
+{"task": "BoolQ", "idx": 1430, "gold": 1, "guess": 0, "correct": 0, "tokens": 81, "logits": [11.0625, 10.875]}
+{"task": "BoolQ", "idx": 178, "gold": 1, "guess": 0, "correct": 0, "tokens": 202, "logits": [13.6875, 12.625]}
+{"task": "BoolQ", "idx": 2697, "gold": 0, "guess": 0, "correct": 1, "tokens": 182, "logits": [11.8125, 11.6875]}
+{"task": "BoolQ", "idx": 171, "gold": 1, "guess": 1, "correct": 1, "tokens": 171, "logits": [13.8125, 15.0]}
+{"task": "BoolQ", "idx": 428, "gold": 1, "guess": 0, "correct": 0, "tokens": 229, "logits": [12.625, 11.25]}
+{"task": "BoolQ", "idx": 2838, "gold": 1, "guess": 1, "correct": 1, "tokens": 243, "logits": [13.125, 15.75]}
+{"task": "BoolQ", "idx": 740, "gold": 0, "guess": 1, "correct": 0, "tokens": 351, "logits": [10.5, 11.0]}
+{"task": "BoolQ", "idx": 2733, "gold": 0, "guess": 0, "correct": 1, "tokens": 175, "logits": [12.4375, 12.375]}
+{"task": "BoolQ", "idx": 3058, "gold": 0, "guess": 0, "correct": 1, "tokens": 163, "logits": [12.125, 11.4375]}
+{"task": "BoolQ", "idx": 1641, "gold": 1, "guess": 1, "correct": 1, "tokens": 175, "logits": [11.0, 13.5625]}
+{"task": "BoolQ", "idx": 2323, "gold": 0, "guess": 1, "correct": 0, "tokens": 243, "logits": [11.5, 12.375]}
+{"task": "BoolQ", "idx": 1167, "gold": 0, "guess": 0, "correct": 1, "tokens": 217, "logits": [12.25, 12.0625]}
+{"task": "BoolQ", "idx": 406, "gold": 0, "guess": 1, "correct": 0, "tokens": 108, "logits": [12.75, 15.125]}
+{"task": "BoolQ", "idx": 300, "gold": 0, "guess": 0, "correct": 1, "tokens": 123, "logits": [14.0625, 11.4375]}
+{"task": "BoolQ", "idx": 2597, "gold": 0, "guess": 1, "correct": 0, "tokens": 137, "logits": [12.375, 13.6875]}
+{"task": "BoolQ", "idx": 319, "gold": 1, "guess": 1, "correct": 1, "tokens": 97, "logits": [11.75, 12.875]}
+{"task": "BoolQ", "idx": 1002, "gold": 0, "guess": 0, "correct": 1, "tokens": 131, "logits": [10.25, 10.1875]}
+{"task": "BoolQ", "idx": 986, "gold": 0, "guess": 0, "correct": 1, "tokens": 193, "logits": [12.8125, 12.5625]}
+{"task": "BoolQ", "idx": 517, "gold": 0, "guess": 1, "correct": 0, "tokens": 125, "logits": [11.125, 14.375]}
+{"task": "BoolQ", "idx": 2595, "gold": 1, "guess": 1, "correct": 1, "tokens": 116, "logits": [11.3125, 13.6875]}
+{"task": "BoolQ", "idx": 801, "gold": 1, "guess": 1, "correct": 1, "tokens": 98, "logits": [10.625, 12.375]}
+{"task": "BoolQ", "idx": 1140, "gold": 1, "guess": 1, "correct": 1, "tokens": 160, "logits": [11.8125, 12.75]}
+{"task": "BoolQ", "idx": 1488, "gold": 1, "guess": 0, "correct": 0, "tokens": 263, "logits": [11.1875, 10.25]}
+{"task": "BoolQ", "idx": 3089, "gold": 0, "guess": 0, "correct": 1, "tokens": 149, "logits": [12.625, 11.875]}
+{"task": "BoolQ", "idx": 1564, "gold": 1, "guess": 0, "correct": 0, "tokens": 151, "logits": [12.3125, 11.1875]}
+{"task": "BoolQ", "idx": 3020, "gold": 0, "guess": 1, "correct": 0, "tokens": 137, "logits": [11.6875, 12.8125]}
+{"task": "BoolQ", "idx": 1376, "gold": 1, "guess": 1, "correct": 1, "tokens": 115, "logits": [11.625, 12.0625]}
+{"task": "BoolQ", "idx": 87, "gold": 1, "guess": 1, "correct": 1, "tokens": 114, "logits": [9.625, 11.0625]}
+{"task": "BoolQ", "idx": 869, "gold": 0, "guess": 1, "correct": 0, "tokens": 108, "logits": [10.8125, 11.9375]}
+{"task": "BoolQ", "idx": 2349, "gold": 1, "guess": 1, "correct": 1, "tokens": 185, "logits": [12.625, 13.25]}
+{"task": "BoolQ", "idx": 514, "gold": 1, "guess": 1, "correct": 1, "tokens": 273, "logits": [10.9375, 11.125]}
+{"task": "BoolQ", "idx": 3163, "gold": 1, "guess": 1, "correct": 1, "tokens": 126, "logits": [11.5, 12.875]}
+{"task": "BoolQ", "idx": 2485, "gold": 0, "guess": 1, "correct": 0, "tokens": 249, "logits": [11.8125, 13.5625]}
+{"task": "BoolQ", "idx": 2289, "gold": 0, "guess": 0, "correct": 1, "tokens": 181, "logits": [12.3125, 11.125]}
+{"task": "BoolQ", "idx": 530, "gold": 0, "guess": 0, "correct": 1, "tokens": 119, "logits": [11.625, 11.625]}
+{"task": "BoolQ", "idx": 2444, "gold": 0, "guess": 0, "correct": 1, "tokens": 154, "logits": [11.75, 10.0625]}
+{"task": "BoolQ", "idx": 1191, "gold": 1, "guess": 0, "correct": 0, "tokens": 99, "logits": [11.25, 10.8125]}
+{"task": "BoolQ", "idx": 1460, "gold": 1, "guess": 1, "correct": 1, "tokens": 166, "logits": [12.5625, 13.0]}
+{"task": "BoolQ", "idx": 1335, "gold": 1, "guess": 1, "correct": 1, "tokens": 311, "logits": [10.3125, 12.8125]}
+{"task": "BoolQ", "idx": 237, "gold": 0, "guess": 1, "correct": 0, "tokens": 178, "logits": [11.75, 13.75]}
+{"task": "BoolQ", "idx": 1627, "gold": 1, "guess": 0, "correct": 0, "tokens": 123, "logits": [12.5, 11.3125]}
+{"task": "BoolQ", "idx": 1695, "gold": 1, "guess": 1, "correct": 1, "tokens": 131, "logits": [9.4375, 12.6875]}
+{"task": "BoolQ", "idx": 673, "gold": 1, "guess": 1, "correct": 1, "tokens": 119, "logits": [10.6875, 14.125]}
+{"task": "BoolQ", "idx": 1152, "gold": 0, "guess": 1, "correct": 0, "tokens": 128, "logits": [11.0, 13.625]}
+{"task": "BoolQ", "idx": 570, "gold": 0, "guess": 1, "correct": 0, "tokens": 156, "logits": [10.875, 11.5625]}
+{"task": "BoolQ", "idx": 2137, "gold": 0, "guess": 0, "correct": 1, "tokens": 182, "logits": [13.3125, 10.5625]}
+{"task": "BoolQ", "idx": 2096, "gold": 0, "guess": 0, "correct": 1, "tokens": 162, "logits": [13.5, 9.9375]}
+{"task": "BoolQ", "idx": 2001, "gold": 1, "guess": 1, "correct": 1, "tokens": 344, "logits": [11.75, 12.5625]}
+{"task": "BoolQ", "idx": 1684, "gold": 1, "guess": 0, "correct": 0, "tokens": 246, "logits": [10.75, 10.6875]}
+{"task": "BoolQ", "idx": 168, "gold": 0, "guess": 0, "correct": 1, "tokens": 180, "logits": [12.75, 12.4375]}
+{"task": "BoolQ", "idx": 2821, "gold": 1, "guess": 1, "correct": 1, "tokens": 208, "logits": [12.625, 13.9375]}
+{"task": "BoolQ", "idx": 331, "gold": 0, "guess": 1, "correct": 0, "tokens": 181, "logits": [12.0625, 12.625]}
+{"task": "BoolQ", "idx": 1155, "gold": 0, "guess": 1, "correct": 0, "tokens": 175, "logits": [11.375, 11.4375]}
+{"task": "BoolQ", "idx": 2061, "gold": 0, "guess": 1, "correct": 0, "tokens": 172, "logits": [11.5625, 12.0]}
+{"task": "BoolQ", "idx": 2602, "gold": 1, "guess": 0, "correct": 0, "tokens": 151, "logits": [13.3125, 12.8125]}
+{"task": "BoolQ", "idx": 2959, "gold": 1, "guess": 1, "correct": 1, "tokens": 62, "logits": [10.5625, 10.6875]}
+{"task": "BoolQ", "idx": 1513, "gold": 1, "guess": 1, "correct": 1, "tokens": 160, "logits": [11.875, 12.75]}
+{"task": "BoolQ", "idx": 332, "gold": 1, "guess": 0, "correct": 0, "tokens": 265, "logits": [12.625, 11.375]}
+{"task": "BoolQ", "idx": 1231, "gold": 0, "guess": 0, "correct": 1, "tokens": 229, "logits": [12.9375, 11.75]}
+{"task": "BoolQ", "idx": 353, "gold": 0, "guess": 1, "correct": 0, "tokens": 315, "logits": [12.8125, 14.3125]}
+{"task": "BoolQ", "idx": 2186, "gold": 0, "guess": 1, "correct": 0, "tokens": 197, "logits": [11.75, 12.0]}
+{"task": "BoolQ", "idx": 1675, "gold": 1, "guess": 1, "correct": 1, "tokens": 178, "logits": [11.5625, 13.5]}
+{"task": "BoolQ", "idx": 352, "gold": 0, "guess": 1, "correct": 0, "tokens": 168, "logits": [11.8125, 12.8125]}
+{"task": "BoolQ", "idx": 1669, "gold": 0, "guess": 0, "correct": 1, "tokens": 196, "logits": [12.1875, 12.0625]}
+{"task": "BoolQ", "idx": 1556, "gold": 0, "guess": 1, "correct": 0, "tokens": 170, "logits": [12.5625, 14.4375]}
+{"task": "BoolQ", "idx": 1422, "gold": 0, "guess": 1, "correct": 0, "tokens": 115, "logits": [11.375, 11.75]}
+{"task": "BoolQ", "idx": 625, "gold": 1, "guess": 1, "correct": 1, "tokens": 247, "logits": [12.375, 13.375]}
+{"task": "BoolQ", "idx": 2484, "gold": 1, "guess": 0, "correct": 0, "tokens": 234, "logits": [11.875, 11.125]}
+{"task": "BoolQ", "idx": 1101, "gold": 0, "guess": 1, "correct": 0, "tokens": 73, "logits": [10.0, 11.0625]}
+{"task": "BoolQ", "idx": 2820, "gold": 0, "guess": 1, "correct": 0, "tokens": 260, "logits": [12.5, 12.6875]}
+{"task": "BoolQ", "idx": 488, "gold": 1, "guess": 1, "correct": 1, "tokens": 151, "logits": [11.875, 14.4375]}
+{"task": "BoolQ", "idx": 74, "gold": 0, "guess": 0, "correct": 1, "tokens": 129, "logits": [13.5, 11.375]}
+{"task": "BoolQ", "idx": 447, "gold": 1, "guess": 1, "correct": 1, "tokens": 256, "logits": [11.6875, 13.75]}
+{"task": "BoolQ", "idx": 498, "gold": 1, "guess": 0, "correct": 0, "tokens": 178, "logits": [13.3125, 11.8125]}
+{"task": "BoolQ", "idx": 3228, "gold": 1, "guess": 1, "correct": 1, "tokens": 182, "logits": [10.625, 12.9375]}
+{"task": "BoolQ", "idx": 431, "gold": 0, "guess": 0, "correct": 1, "tokens": 80, "logits": [12.625, 12.3125]}
+{"task": "BoolQ", "idx": 2512, "gold": 0, "guess": 1, "correct": 0, "tokens": 142, "logits": [11.5625, 13.5]}
+{"task": "BoolQ", "idx": 2829, "gold": 1, "guess": 0, "correct": 0, "tokens": 134, "logits": [11.4375, 11.25]}
+{"task": "BoolQ", "idx": 1202, "gold": 0, "guess": 1, "correct": 0, "tokens": 184, "logits": [12.375, 12.6875]}
+{"task": "BoolQ", "idx": 2409, "gold": 0, "guess": 1, "correct": 0, "tokens": 115, "logits": [11.9375, 12.25]}
+{"task": "BoolQ", "idx": 741, "gold": 1, "guess": 1, "correct": 1, "tokens": 103, "logits": [12.0, 13.3125]}
+{"task": "BoolQ", "idx": 2422, "gold": 1, "guess": 1, "correct": 1, "tokens": 256, "logits": [11.75, 11.8125]}
+{"task": "BoolQ", "idx": 1353, "gold": 1, "guess": 1, "correct": 1, "tokens": 168, "logits": [10.4375, 15.875]}
+{"task": "BoolQ", "idx": 2474, "gold": 0, "guess": 0, "correct": 1, "tokens": 200, "logits": [13.75, 12.125]}
+{"task": "BoolQ", "idx": 734, "gold": 0, "guess": 1, "correct": 0, "tokens": 101, "logits": [13.1875, 13.3125]}
+{"task": "BoolQ", "idx": 1537, "gold": 1, "guess": 1, "correct": 1, "tokens": 181, "logits": [12.4375, 15.1875]}
+{"task": "BoolQ", "idx": 3217, "gold": 1, "guess": 0, "correct": 0, "tokens": 153, "logits": [12.1875, 11.125]}
+{"task": "BoolQ", "idx": 2244, "gold": 1, "guess": 0, "correct": 0, "tokens": 152, "logits": [12.8125, 12.125]}
+{"task": "BoolQ", "idx": 2218, "gold": 0, "guess": 0, "correct": 1, "tokens": 210, "logits": [12.625, 10.375]}
+{"task": "BoolQ", "idx": 1468, "gold": 1, "guess": 1, "correct": 1, "tokens": 99, "logits": [11.75, 12.0]}
+{"task": "BoolQ", "idx": 928, "gold": 0, "guess": 0, "correct": 1, "tokens": 210, "logits": [12.5625, 12.5]}
+{"task": "BoolQ", "idx": 2806, "gold": 0, "guess": 0, "correct": 1, "tokens": 172, "logits": [11.125, 11.0]}
+{"task": "BoolQ", "idx": 3121, "gold": 1, "guess": 1, "correct": 1, "tokens": 93, "logits": [10.75, 14.25]}
+{"task": "BoolQ", "idx": 809, "gold": 0, "guess": 1, "correct": 0, "tokens": 160, "logits": [13.0625, 13.875]}
+{"task": "BoolQ", "idx": 2176, "gold": 0, "guess": 0, "correct": 1, "tokens": 148, "logits": [15.125, 11.5]}
+{"task": "BoolQ", "idx": 2341, "gold": 0, "guess": 0, "correct": 1, "tokens": 85, "logits": [12.0625, 12.0]}
+{"task": "BoolQ", "idx": 2767, "gold": 0, "guess": 1, "correct": 0, "tokens": 103, "logits": [11.875, 12.9375]}
+{"task": "BoolQ", "idx": 2350, "gold": 0, "guess": 0, "correct": 1, "tokens": 155, "logits": [11.8125, 10.9375]}
+{"task": "BoolQ", "idx": 2386, "gold": 1, "guess": 1, "correct": 1, "tokens": 68, "logits": [10.75, 12.875]}
+{"task": "BoolQ", "idx": 672, "gold": 0, "guess": 1, "correct": 0, "tokens": 109, "logits": [11.6875, 12.25]}
+{"task": "BoolQ", "idx": 1058, "gold": 1, "guess": 1, "correct": 1, "tokens": 162, "logits": [11.875, 14.3125]}
+{"task": "BoolQ", "idx": 2594, "gold": 0, "guess": 0, "correct": 1, "tokens": 155, "logits": [12.125, 10.9375]}
+{"task": "BoolQ", "idx": 2556, "gold": 0, "guess": 1, "correct": 0, "tokens": 146, "logits": [12.6875, 13.9375]}
+{"task": "BoolQ", "idx": 3007, "gold": 0, "guess": 0, "correct": 1, "tokens": 164, "logits": [13.1875, 11.625]}
+{"task": "BoolQ", "idx": 1896, "gold": 0, "guess": 0, "correct": 1, "tokens": 350, "logits": [12.75, 11.875]}
+{"task": "BoolQ", "idx": 1618, "gold": 0, "guess": 0, "correct": 1, "tokens": 109, "logits": [12.4375, 12.125]}
+{"task": "BoolQ", "idx": 1391, "gold": 1, "guess": 1, "correct": 1, "tokens": 161, "logits": [11.75, 12.625]}
+{"task": "BoolQ", "idx": 1173, "gold": 0, "guess": 1, "correct": 0, "tokens": 154, "logits": [11.6875, 14.25]}
+{"task": "BoolQ", "idx": 1560, "gold": 0, "guess": 0, "correct": 1, "tokens": 267, "logits": [13.0, 11.4375]}
+{"task": "BoolQ", "idx": 1100, "gold": 1, "guess": 1, "correct": 1, "tokens": 126, "logits": [11.625, 11.875]}
+{"task": "BoolQ", "idx": 270, "gold": 1, "guess": 1, "correct": 1, "tokens": 107, "logits": [10.875, 11.1875]}
+{"task": "BoolQ", "idx": 3263, "gold": 1, "guess": 1, "correct": 1, "tokens": 226, "logits": [13.0625, 13.1875]}
+{"task": "BoolQ", "idx": 222, "gold": 1, "guess": 1, "correct": 1, "tokens": 216, "logits": [13.0, 13.125]}
+{"task": "BoolQ", "idx": 1036, "gold": 0, "guess": 0, "correct": 1, "tokens": 246, "logits": [12.75, 12.4375]}
+{"task": "BoolQ", "idx": 2931, "gold": 0, "guess": 0, "correct": 1, "tokens": 360, "logits": [13.625, 13.0625]}
+{"task": "BoolQ", "idx": 1874, "gold": 1, "guess": 1, "correct": 1, "tokens": 202, "logits": [12.9375, 13.375]}
+{"task": "BoolQ", "idx": 2813, "gold": 1, "guess": 1, "correct": 1, "tokens": 95, "logits": [10.8125, 13.4375]}
+{"task": "BoolQ", "idx": 1182, "gold": 1, "guess": 0, "correct": 0, "tokens": 278, "logits": [14.0625, 13.5]}
+{"task": "BoolQ", "idx": 563, "gold": 1, "guess": 1, "correct": 1, "tokens": 105, "logits": [10.8125, 11.6875]}
+{"task": "BoolQ", "idx": 2401, "gold": 1, "guess": 0, "correct": 0, "tokens": 387, "logits": [12.0625, 11.1875]}
+{"task": "BoolQ", "idx": 1403, "gold": 0, "guess": 0, "correct": 1, "tokens": 125, "logits": [13.375, 12.8125]}
+{"task": "BoolQ", "idx": 1887, "gold": 0, "guess": 0, "correct": 1, "tokens": 153, "logits": [13.1875, 11.25]}
+{"task": "BoolQ", "idx": 1158, "gold": 1, "guess": 1, "correct": 1, "tokens": 147, "logits": [9.9375, 12.9375]}
+{"task": "BoolQ", "idx": 3200, "gold": 1, "guess": 1, "correct": 1, "tokens": 170, "logits": [12.3125, 13.125]}
+{"task": "HellaSwag", "idx": 4509, "gold": 2, "guess": 1, "correct": 0, "tokens": 245, "logits": [8.375, 11.0, 10.25, 8.9375]}
+{"task": "HellaSwag", "idx": 3024, "gold": 0, "guess": 1, "correct": 0, "tokens": 113, "logits": [10.0, 11.375, 9.625, 11.125]}
+{"task": "HellaSwag", "idx": 3785, "gold": 2, "guess": 1, "correct": 0, "tokens": 322, "logits": [9.1875, 10.8125, 10.0, 9.5]}
+{"task": "HellaSwag", "idx": 196, "gold": 3, "guess": 1, "correct": 0, "tokens": 119, "logits": [9.3125, 10.75, 8.875, 7.875]}
+{"task": "HellaSwag", "idx": 6732, "gold": 1, "guess": 1, "correct": 1, "tokens": 202, "logits": [9.9375, 11.0625, 10.0, 9.25]}
+{"task": "HellaSwag", "idx": 3393, "gold": 3, "guess": 1, "correct": 0, "tokens": 267, "logits": [9.3125, 10.6875, 9.375, 8.3125]}
+{"task": "HellaSwag", "idx": 9168, "gold": 1, "guess": 1, "correct": 1, "tokens": 244, "logits": [9.3125, 10.8125, 10.3125, 8.9375]}
+{"task": "HellaSwag", "idx": 8651, "gold": 1, "guess": 1, "correct": 1, "tokens": 278, "logits": [9.6875, 10.0625, 9.5, 9.125]}
+{"task": "HellaSwag", "idx": 8982, "gold": 1, "guess": 1, "correct": 1, "tokens": 233, "logits": [9.6875, 11.5, 10.6875, 9.875]}
+{"task": "HellaSwag", "idx": 5940, "gold": 2, "guess": 1, "correct": 0, "tokens": 259, "logits": [9.5625, 10.3125, 9.8125, 9.1875]}
+{"task": "HellaSwag", "idx": 2275, "gold": 1, "guess": 1, "correct": 1, "tokens": 111, "logits": [9.6875, 12.625, 9.3125, 9.375]}
+{"task": "HellaSwag", "idx": 1239, "gold": 0, "guess": 3, "correct": 0, "tokens": 117, "logits": [10.5, 10.375, 10.0, 11.5]}
+{"task": "HellaSwag", "idx": 787, "gold": 2, "guess": 1, "correct": 0, "tokens": 135, "logits": [11.4375, 12.3125, 11.3125, 8.75]}
+{"task": "HellaSwag", "idx": 7709, "gold": 0, "guess": 1, "correct": 0, "tokens": 280, "logits": [9.75, 10.6875, 7.90625, 8.125]}
+{"task": "HellaSwag", "idx": 442, "gold": 0, "guess": 0, "correct": 1, "tokens": 93, "logits": [11.75, 11.4375, 11.5625, 7.96875]}
+{"task": "HellaSwag", "idx": 9326, "gold": 1, "guess": 1, "correct": 1, "tokens": 281, "logits": [9.75, 9.9375, 9.375, 9.0]}
+{"task": "HellaSwag", "idx": 3465, "gold": 1, "guess": 1, "correct": 1, "tokens": 309, "logits": [8.75, 9.875, 9.375, 8.9375]}
+{"task": "HellaSwag", "idx": 3793, "gold": 2, "guess": 1, "correct": 0, "tokens": 285, "logits": [9.75, 10.0625, 9.875, 9.625]}
+{"task": "HellaSwag", "idx": 4971, "gold": 3, "guess": 1, "correct": 0, "tokens": 275, "logits": [9.125, 10.0625, 9.5, 9.625]}
+{"task": "HellaSwag", "idx": 6198, "gold": 0, "guess": 1, "correct": 0, "tokens": 307, "logits": [10.1875, 10.6875, 9.875, 9.5]}
+{"task": "HellaSwag", "idx": 1564, "gold": 2, "guess": 1, "correct": 0, "tokens": 154, "logits": [9.1875, 11.0, 10.1875, 8.8125]}
+{"task": "HellaSwag", "idx": 8975, "gold": 3, "guess": 1, "correct": 0, "tokens": 291, "logits": [9.8125, 10.9375, 9.625, 8.9375]}
+{"task": "HellaSwag", "idx": 1015, "gold": 0, "guess": 1, "correct": 0, "tokens": 111, "logits": [9.875, 11.625, 10.5, 7.34375]}
+{"task": "HellaSwag", "idx": 9169, "gold": 1, "guess": 1, "correct": 1, "tokens": 266, "logits": [9.5, 10.125, 9.6875, 9.9375]}
+{"task": "HellaSwag", "idx": 9000, "gold": 2, "guess": 1, "correct": 0, "tokens": 265, "logits": [10.125, 10.5, 10.125, 9.8125]}
+{"task": "HellaSwag", "idx": 8472, "gold": 3, "guess": 1, "correct": 0, "tokens": 293, "logits": [9.75, 10.625, 10.1875, 10.1875]}
+{"task": "HellaSwag", "idx": 9907, "gold": 0, "guess": 3, "correct": 0, "tokens": 274, "logits": [9.6875, 9.75, 10.1875, 10.4375]}
+{"task": "HellaSwag", "idx": 9360, "gold": 1, "guess": 1, "correct": 1, "tokens": 300, "logits": [10.0, 10.5, 9.875, 9.3125]}
+{"task": "HellaSwag", "idx": 8318, "gold": 2, "guess": 1, "correct": 0, "tokens": 273, "logits": [8.3125, 10.8125, 10.625, 9.1875]}
+{"task": "HellaSwag", "idx": 4446, "gold": 0, "guess": 0, "correct": 1, "tokens": 260, "logits": [10.4375, 10.0625, 9.8125, 9.0625]}
+{"task": "HellaSwag", "idx": 1672, "gold": 2, "guess": 2, "correct": 1, "tokens": 116, "logits": [10.6875, 11.5, 11.875, 11.125]}
+{"task": "HellaSwag", "idx": 7740, "gold": 1, "guess": 1, "correct": 1, "tokens": 254, "logits": [9.0625, 11.25, 10.5625, 9.5]}
+{"task": "HellaSwag", "idx": 2285, "gold": 3, "guess": 1, "correct": 0, "tokens": 151, "logits": [9.4375, 13.1875, 8.375, 7.65625]}
+{"task": "HellaSwag", "idx": 6958, "gold": 0, "guess": 2, "correct": 0, "tokens": 239, "logits": [9.125, 10.5625, 11.3125, 9.0625]}
+{"task": "HellaSwag", "idx": 9837, "gold": 3, "guess": 2, "correct": 0, "tokens": 237, "logits": [9.75, 10.0625, 10.4375, 9.3125]}
+{"task": "HellaSwag", "idx": 1035, "gold": 2, "guess": 1, "correct": 0, "tokens": 127, "logits": [9.6875, 12.0625, 9.875, 8.3125]}
+{"task": "HellaSwag", "idx": 9953, "gold": 1, "guess": 1, "correct": 1, "tokens": 259, "logits": [8.875, 10.25, 9.125, 9.25]}
+{"task": "HellaSwag", "idx": 1911, "gold": 1, "guess": 3, "correct": 0, "tokens": 95, "logits": [8.3125, 11.6875, 9.5625, 13.125]}
+{"task": "HellaSwag", "idx": 6981, "gold": 2, "guess": 1, "correct": 0, "tokens": 303, "logits": [9.0, 10.1875, 9.75, 9.5]}
+{"task": "HellaSwag", "idx": 739, "gold": 3, "guess": 1, "correct": 0, "tokens": 111, "logits": [9.625, 11.3125, 10.125, 9.6875]}
+{"task": "HellaSwag", "idx": 4900, "gold": 2, "guess": 1, "correct": 0, "tokens": 266, "logits": [9.5, 9.9375, 9.3125, 9.5]}
+{"task": "HellaSwag", "idx": 8053, "gold": 2, "guess": 3, "correct": 0, "tokens": 257, "logits": [8.8125, 9.5, 9.4375, 9.75]}
+{"task": "HellaSwag", "idx": 2923, "gold": 1, "guess": 1, "correct": 1, "tokens": 101, "logits": [9.5625, 12.9375, 10.375, 7.9375]}
+{"task": "HellaSwag", "idx": 4511, "gold": 1, "guess": 1, "correct": 1, "tokens": 289, "logits": [9.375, 11.9375, 9.4375, 9.625]}
+{"task": "HellaSwag", "idx": 8845, "gold": 0, "guess": 1, "correct": 0, "tokens": 264, "logits": [9.25, 10.25, 9.625, 8.6875]}
+{"task": "HellaSwag", "idx": 3791, "gold": 0, "guess": 1, "correct": 0, "tokens": 266, "logits": [10.0, 11.0625, 9.4375, 8.3125]}
+{"task": "HellaSwag", "idx": 9683, "gold": 1, "guess": 1, "correct": 1, "tokens": 270, "logits": [9.9375, 10.625, 10.625, 9.8125]}
+{"task": "HellaSwag", "idx": 6435, "gold": 2, "guess": 1, "correct": 0, "tokens": 303, "logits": [9.8125, 11.25, 10.0625, 9.0]}
+{"task": "HellaSwag", "idx": 9856, "gold": 2, "guess": 3, "correct": 0, "tokens": 265, "logits": [8.25, 9.25, 9.75, 9.875]}
+{"task": "HellaSwag", "idx": 8562, "gold": 0, "guess": 1, "correct": 0, "tokens": 301, "logits": [9.5, 10.1875, 7.5, 7.65625]}
+{"task": "HellaSwag", "idx": 8247, "gold": 0, "guess": 1, "correct": 0, "tokens": 274, "logits": [9.125, 10.0, 9.1875, 8.6875]}
+{"task": "HellaSwag", "idx": 820, "gold": 1, "guess": 1, "correct": 1, "tokens": 179, "logits": [10.75, 12.1875, 10.625, 9.375]}
+{"task": "HellaSwag", "idx": 270, "gold": 3, "guess": 1, "correct": 0, "tokens": 105, "logits": [9.875, 12.375, 11.0, 10.0]}
+{"task": "HellaSwag", "idx": 3163, "gold": 2, "guess": 1, "correct": 0, "tokens": 122, "logits": [11.0625, 11.5, 10.6875, 8.625]}
+{"task": "HellaSwag", "idx": 2220, "gold": 1, "guess": 1, "correct": 1, "tokens": 105, "logits": [10.5625, 11.25, 9.5, 8.5]}
+{"task": "HellaSwag", "idx": 8030, "gold": 0, "guess": 3, "correct": 0, "tokens": 291, "logits": [9.1875, 9.625, 9.375, 9.6875]}
+{"task": "HellaSwag", "idx": 4856, "gold": 0, "guess": 0, "correct": 1, "tokens": 276, "logits": [10.0625, 9.6875, 9.875, 9.1875]}
+{"task": "HellaSwag", "idx": 7896, "gold": 0, "guess": 0, "correct": 1, "tokens": 282, "logits": [11.5625, 9.8125, 7.34375, 7.15625]}
+{"task": "HellaSwag", "idx": 7439, "gold": 3, "guess": 1, "correct": 0, "tokens": 242, "logits": [9.5625, 10.4375, 10.4375, 9.625]}
+{"task": "HellaSwag", "idx": 2012, "gold": 0, "guess": 1, "correct": 0, "tokens": 131, "logits": [11.375, 11.8125, 8.9375, 7.3125]}
+{"task": "HellaSwag", "idx": 7616, "gold": 3, "guess": 3, "correct": 1, "tokens": 297, "logits": [9.375, 9.5625, 9.0625, 9.75]}
+{"task": "HellaSwag", "idx": 6491, "gold": 2, "guess": 1, "correct": 0, "tokens": 266, "logits": [8.375, 9.625, 9.125, 8.75]}
+{"task": "HellaSwag", "idx": 2060, "gold": 2, "guess": 2, "correct": 1, "tokens": 136, "logits": [11.0, 12.0, 12.25, 10.375]}
+{"task": "HellaSwag", "idx": 3615, "gold": 2, "guess": 1, "correct": 0, "tokens": 259, "logits": [10.125, 10.4375, 10.0625, 9.5625]}
+{"task": "HellaSwag", "idx": 1544, "gold": 3, "guess": 1, "correct": 0, "tokens": 127, "logits": [9.4375, 11.625, 9.0625, 8.0625]}
+{"task": "HellaSwag", "idx": 2398, "gold": 2, "guess": 1, "correct": 0, "tokens": 105, "logits": [10.125, 10.3125, 9.5625, 9.25]}
+{"task": "HellaSwag", "idx": 3954, "gold": 2, "guess": 3, "correct": 0, "tokens": 276, "logits": [7.75, 8.375, 8.6875, 9.5625]}
+{"task": "HellaSwag", "idx": 6376, "gold": 2, "guess": 1, "correct": 0, "tokens": 276, "logits": [8.0, 11.3125, 8.4375, 8.625]}
+{"task": "HellaSwag", "idx": 7006, "gold": 0, "guess": 2, "correct": 0, "tokens": 280, "logits": [9.4375, 10.1875, 10.5625, 10.0625]}
+{"task": "HellaSwag", "idx": 8991, "gold": 0, "guess": 3, "correct": 0, "tokens": 234, "logits": [9.4375, 9.125, 9.625, 9.9375]}
+{"task": "HellaSwag", "idx": 736, "gold": 2, "guess": 0, "correct": 0, "tokens": 88, "logits": [12.0625, 11.625, 11.625, 8.5625]}
+{"task": "HellaSwag", "idx": 10034, "gold": 3, "guess": 0, "correct": 0, "tokens": 297, "logits": [10.5, 9.9375, 8.25, 8.5625]}
+{"task": "HellaSwag", "idx": 4378, "gold": 3, "guess": 1, "correct": 0, "tokens": 269, "logits": [9.8125, 10.25, 9.25, 8.3125]}
+{"task": "HellaSwag", "idx": 8487, "gold": 1, "guess": 1, "correct": 1, "tokens": 305, "logits": [9.8125, 10.75, 10.125, 9.5]}
+{"task": "HellaSwag", "idx": 2799, "gold": 3, "guess": 0, "correct": 0, "tokens": 107, "logits": [11.3125, 10.125, 8.0625, 10.875]}
+{"task": "HellaSwag", "idx": 1321, "gold": 1, "guess": 1, "correct": 1, "tokens": 143, "logits": [9.8125, 12.125, 11.6875, 8.1875]}
+{"task": "HellaSwag", "idx": 3803, "gold": 2, "guess": 1, "correct": 0, "tokens": 259, "logits": [8.75, 10.375, 8.375, 6.84375]}
+{"task": "HellaSwag", "idx": 4716, "gold": 1, "guess": 2, "correct": 0, "tokens": 284, "logits": [9.375, 10.125, 10.1875, 9.75]}
+{"task": "HellaSwag", "idx": 3620, "gold": 3, "guess": 1, "correct": 0, "tokens": 316, "logits": [8.9375, 9.8125, 9.0625, 8.8125]}
+{"task": "HellaSwag", "idx": 9164, "gold": 1, "guess": 1, "correct": 1, "tokens": 273, "logits": [8.625, 10.6875, 9.0, 9.0]}
+{"task": "HellaSwag", "idx": 4999, "gold": 1, "guess": 1, "correct": 1, "tokens": 228, "logits": [7.8125, 10.5625, 9.0, 8.375]}
+{"task": "HellaSwag", "idx": 7298, "gold": 2, "guess": 1, "correct": 0, "tokens": 342, "logits": [9.0, 10.0625, 9.625, 9.375]}
+{"task": "HellaSwag", "idx": 1417, "gold": 3, "guess": 1, "correct": 0, "tokens": 95, "logits": [11.8125, 12.0, 10.875, 9.125]}
+{"task": "HellaSwag", "idx": 2996, "gold": 3, "guess": 2, "correct": 0, "tokens": 113, "logits": [9.9375, 10.75, 11.5625, 8.625]}
+{"task": "HellaSwag", "idx": 5788, "gold": 1, "guess": 1, "correct": 1, "tokens": 218, "logits": [9.75, 10.4375, 10.125, 9.25]}
+{"task": "HellaSwag", "idx": 4724, "gold": 0, "guess": 1, "correct": 0, "tokens": 310, "logits": [8.875, 10.75, 8.0, 8.3125]}
+{"task": "HellaSwag", "idx": 886, "gold": 1, "guess": 1, "correct": 1, "tokens": 169, "logits": [10.9375, 11.4375, 11.25, 9.8125]}
+{"task": "HellaSwag", "idx": 7016, "gold": 0, "guess": 2, "correct": 0, "tokens": 258, "logits": [9.625, 10.0625, 10.375, 10.3125]}
+{"task": "HellaSwag", "idx": 2813, "gold": 1, "guess": 1, "correct": 1, "tokens": 161, "logits": [10.6875, 10.9375, 10.6875, 10.3125]}
+{"task": "HellaSwag", "idx": 430, "gold": 3, "guess": 1, "correct": 0, "tokens": 127, "logits": [11.0625, 11.4375, 11.0, 10.5625]}
+{"task": "HellaSwag", "idx": 2727, "gold": 1, "guess": 1, "correct": 1, "tokens": 187, "logits": [9.9375, 10.9375, 10.75, 10.25]}
+{"task": "HellaSwag", "idx": 6333, "gold": 2, "guess": 1, "correct": 0, "tokens": 244, "logits": [9.9375, 11.0625, 10.75, 9.875]}
+{"task": "HellaSwag", "idx": 5612, "gold": 2, "guess": 1, "correct": 0, "tokens": 247, "logits": [9.25, 10.25, 10.125, 9.5]}
+{"task": "HellaSwag", "idx": 5601, "gold": 0, "guess": 1, "correct": 0, "tokens": 267, "logits": [10.25, 11.1875, 10.125, 8.6875]}
+{"task": "HellaSwag", "idx": 4773, "gold": 3, "guess": 1, "correct": 0, "tokens": 374, "logits": [9.5, 10.375, 9.8125, 9.25]}
+{"task": "HellaSwag", "idx": 8809, "gold": 1, "guess": 3, "correct": 0, "tokens": 269, "logits": [8.75, 9.125, 9.4375, 10.25]}
+{"task": "HellaSwag", "idx": 1975, "gold": 0, "guess": 0, "correct": 1, "tokens": 90, "logits": [11.375, 10.625, 9.75, 9.375]}
+{"task": "HellaSwag", "idx": 7409, "gold": 1, "guess": 1, "correct": 1, "tokens": 273, "logits": [8.5625, 9.4375, 8.875, 8.3125]}
+{"task": "HellaSwag", "idx": 35, "gold": 3, "guess": 1, "correct": 0, "tokens": 136, "logits": [8.8125, 11.25, 8.4375, 9.0625]}
+{"task": "HellaSwag", "idx": 504, "gold": 2, "guess": 1, "correct": 0, "tokens": 91, "logits": [10.625, 10.8125, 10.8125, 10.75]}
+{"task": "HellaSwag", "idx": 6790, "gold": 1, "guess": 1, "correct": 1, "tokens": 266, "logits": [10.4375, 10.8125, 9.6875, 9.4375]}
+{"task": "HellaSwag", "idx": 883, "gold": 0, "guess": 1, "correct": 0, "tokens": 148, "logits": [10.125, 10.5625, 10.4375, 10.1875]}
+{"task": "HellaSwag", "idx": 5433, "gold": 2, "guess": 2, "correct": 1, "tokens": 278, "logits": [8.625, 9.0625, 9.25, 8.875]}
+{"task": "HellaSwag", "idx": 3632, "gold": 2, "guess": 1, "correct": 0, "tokens": 282, "logits": [8.4375, 10.375, 9.0625, 8.5]}
+{"task": "HellaSwag", "idx": 9137, "gold": 1, "guess": 1, "correct": 1, "tokens": 268, "logits": [9.0625, 10.5, 10.25, 8.6875]}
+{"task": "HellaSwag", "idx": 3665, "gold": 1, "guess": 2, "correct": 0, "tokens": 235, "logits": [8.1875, 10.5625, 11.25, 8.25]}
+{"task": "HellaSwag", "idx": 3688, "gold": 2, "guess": 2, "correct": 1, "tokens": 300, "logits": [9.75, 10.75, 10.875, 10.125]}
+{"task": "HellaSwag", "idx": 7491, "gold": 3, "guess": 3, "correct": 1, "tokens": 307, "logits": [8.375, 9.8125, 9.1875, 10.125]}
+{"task": "HellaSwag", "idx": 9443, "gold": 1, "guess": 1, "correct": 1, "tokens": 278, "logits": [9.5, 11.125, 10.5625, 9.6875]}
+{"task": "HellaSwag", "idx": 3105, "gold": 3, "guess": 3, "correct": 1, "tokens": 123, "logits": [9.9375, 9.625, 10.375, 11.1875]}
+{"task": "HellaSwag", "idx": 5536, "gold": 3, "guess": 3, "correct": 1, "tokens": 259, "logits": [9.5625, 10.0, 10.3125, 10.5]}
+{"task": "HellaSwag", "idx": 753, "gold": 0, "guess": 0, "correct": 1, "tokens": 120, "logits": [12.0, 11.625, 10.0, 7.5625]}
+{"task": "HellaSwag", "idx": 2561, "gold": 1, "guess": 1, "correct": 1, "tokens": 125, "logits": [10.25, 11.75, 10.4375, 9.5]}
+{"task": "HellaSwag", "idx": 1872, "gold": 1, "guess": 1, "correct": 1, "tokens": 95, "logits": [11.875, 12.625, 12.25, 10.5625]}
+{"task": "HellaSwag", "idx": 5984, "gold": 1, "guess": 1, "correct": 1, "tokens": 254, "logits": [9.125, 10.0625, 8.9375, 8.75]}
+{"task": "HellaSwag", "idx": 8907, "gold": 0, "guess": 1, "correct": 0, "tokens": 251, "logits": [9.5625, 10.375, 9.75, 9.4375]}
+{"task": "HellaSwag", "idx": 6748, "gold": 1, "guess": 1, "correct": 1, "tokens": 274, "logits": [9.9375, 11.25, 10.0625, 9.375]}
+{"task": "HellaSwag", "idx": 2554, "gold": 2, "guess": 1, "correct": 0, "tokens": 129, "logits": [7.78125, 11.9375, 11.8125, 8.125]}
+{"task": "HellaSwag", "idx": 6521, "gold": 3, "guess": 0, "correct": 0, "tokens": 244, "logits": [10.6875, 10.4375, 10.25, 9.75]}
+{"task": "HellaSwag", "idx": 4241, "gold": 2, "guess": 1, "correct": 0, "tokens": 287, "logits": [10.125, 10.6875, 10.125, 9.375]}
+{"task": "HellaSwag", "idx": 2595, "gold": 3, "guess": 1, "correct": 0, "tokens": 157, "logits": [9.0625, 12.5625, 9.0625, 10.1875]}
+{"task": "HellaSwag", "idx": 3949, "gold": 1, "guess": 1, "correct": 1, "tokens": 206, "logits": [9.875, 11.125, 9.25, 7.96875]}
+{"task": "HellaSwag", "idx": 966, "gold": 3, "guess": 2, "correct": 0, "tokens": 166, "logits": [9.375, 9.8125, 10.5625, 10.5625]}
+{"task": "HellaSwag", "idx": 3918, "gold": 2, "guess": 1, "correct": 0, "tokens": 324, "logits": [8.8125, 9.8125, 9.375, 9.25]}
+{"task": "HellaSwag", "idx": 3777, "gold": 0, "guess": 2, "correct": 0, "tokens": 266, "logits": [9.5, 9.8125, 10.125, 9.625]}
+{"task": "HellaSwag", "idx": 8106, "gold": 0, "guess": 0, "correct": 1, "tokens": 297, "logits": [10.0, 9.5625, 8.875, 8.625]}
+{"task": "HellaSwag", "idx": 4860, "gold": 3, "guess": 3, "correct": 1, "tokens": 242, "logits": [9.625, 8.6875, 8.625, 10.0625]}
+{"task": "HellaSwag", "idx": 833, "gold": 0, "guess": 2, "correct": 0, "tokens": 105, "logits": [9.6875, 10.0625, 11.75, 11.3125]}
+{"task": "CommonsenseQA", "idx": 400, "gold": 0, "guess": 3, "correct": 0, "tokens": 64, "logits": [6.9375, 8.25, 8.8125, 11.0625, 10.5]}
+{"task": "CommonsenseQA", "idx": 618, "gold": 0, "guess": 0, "correct": 1, "tokens": 62, "logits": [11.5, 8.375, 7.46875, 6.6875, 5.375]}
+{"task": "CommonsenseQA", "idx": 90, "gold": 1, "guess": 3, "correct": 0, "tokens": 77, "logits": [9.6875, 10.125, 9.125, 10.1875, 8.0625]}
+{"task": "CommonsenseQA", "idx": 350, "gold": 1, "guess": 1, "correct": 1, "tokens": 65, "logits": [6.53125, 14.25, 8.3125, 9.3125, 5.8125]}
+{"task": "CommonsenseQA", "idx": 141, "gold": 2, "guess": 3, "correct": 0, "tokens": 63, "logits": [10.125, 8.3125, 11.0, 11.5625, 10.5]}
+{"task": "CommonsenseQA", "idx": 1024, "gold": 3, "guess": 1, "correct": 0, "tokens": 61, "logits": [8.9375, 11.625, 9.1875, 9.625, 6.75]}
+{"task": "CommonsenseQA", "idx": 804, "gold": 0, "guess": 1, "correct": 0, "tokens": 65, "logits": [11.125, 11.1875, 8.6875, 6.65625, 6.1875]}
+{"task": "CommonsenseQA", "idx": 1202, "gold": 3, "guess": 0, "correct": 0, "tokens": 61, "logits": [12.625, 6.375, 6.15625, 9.1875, 8.375]}
+{"task": "CommonsenseQA", "idx": 707, "gold": 3, "guess": 2, "correct": 0, "tokens": 68, "logits": [7.125, 6.8125, 11.9375, 11.9375, 10.25]}
+{"task": "CommonsenseQA", "idx": 1149, "gold": 2, "guess": 2, "correct": 1, "tokens": 70, "logits": [8.0625, 9.8125, 14.75, 11.3125, 11.3125]}
+{"task": "CommonsenseQA", "idx": 305, "gold": 4, "guess": 2, "correct": 0, "tokens": 62, "logits": [11.25, 8.6875, 11.3125, 8.0, 5.875]}
+{"task": "CommonsenseQA", "idx": 599, "gold": 4, "guess": 4, "correct": 1, "tokens": 76, "logits": [5.28125, 6.46875, 8.5625, 10.0, 12.6875]}
+{"task": "CommonsenseQA", "idx": 1199, "gold": 0, "guess": 0, "correct": 1, "tokens": 73, "logits": [9.875, 7.40625, 6.6875, 6.1875, 8.125]}
+{"task": "CommonsenseQA", "idx": 938, "gold": 0, "guess": 4, "correct": 0, "tokens": 72, "logits": [7.96875, 4.59375, 3.265625, 7.1875, 12.5625]}
+{"task": "CommonsenseQA", "idx": 162, "gold": 3, "guess": 3, "correct": 1, "tokens": 73, "logits": [7.34375, 6.8125, 8.875, 13.4375, 9.875]}
+{"task": "CommonsenseQA", "idx": 1032, "gold": 2, "guess": 1, "correct": 0, "tokens": 62, "logits": [5.40625, 13.6875, 6.75, 5.4375, 5.53125]}
+{"task": "CommonsenseQA", "idx": 1122, "gold": 4, "guess": 4, "correct": 1, "tokens": 69, "logits": [10.5, 7.625, 7.78125, 10.1875, 12.375]}
+{"task": "CommonsenseQA", "idx": 1025, "gold": 4, "guess": 4, "correct": 1, "tokens": 67, "logits": [8.5, 8.125, 7.375, 7.4375, 10.75]}
+{"task": "CommonsenseQA", "idx": 485, "gold": 1, "guess": 1, "correct": 1, "tokens": 67, "logits": [10.5, 14.3125, 5.625, 3.390625, 3.828125]}
+{"task": "CommonsenseQA", "idx": 1075, "gold": 4, "guess": 0, "correct": 0, "tokens": 71, "logits": [12.625, 9.625, 8.75, 9.3125, 7.4375]}
+{"task": "CommonsenseQA", "idx": 1018, "gold": 2, "guess": 2, "correct": 1, "tokens": 64, "logits": [5.21875, 9.1875, 13.375, 6.625, 8.5]}
+{"task": "CommonsenseQA", "idx": 948, "gold": 2, "guess": 1, "correct": 0, "tokens": 74, "logits": [8.5625, 14.125, 10.375, 8.0625, 5.0625]}
+{"task": "CommonsenseQA", "idx": 906, "gold": 1, "guess": 1, "correct": 1, "tokens": 63, "logits": [5.8125, 15.375, 6.0625, 5.09375, 4.0625]}
+{"task": "CommonsenseQA", "idx": 968, "gold": 4, "guess": 2, "correct": 0, "tokens": 64, "logits": [6.84375, 9.6875, 12.125, 5.78125, 3.796875]}
+{"task": "CommonsenseQA", "idx": 893, "gold": 2, "guess": 2, "correct": 1, "tokens": 71, "logits": [5.90625, 6.9375, 13.75, 4.75, 3.96875]}
+{"task": "CommonsenseQA", "idx": 288, "gold": 4, "guess": 4, "correct": 1, "tokens": 73, "logits": [3.78125, 3.546875, 7.15625, 9.5, 11.75]}
+{"task": "CommonsenseQA", "idx": 740, "gold": 3, "guess": 3, "correct": 1, "tokens": 76, "logits": [3.84375, 5.46875, 8.3125, 13.3125, 9.5625]}
+{"task": "CommonsenseQA", "idx": 611, "gold": 1, "guess": 0, "correct": 0, "tokens": 69, "logits": [12.25, 12.1875, 10.1875, 9.875, 7.9375]}
+{"task": "CommonsenseQA", "idx": 675, "gold": 0, "guess": 0, "correct": 1, "tokens": 72, "logits": [12.25, 7.75, 8.0, 8.125, 7.59375]}
+{"task": "CommonsenseQA", "idx": 231, "gold": 4, "guess": 4, "correct": 1, "tokens": 70, "logits": [3.59375, 4.6875, 6.25, 6.21875, 13.8125]}
+{"task": "CommonsenseQA", "idx": 680, "gold": 1, "guess": 1, "correct": 1, "tokens": 69, "logits": [6.59375, 14.125, 6.40625, 5.6875, 1.8203125]}
+{"task": "CommonsenseQA", "idx": 768, "gold": 0, "guess": 0, "correct": 1, "tokens": 72, "logits": [11.9375, 10.1875, 8.9375, 8.125, 6.53125]}
+{"task": "CommonsenseQA", "idx": 650, "gold": 0, "guess": 1, "correct": 0, "tokens": 67, "logits": [9.75, 10.8125, 7.75, 7.21875, 5.5]}
+{"task": "CommonsenseQA", "idx": 916, "gold": 0, "guess": 0, "correct": 1, "tokens": 66, "logits": [13.25, 8.0625, 6.375, 7.8125, 5.125]}
+{"task": "CommonsenseQA", "idx": 315, "gold": 4, "guess": 1, "correct": 0, "tokens": 76, "logits": [9.75, 11.5, 11.0625, 9.5, 8.5625]}
+{"task": "CommonsenseQA", "idx": 47, "gold": 0, "guess": 1, "correct": 0, "tokens": 82, "logits": [11.0625, 12.5, 6.9375, 7.625, 4.3125]}
+{"task": "CommonsenseQA", "idx": 836, "gold": 4, "guess": 4, "correct": 1, "tokens": 65, "logits": [8.875, 5.8125, 6.4375, 9.0625, 10.3125]}
+{"task": "CommonsenseQA", "idx": 126, "gold": 2, "guess": 2, "correct": 1, "tokens": 69, "logits": [5.59375, 6.6875, 14.625, 9.9375, 6.28125]}
+{"task": "CommonsenseQA", "idx": 150, "gold": 1, "guess": 4, "correct": 0, "tokens": 69, "logits": [6.75, 9.75, 3.0625, 5.84375, 12.625]}
+{"task": "CommonsenseQA", "idx": 764, "gold": 1, "guess": 1, "correct": 1, "tokens": 70, "logits": [9.75, 11.0, 10.4375, 7.90625, 7.34375]}
+{"task": "CommonsenseQA", "idx": 656, "gold": 0, "guess": 3, "correct": 0, "tokens": 59, "logits": [5.5, 5.8125, 6.6875, 14.625, 9.375]}
+{"task": "CommonsenseQA", "idx": 9, "gold": 1, "guess": 2, "correct": 0, "tokens": 61, "logits": [5.5, 9.0, 15.6875, 4.125, 3.28125]}
+{"task": "CommonsenseQA", "idx": 421, "gold": 2, "guess": 2, "correct": 1, "tokens": 62, "logits": [9.75, 7.78125, 13.5625, 5.5, 6.78125]}
+{"task": "CommonsenseQA", "idx": 698, "gold": 2, "guess": 1, "correct": 0, "tokens": 58, "logits": [8.75, 15.4375, 10.0, 7.59375, 4.46875]}
+{"task": "CommonsenseQA", "idx": 78, "gold": 1, "guess": 1, "correct": 1, "tokens": 72, "logits": [9.0, 14.4375, 9.25, 4.9375, 4.84375]}
+{"task": "CommonsenseQA", "idx": 289, "gold": 2, "guess": 1, "correct": 0, "tokens": 66, "logits": [10.3125, 11.1875, 6.9375, 4.625, 1.6796875]}
+{"task": "CommonsenseQA", "idx": 1191, "gold": 0, "guess": 0, "correct": 1, "tokens": 62, "logits": [11.625, 8.1875, 9.125, 8.625, 5.75]}
+{"task": "CommonsenseQA", "idx": 309, "gold": 3, "guess": 4, "correct": 0, "tokens": 71, "logits": [10.25, 10.125, 6.34375, 9.4375, 12.0]}
+{"task": "CommonsenseQA", "idx": 123, "gold": 2, "guess": 2, "correct": 1, "tokens": 74, "logits": [9.8125, 10.8125, 11.5, 9.3125, 5.75]}
+{"task": "CommonsenseQA", "idx": 196, "gold": 3, "guess": 3, "correct": 1, "tokens": 72, "logits": [6.59375, 7.625, 11.5, 13.625, 10.375]}
+{"task": "CommonsenseQA", "idx": 213, "gold": 3, "guess": 0, "correct": 0, "tokens": 67, "logits": [12.1875, 2.671875, 1.8515625, 2.03125, -0.30078125]}
+{"task": "CommonsenseQA", "idx": 676, "gold": 3, "guess": 2, "correct": 0, "tokens": 66, "logits": [5.625, 5.15625, 11.5, 9.5625, 6.71875]}
+{"task": "CommonsenseQA", "idx": 864, "gold": 2, "guess": 2, "correct": 1, "tokens": 69, "logits": [13.0625, 10.1875, 13.5, 7.375, 3.578125]}
+{"task": "CommonsenseQA", "idx": 489, "gold": 2, "guess": 2, "correct": 1, "tokens": 63, "logits": [9.6875, 9.1875, 11.9375, 11.125, 8.8125]}
+{"task": "CommonsenseQA", "idx": 531, "gold": 1, "guess": 1, "correct": 1, "tokens": 66, "logits": [5.59375, 14.8125, 5.0, 5.9375, 3.34375]}
+{"task": "CommonsenseQA", "idx": 946, "gold": 2, "guess": 1, "correct": 0, "tokens": 66, "logits": [8.6875, 13.75, 13.3125, 6.65625, 4.25]}
+{"task": "CommonsenseQA", "idx": 1058, "gold": 4, "guess": 4, "correct": 1, "tokens": 76, "logits": [7.28125, 8.25, 5.8125, 10.625, 14.25]}
+{"task": "CommonsenseQA", "idx": 184, "gold": 1, "guess": 1, "correct": 1, "tokens": 61, "logits": [9.375, 15.0, 6.03125, 7.09375, 3.96875]}
+{"task": "CommonsenseQA", "idx": 924, "gold": 3, "guess": 3, "correct": 1, "tokens": 63, "logits": [5.65625, 5.25, 7.96875, 14.125, 12.5625]}
+{"task": "CommonsenseQA", "idx": 532, "gold": 3, "guess": 3, "correct": 1, "tokens": 65, "logits": [10.4375, 7.84375, 10.0625, 16.75, 10.5]}
+{"task": "CommonsenseQA", "idx": 784, "gold": 1, "guess": 1, "correct": 1, "tokens": 62, "logits": [5.59375, 13.0, 2.671875, 4.09375, 2.484375]}
+{"task": "CommonsenseQA", "idx": 624, "gold": 2, "guess": 0, "correct": 0, "tokens": 63, "logits": [11.875, 11.375, 11.5, 8.9375, 4.75]}
+{"task": "CommonsenseQA", "idx": 440, "gold": 1, "guess": 1, "correct": 1, "tokens": 80, "logits": [8.4375, 11.8125, 9.0, 8.3125, 8.0]}
+{"task": "CommonsenseQA", "idx": 239, "gold": 0, "guess": 0, "correct": 1, "tokens": 63, "logits": [13.4375, 6.59375, 6.53125, 7.65625, 3.859375]}
+{"task": "CommonsenseQA", "idx": 411, "gold": 4, "guess": 0, "correct": 0, "tokens": 60, "logits": [11.125, 6.46875, 3.1875, 3.265625, 3.84375]}
+{"task": "CommonsenseQA", "idx": 248, "gold": 3, "guess": 4, "correct": 0, "tokens": 78, "logits": [9.625, 6.6875, 7.78125, 9.625, 11.0]}
+{"task": "CommonsenseQA", "idx": 632, "gold": 0, "guess": 0, "correct": 1, "tokens": 67, "logits": [14.125, 9.3125, 12.5, 7.0625, 10.3125]}
+{"task": "CommonsenseQA", "idx": 953, "gold": 4, "guess": 3, "correct": 0, "tokens": 65, "logits": [6.90625, 7.34375, 8.375, 12.4375, 11.1875]}
+{"task": "CommonsenseQA", "idx": 648, "gold": 1, "guess": 1, "correct": 1, "tokens": 72, "logits": [11.875, 12.3125, 10.8125, 11.0625, 10.0625]}
+{"task": "CommonsenseQA", "idx": 849, "gold": 0, "guess": 0, "correct": 1, "tokens": 66, "logits": [11.9375, 4.75, 4.5625, 3.46875, 3.0]}
+{"task": "CommonsenseQA", "idx": 67, "gold": 3, "guess": 2, "correct": 0, "tokens": 64, "logits": [7.8125, 7.9375, 14.1875, 7.71875, 4.8125]}
+{"task": "CommonsenseQA", "idx": 380, "gold": 3, "guess": 3, "correct": 1, "tokens": 79, "logits": [4.90625, 7.03125, 10.5, 15.5625, 8.625]}
+{"task": "CommonsenseQA", "idx": 72, "gold": 1, "guess": 1, "correct": 1, "tokens": 68, "logits": [11.0, 14.5, 8.4375, 7.96875, 6.28125]}
+{"task": "CommonsenseQA", "idx": 340, "gold": 2, "guess": 2, "correct": 1, "tokens": 70, "logits": [6.75, 8.3125, 15.6875, 4.65625, 4.78125]}
+{"task": "CommonsenseQA", "idx": 439, "gold": 4, "guess": 0, "correct": 0, "tokens": 68, "logits": [11.1875, 9.875, 9.125, 9.25, 10.625]}
+{"task": "CommonsenseQA", "idx": 628, "gold": 3, "guess": 1, "correct": 0, "tokens": 102, "logits": [8.625, 13.75, 11.375, 9.6875, 9.0625]}
+{"task": "CommonsenseQA", "idx": 129, "gold": 1, "guess": 1, "correct": 1, "tokens": 64, "logits": [7.65625, 12.0, 11.0625, 8.25, 3.90625]}
+{"task": "CommonsenseQA", "idx": 300, "gold": 0, "guess": 1, "correct": 0, "tokens": 69, "logits": [11.0, 12.5, 9.25, 7.0625, 4.3125]}
+{"task": "CommonsenseQA", "idx": 746, "gold": 1, "guess": 1, "correct": 1, "tokens": 73, "logits": [11.5625, 12.6875, 8.625, 6.8125, 4.5625]}
+{"task": "CommonsenseQA", "idx": 726, "gold": 2, "guess": 0, "correct": 0, "tokens": 69, "logits": [12.5625, 11.625, 10.6875, 6.90625, 4.21875]}
+{"task": "CommonsenseQA", "idx": 1192, "gold": 1, "guess": 1, "correct": 1, "tokens": 66, "logits": [10.1875, 11.5625, 5.15625, 5.21875, 3.25]}
+{"task": "CommonsenseQA", "idx": 781, "gold": 4, "guess": 3, "correct": 0, "tokens": 73, "logits": [4.6875, 6.0625, 6.625, 14.25, 13.75]}
+{"task": "CommonsenseQA", "idx": 1206, "gold": 1, "guess": 1, "correct": 1, "tokens": 78, "logits": [9.75, 13.6875, 9.6875, 11.1875, 10.4375]}
+{"task": "CommonsenseQA", "idx": 807, "gold": 2, "guess": 4, "correct": 0, "tokens": 63, "logits": [9.1875, 9.1875, 10.3125, 9.1875, 10.4375]}
+{"task": "CommonsenseQA", "idx": 640, "gold": 1, "guess": 2, "correct": 0, "tokens": 69, "logits": [7.84375, 10.125, 13.875, 6.40625, 4.6875]}
+{"task": "CommonsenseQA", "idx": 962, "gold": 3, "guess": 3, "correct": 1, "tokens": 71, "logits": [7.6875, 10.8125, 10.9375, 11.875, 9.3125]}
+{"task": "CommonsenseQA", "idx": 433, "gold": 2, "guess": 2, "correct": 1, "tokens": 70, "logits": [7.625, 9.125, 15.375, 7.84375, 6.375]}
+{"task": "CommonsenseQA", "idx": 1010, "gold": 0, "guess": 2, "correct": 0, "tokens": 69, "logits": [8.875, 11.8125, 12.9375, 6.625, 4.25]}
+{"task": "CommonsenseQA", "idx": 250, "gold": 4, "guess": 0, "correct": 0, "tokens": 61, "logits": [11.5, 11.375, 8.5, 8.1875, 7.6875]}
+{"task": "CommonsenseQA", "idx": 928, "gold": 1, "guess": 0, "correct": 0, "tokens": 61, "logits": [11.4375, 11.375, 4.90625, 3.71875, 1.546875]}
+{"task": "CommonsenseQA", "idx": 744, "gold": 4, "guess": 4, "correct": 1, "tokens": 65, "logits": [3.8125, 6.03125, 6.09375, 9.0, 13.375]}
+{"task": "CommonsenseQA", "idx": 552, "gold": 4, "guess": 1, "correct": 0, "tokens": 60, "logits": [9.0625, 14.375, 10.375, 9.875, 7.09375]}
+{"task": "CommonsenseQA", "idx": 1034, "gold": 1, "guess": 4, "correct": 0, "tokens": 71, "logits": [5.0, 8.75, 7.9375, 12.3125, 13.5]}
+{"task": "CommonsenseQA", "idx": 674, "gold": 0, "guess": 0, "correct": 1, "tokens": 72, "logits": [12.4375, 8.875, 8.5625, 7.90625, 8.0625]}
+{"task": "CommonsenseQA", "idx": 446, "gold": 4, "guess": 0, "correct": 0, "tokens": 68, "logits": [11.9375, 5.90625, 4.875, 6.65625, 10.375]}
+{"task": "CommonsenseQA", "idx": 21, "gold": 0, "guess": 0, "correct": 1, "tokens": 69, "logits": [13.0, 3.0625, 2.78125, 3.171875, 3.9375]}
+{"task": "CommonsenseQA", "idx": 318, "gold": 3, "guess": 4, "correct": 0, "tokens": 83, "logits": [10.625, 10.0625, 9.75, 10.125, 11.25]}
+{"task": "CommonsenseQA", "idx": 403, "gold": 3, "guess": 1, "correct": 0, "tokens": 66, "logits": [9.625, 11.875, 7.5, 7.40625, 6.6875]}
+{"task": "CommonsenseQA", "idx": 1038, "gold": 1, "guess": 1, "correct": 1, "tokens": 71, "logits": [12.6875, 13.625, 8.1875, 7.15625, 5.1875]}
+{"task": "CommonsenseQA", "idx": 967, "gold": 0, "guess": 0, "correct": 1, "tokens": 73, "logits": [13.9375, 9.875, 10.1875, 12.4375, 9.8125]}
+{"task": "CommonsenseQA", "idx": 875, "gold": 2, "guess": 2, "correct": 1, "tokens": 66, "logits": [7.75, 6.28125, 10.9375, 7.25, 10.5625]}
+{"task": "CommonsenseQA", "idx": 1125, "gold": 2, "guess": 2, "correct": 1, "tokens": 73, "logits": [11.625, 9.0625, 13.5, 8.6875, 5.84375]}
+{"task": "CommonsenseQA", "idx": 472, "gold": 0, "guess": 0, "correct": 1, "tokens": 62, "logits": [11.1875, 5.65625, 5.3125, 7.40625, 4.625]}
+{"task": "CommonsenseQA", "idx": 235, "gold": 1, "guess": 1, "correct": 1, "tokens": 73, "logits": [11.4375, 12.3125, 7.25, 9.1875, 10.9375]}
+{"task": "CommonsenseQA", "idx": 187, "gold": 4, "guess": 3, "correct": 0, "tokens": 62, "logits": [4.65625, 11.5625, 9.375, 13.75, 6.875]}
+{"task": "CommonsenseQA", "idx": 575, "gold": 0, "guess": 0, "correct": 1, "tokens": 75, "logits": [12.625, 8.0625, 8.4375, 7.84375, 8.375]}
+{"task": "CommonsenseQA", "idx": 865, "gold": 0, "guess": 2, "correct": 0, "tokens": 65, "logits": [7.59375, 7.78125, 11.875, 10.6875, 6.03125]}
+{"task": "CommonsenseQA", "idx": 604, "gold": 4, "guess": 2, "correct": 0, "tokens": 68, "logits": [3.640625, 6.375, 12.4375, 6.03125, 2.75]}
+{"task": "CommonsenseQA", "idx": 387, "gold": 4, "guess": 2, "correct": 0, "tokens": 70, "logits": [6.71875, 8.5625, 14.0625, 9.5625, 9.0]}
+{"task": "CommonsenseQA", "idx": 689, "gold": 1, "guess": 3, "correct": 0, "tokens": 94, "logits": [12.25, 12.3125, 10.25, 13.9375, 9.0]}
+{"task": "CommonsenseQA", "idx": 195, "gold": 2, "guess": 2, "correct": 1, "tokens": 72, "logits": [8.375, 8.375, 13.875, 5.09375, 1.8125]}
+{"task": "CommonsenseQA", "idx": 1159, "gold": 2, "guess": 2, "correct": 1, "tokens": 76, "logits": [12.625, 11.625, 15.375, 5.25, 3.078125]}
+{"task": "CommonsenseQA", "idx": 1087, "gold": 1, "guess": 1, "correct": 1, "tokens": 65, "logits": [7.5, 13.9375, 6.59375, 5.8125, 4.3125]}
+{"task": "CommonsenseQA", "idx": 917, "gold": 2, "guess": 2, "correct": 1, "tokens": 64, "logits": [6.53125, 5.65625, 11.25, 10.5625, 9.625]}
+{"task": "CommonsenseQA", "idx": 518, "gold": 3, "guess": 3, "correct": 1, "tokens": 65, "logits": [9.875, 10.6875, 12.4375, 13.625, 10.0]}
+{"task": "CommonsenseQA", "idx": 1052, "gold": 0, "guess": 0, "correct": 1, "tokens": 70, "logits": [11.8125, 8.4375, 10.625, 4.21875, 4.03125]}
+{"task": "CommonsenseQA", "idx": 708, "gold": 2, "guess": 3, "correct": 0, "tokens": 88, "logits": [12.125, 10.5625, 11.6875, 13.375, 10.9375]}
+{"task": "CommonsenseQA", "idx": 194, "gold": 4, "guess": 4, "correct": 1, "tokens": 63, "logits": [4.625, 6.65625, 5.75, 7.125, 14.75]}
+{"task": "CommonsenseQA", "idx": 1097, "gold": 3, "guess": 3, "correct": 1, "tokens": 65, "logits": [6.09375, 7.3125, 8.8125, 16.375, 10.3125]}
+{"task": "CommonsenseQA", "idx": 476, "gold": 0, "guess": 1, "correct": 0, "tokens": 73, "logits": [12.3125, 14.9375, 5.84375, 4.1875, 1.8125]}
+{"task": "CommonsenseQA", "idx": 737, "gold": 0, "guess": 0, "correct": 1, "tokens": 63, "logits": [13.1875, 3.328125, 4.375, 1.3828125, 1.328125]}
+{"task": "CommonsenseQA", "idx": 748, "gold": 4, "guess": 2, "correct": 0, "tokens": 70, "logits": [10.9375, 8.9375, 11.8125, 11.375, 9.0]}
+{"task": "CommonsenseQA", "idx": 773, "gold": 2, "guess": 2, "correct": 1, "tokens": 82, "logits": [8.1875, 11.4375, 13.125, 9.875, 5.84375]}
+{"task": "CommonsenseQA", "idx": 590, "gold": 0, "guess": 0, "correct": 1, "tokens": 71, "logits": [13.875, 5.65625, 3.28125, 3.359375, 3.5]}
+{"task": "CommonsenseQA", "idx": 434, "gold": 1, "guess": 1, "correct": 1, "tokens": 71, "logits": [9.375, 13.5, 6.5, 11.625, 12.6875]}
+{"task": "CommonsenseQA", "idx": 1, "gold": 2, "guess": 2, "correct": 1, "tokens": 68, "logits": [6.25, 6.40625, 15.375, 4.1875, 5.40625]}
+{"task": "CommonsenseQA", "idx": 41, "gold": 0, "guess": 0, "correct": 1, "tokens": 82, "logits": [13.5, 8.3125, 5.84375, 8.1875, 9.3125]}
+{"task": "CommonsenseQA", "idx": 1217, "gold": 3, "guess": 3, "correct": 1, "tokens": 65, "logits": [7.625, 8.125, 13.4375, 13.5625, 10.25]}
+{"task": "SST-2", "idx": 451, "gold": 1, "guess": 1, "correct": 1, "tokens": 93, "logits": [6.15625, 15.0625]}
+{"task": "SST-2", "idx": 756, "gold": 1, "guess": 1, "correct": 1, "tokens": 54, "logits": [8.0625, 11.3125]}
+{"task": "SST-2", "idx": 846, "gold": 1, "guess": 1, "correct": 1, "tokens": 60, "logits": [10.9375, 13.625]}
+{"task": "SST-2", "idx": 748, "gold": 0, "guess": 0, "correct": 1, "tokens": 67, "logits": [13.8125, 9.125]}
+{"task": "SST-2", "idx": 65, "gold": 0, "guess": 0, "correct": 1, "tokens": 65, "logits": [13.8125, 10.875]}
+{"task": "SST-2", "idx": 427, "gold": 1, "guess": 1, "correct": 1, "tokens": 82, "logits": [7.09375, 14.8125]}
+{"task": "SST-2", "idx": 206, "gold": 1, "guess": 1, "correct": 1, "tokens": 64, "logits": [5.3125, 14.6875]}
+{"task": "SST-2", "idx": 800, "gold": 1, "guess": 1, "correct": 1, "tokens": 97, "logits": [9.9375, 15.0]}
+{"task": "SST-2", "idx": 442, "gold": 0, "guess": 0, "correct": 1, "tokens": 73, "logits": [14.6875, 10.375]}
+{"task": "SST-2", "idx": 4, "gold": 1, "guess": 1, "correct": 1, "tokens": 57, "logits": [10.9375, 14.1875]}
+{"task": "SST-2", "idx": 157, "gold": 0, "guess": 0, "correct": 1, "tokens": 66, "logits": [14.375, 9.375]}
+{"task": "SST-2", "idx": 805, "gold": 0, "guess": 0, "correct": 1, "tokens": 77, "logits": [14.25, 10.3125]}
+{"task": "SST-2", "idx": 398, "gold": 1, "guess": 1, "correct": 1, "tokens": 61, "logits": [9.3125, 14.25]}
+{"task": "SST-2", "idx": 235, "gold": 0, "guess": 1, "correct": 0, "tokens": 83, "logits": [12.9375, 13.5]}
+{"task": "SST-2", "idx": 720, "gold": 1, "guess": 1, "correct": 1, "tokens": 73, "logits": [6.46875, 14.875]}
+{"task": "SST-2", "idx": 558, "gold": 1, "guess": 1, "correct": 1, "tokens": 80, "logits": [6.40625, 14.0]}
+{"task": "SST-2", "idx": 836, "gold": 1, "guess": 1, "correct": 1, "tokens": 71, "logits": [9.9375, 15.125]}
+{"task": "SST-2", "idx": 815, "gold": 1, "guess": 1, "correct": 1, "tokens": 54, "logits": [3.796875, 14.0625]}
+{"task": "SST-2", "idx": 297, "gold": 1, "guess": 1, "correct": 1, "tokens": 64, "logits": [7.90625, 14.25]}
+{"task": "SST-2", "idx": 867, "gold": 1, "guess": 1, "correct": 1, "tokens": 57, "logits": [8.8125, 12.625]}
+{"task": "SST-2", "idx": 471, "gold": 1, "guess": 1, "correct": 1, "tokens": 67, "logits": [11.3125, 15.1875]}
+{"task": "SST-2", "idx": 130, "gold": 0, "guess": 0, "correct": 1, "tokens": 60, "logits": [14.3125, 10.625]}
+{"task": "SST-2", "idx": 668, "gold": 1, "guess": 1, "correct": 1, "tokens": 63, "logits": [9.125, 13.5]}
+{"task": "SST-2", "idx": 420, "gold": 1, "guess": 1, "correct": 1, "tokens": 63, "logits": [11.0, 15.3125]}
+{"task": "SST-2", "idx": 500, "gold": 0, "guess": 0, "correct": 1, "tokens": 60, "logits": [14.8125, 10.4375]}
+{"task": "SST-2", "idx": 582, "gold": 0, "guess": 0, "correct": 1, "tokens": 94, "logits": [15.0, 8.375]}
+{"task": "SST-2", "idx": 665, "gold": 0, "guess": 1, "correct": 0, "tokens": 73, "logits": [8.6875, 13.4375]}
+{"task": "SST-2", "idx": 419, "gold": 0, "guess": 0, "correct": 1, "tokens": 56, "logits": [13.125, 9.875]}
+{"task": "SST-2", "idx": 707, "gold": 1, "guess": 0, "correct": 0, "tokens": 60, "logits": [13.25, 12.625]}
+{"task": "SST-2", "idx": 613, "gold": 1, "guess": 1, "correct": 1, "tokens": 71, "logits": [6.0625, 14.6875]}
+{"task": "SST-2", "idx": 541, "gold": 1, "guess": 1, "correct": 1, "tokens": 57, "logits": [4.71875, 14.875]}
+{"task": "SST-2", "idx": 345, "gold": 1, "guess": 1, "correct": 1, "tokens": 89, "logits": [8.375, 15.6875]}
+{"task": "SST-2", "idx": 812, "gold": 1, "guess": 0, "correct": 0, "tokens": 64, "logits": [13.25, 10.375]}
+{"task": "SST-2", "idx": 826, "gold": 1, "guess": 1, "correct": 1, "tokens": 58, "logits": [7.46875, 14.375]}
+{"task": "SST-2", "idx": 27, "gold": 0, "guess": 0, "correct": 1, "tokens": 73, "logits": [13.125, 10.5]}
+{"task": "SST-2", "idx": 303, "gold": 0, "guess": 0, "correct": 1, "tokens": 57, "logits": [13.75, 8.4375]}
+{"task": "SST-2", "idx": 811, "gold": 1, "guess": 1, "correct": 1, "tokens": 91, "logits": [10.625, 14.5]}
+{"task": "SST-2", "idx": 854, "gold": 1, "guess": 1, "correct": 1, "tokens": 83, "logits": [10.75, 15.1875]}
+{"task": "SST-2", "idx": 520, "gold": 1, "guess": 1, "correct": 1, "tokens": 84, "logits": [8.5, 13.9375]}
+{"task": "SST-2", "idx": 383, "gold": 0, "guess": 0, "correct": 1, "tokens": 59, "logits": [13.875, 10.3125]}
+{"task": "SST-2", "idx": 408, "gold": 0, "guess": 0, "correct": 1, "tokens": 75, "logits": [15.1875, 10.25]}
+{"task": "SST-2", "idx": 261, "gold": 0, "guess": 0, "correct": 1, "tokens": 69, "logits": [12.5625, 9.6875]}
+{"task": "SST-2", "idx": 428, "gold": 0, "guess": 0, "correct": 1, "tokens": 61, "logits": [12.6875, 10.4375]}
+{"task": "SST-2", "idx": 599, "gold": 0, "guess": 0, "correct": 1, "tokens": 53, "logits": [13.8125, 8.25]}
+{"task": "SST-2", "idx": 59, "gold": 0, "guess": 0, "correct": 1, "tokens": 81, "logits": [15.4375, 9.4375]}
+{"task": "SST-2", "idx": 22, "gold": 1, "guess": 0, "correct": 0, "tokens": 55, "logits": [12.5625, 10.0625]}
+{"task": "SST-2", "idx": 269, "gold": 0, "guess": 0, "correct": 1, "tokens": 70, "logits": [13.5, 10.0]}
+{"task": "SST-2", "idx": 417, "gold": 1, "guess": 1, "correct": 1, "tokens": 72, "logits": [6.25, 14.125]}
+{"task": "SST-2", "idx": 732, "gold": 0, "guess": 0, "correct": 1, "tokens": 65, "logits": [13.3125, 8.8125]}
+{"task": "SST-2", "idx": 626, "gold": 0, "guess": 0, "correct": 1, "tokens": 64, "logits": [12.6875, 11.5]}
+{"task": "SST-2", "idx": 653, "gold": 1, "guess": 1, "correct": 1, "tokens": 72, "logits": [11.1875, 15.5625]}
+{"task": "SST-2", "idx": 354, "gold": 1, "guess": 1, "correct": 1, "tokens": 56, "logits": [8.375, 14.4375]}
+{"task": "SST-2", "idx": 602, "gold": 1, "guess": 1, "correct": 1, "tokens": 58, "logits": [6.375, 14.6875]}
+{"task": "SST-2", "idx": 511, "gold": 1, "guess": 1, "correct": 1, "tokens": 76, "logits": [6.28125, 13.875]}
+{"task": "SST-2", "idx": 851, "gold": 1, "guess": 1, "correct": 1, "tokens": 72, "logits": [9.9375, 13.6875]}
+{"task": "SST-2", "idx": 145, "gold": 0, "guess": 0, "correct": 1, "tokens": 79, "logits": [14.125, 8.375]}
+{"task": "SST-2", "idx": 174, "gold": 0, "guess": 0, "correct": 1, "tokens": 65, "logits": [11.9375, 11.0625]}
+{"task": "SST-2", "idx": 691, "gold": 1, "guess": 0, "correct": 0, "tokens": 85, "logits": [13.125, 11.4375]}
+{"task": "SST-2", "idx": 214, "gold": 0, "guess": 0, "correct": 1, "tokens": 88, "logits": [15.375, 9.5625]}
+{"task": "SST-2", "idx": 574, "gold": 1, "guess": 1, "correct": 1, "tokens": 65, "logits": [9.4375, 14.6875]}
+{"task": "SST-2", "idx": 849, "gold": 0, "guess": 0, "correct": 1, "tokens": 79, "logits": [12.625, 11.0]}
+{"task": "SST-2", "idx": 162, "gold": 1, "guess": 1, "correct": 1, "tokens": 76, "logits": [10.125, 14.25]}
+{"task": "SST-2", "idx": 662, "gold": 0, "guess": 0, "correct": 1, "tokens": 60, "logits": [13.875, 10.0625]}
+{"task": "SST-2", "idx": 478, "gold": 0, "guess": 0, "correct": 1, "tokens": 62, "logits": [12.4375, 12.125]}
+{"task": "SST-2", "idx": 676, "gold": 0, "guess": 0, "correct": 1, "tokens": 72, "logits": [14.9375, 9.0625]}
+{"task": "SST-2", "idx": 71, "gold": 1, "guess": 1, "correct": 1, "tokens": 81, "logits": [7.625, 15.5]}
+{"task": "SST-2", "idx": 384, "gold": 0, "guess": 0, "correct": 1, "tokens": 93, "logits": [14.75, 11.6875]}
+{"task": "SST-2", "idx": 317, "gold": 0, "guess": 0, "correct": 1, "tokens": 74, "logits": [12.6875, 11.625]}
+{"task": "SST-2", "idx": 565, "gold": 0, "guess": 0, "correct": 1, "tokens": 65, "logits": [13.125, 8.5625]}
+{"task": "SST-2", "idx": 448, "gold": 0, "guess": 1, "correct": 0, "tokens": 69, "logits": [11.9375, 13.5625]}
+{"task": "SST-2", "idx": 15, "gold": 1, "guess": 1, "correct": 1, "tokens": 73, "logits": [6.625, 14.9375]}
+{"task": "SST-2", "idx": 677, "gold": 1, "guess": 1, "correct": 1, "tokens": 65, "logits": [6.4375, 14.0625]}
+{"task": "SST-2", "idx": 870, "gold": 1, "guess": 1, "correct": 1, "tokens": 62, "logits": [9.625, 13.375]}
+{"task": "SST-2", "idx": 461, "gold": 0, "guess": 0, "correct": 1, "tokens": 68, "logits": [14.25, 9.8125]}
+{"task": "SST-2", "idx": 678, "gold": 1, "guess": 1, "correct": 1, "tokens": 77, "logits": [5.5, 14.75]}
+{"task": "SST-2", "idx": 234, "gold": 1, "guess": 1, "correct": 1, "tokens": 58, "logits": [5.84375, 13.625]}
+{"task": "SST-2", "idx": 381, "gold": 0, "guess": 1, "correct": 0, "tokens": 82, "logits": [12.25, 13.0625]}
+{"task": "SST-2", "idx": 323, "gold": 0, "guess": 1, "correct": 0, "tokens": 55, "logits": [10.3125, 13.3125]}
+{"task": "SST-2", "idx": 728, "gold": 0, "guess": 0, "correct": 1, "tokens": 69, "logits": [11.625, 10.9375]}
+{"task": "SST-2", "idx": 397, "gold": 1, "guess": 1, "correct": 1, "tokens": 72, "logits": [6.6875, 15.0625]}
+{"task": "SST-2", "idx": 66, "gold": 1, "guess": 1, "correct": 1, "tokens": 67, "logits": [10.1875, 13.375]}
+{"task": "SST-2", "idx": 499, "gold": 0, "guess": 0, "correct": 1, "tokens": 81, "logits": [14.0, 11.625]}
+{"task": "SST-2", "idx": 666, "gold": 0, "guess": 0, "correct": 1, "tokens": 67, "logits": [13.3125, 9.6875]}
+{"task": "SST-2", "idx": 782, "gold": 1, "guess": 1, "correct": 1, "tokens": 80, "logits": [10.375, 13.875]}
+{"task": "SST-2", "idx": 569, "gold": 1, "guess": 1, "correct": 1, "tokens": 64, "logits": [5.09375, 15.1875]}
+{"task": "SST-2", "idx": 793, "gold": 0, "guess": 1, "correct": 0, "tokens": 70, "logits": [11.1875, 13.6875]}
+{"task": "SST-2", "idx": 584, "gold": 1, "guess": 1, "correct": 1, "tokens": 75, "logits": [9.75, 14.5625]}
+{"task": "SST-2", "idx": 564, "gold": 0, "guess": 0, "correct": 1, "tokens": 66, "logits": [13.5625, 8.0]}
+{"task": "SST-2", "idx": 512, "gold": 0, "guess": 0, "correct": 1, "tokens": 79, "logits": [14.25, 9.125]}
+{"task": "SST-2", "idx": 576, "gold": 0, "guess": 0, "correct": 1, "tokens": 69, "logits": [14.6875, 8.9375]}
+{"task": "SST-2", "idx": 463, "gold": 1, "guess": 1, "correct": 1, "tokens": 73, "logits": [8.875, 14.6875]}
+{"task": "SST-2", "idx": 618, "gold": 1, "guess": 1, "correct": 1, "tokens": 76, "logits": [10.5, 14.5625]}
+{"task": "SST-2", "idx": 684, "gold": 1, "guess": 1, "correct": 1, "tokens": 62, "logits": [11.5625, 12.1875]}
+{"task": "SST-2", "idx": 298, "gold": 1, "guess": 1, "correct": 1, "tokens": 62, "logits": [10.625, 14.3125]}
+{"task": "SST-2", "idx": 263, "gold": 0, "guess": 0, "correct": 1, "tokens": 67, "logits": [13.4375, 10.3125]}
+{"task": "SST-2", "idx": 274, "gold": 1, "guess": 1, "correct": 1, "tokens": 91, "logits": [10.375, 14.6875]}
+{"task": "SST-2", "idx": 200, "gold": 1, "guess": 1, "correct": 1, "tokens": 84, "logits": [12.0625, 12.5625]}
+{"task": "SST-2", "idx": 342, "gold": 0, "guess": 0, "correct": 1, "tokens": 82, "logits": [14.4375, 8.125]}
+{"task": "SST-2", "idx": 8, "gold": 0, "guess": 0, "correct": 1, "tokens": 70, "logits": [12.8125, 10.0625]}
+{"task": "SST-2", "idx": 823, "gold": 1, "guess": 1, "correct": 1, "tokens": 61, "logits": [9.9375, 12.875]}
+{"task": "SST-2", "idx": 191, "gold": 0, "guess": 0, "correct": 1, "tokens": 82, "logits": [13.4375, 10.1875]}
+{"task": "SST-2", "idx": 137, "gold": 0, "guess": 0, "correct": 1, "tokens": 55, "logits": [14.25, 10.4375]}
+{"task": "SST-2", "idx": 454, "gold": 1, "guess": 1, "correct": 1, "tokens": 69, "logits": [10.0, 13.75]}
+{"task": "SST-2", "idx": 794, "gold": 1, "guess": 1, "correct": 1, "tokens": 72, "logits": [6.5, 14.8125]}
+{"task": "SST-2", "idx": 704, "gold": 1, "guess": 1, "correct": 1, "tokens": 69, "logits": [9.875, 14.1875]}
+{"task": "SST-2", "idx": 779, "gold": 0, "guess": 0, "correct": 1, "tokens": 66, "logits": [14.125, 8.4375]}
+{"task": "SST-2", "idx": 657, "gold": 0, "guess": 0, "correct": 1, "tokens": 63, "logits": [14.0625, 9.0625]}
+{"task": "SST-2", "idx": 96, "gold": 0, "guess": 0, "correct": 1, "tokens": 78, "logits": [11.8125, 11.375]}
+{"task": "SST-2", "idx": 642, "gold": 0, "guess": 0, "correct": 1, "tokens": 76, "logits": [14.5625, 9.25]}
+{"task": "SST-2", "idx": 114, "gold": 1, "guess": 1, "correct": 1, "tokens": 79, "logits": [7.59375, 14.9375]}
+{"task": "SST-2", "idx": 518, "gold": 1, "guess": 0, "correct": 0, "tokens": 62, "logits": [12.4375, 12.3125]}
+{"task": "SST-2", "idx": 789, "gold": 0, "guess": 0, "correct": 1, "tokens": 94, "logits": [14.75, 9.5]}
+{"task": "SST-2", "idx": 160, "gold": 1, "guess": 1, "correct": 1, "tokens": 76, "logits": [9.4375, 14.125]}
+{"task": "SST-2", "idx": 393, "gold": 1, "guess": 1, "correct": 1, "tokens": 55, "logits": [2.875, 13.875]}
+{"task": "SST-2", "idx": 117, "gold": 0, "guess": 0, "correct": 1, "tokens": 75, "logits": [13.0625, 10.5]}
+{"task": "SST-2", "idx": 104, "gold": 1, "guess": 1, "correct": 1, "tokens": 97, "logits": [10.625, 13.875]}
+{"task": "SST-2", "idx": 253, "gold": 0, "guess": 0, "correct": 1, "tokens": 76, "logits": [13.0, 11.5625]}
+{"task": "SST-2", "idx": 90, "gold": 1, "guess": 1, "correct": 1, "tokens": 67, "logits": [5.0, 14.8125]}
+{"task": "SST-2", "idx": 203, "gold": 0, "guess": 0, "correct": 1, "tokens": 49, "logits": [13.25, 9.75]}
+{"task": "SST-2", "idx": 272, "gold": 0, "guess": 0, "correct": 1, "tokens": 57, "logits": [12.9375, 9.0625]}
+{"task": "SST-2", "idx": 608, "gold": 0, "guess": 0, "correct": 1, "tokens": 75, "logits": [13.0625, 11.5625]}
+{"task": "SST-2", "idx": 494, "gold": 0, "guess": 0, "correct": 1, "tokens": 79, "logits": [14.625, 9.875]}
+{"task": "SST-2", "idx": 243, "gold": 1, "guess": 1, "correct": 1, "tokens": 61, "logits": [11.75, 12.9375]}
+{"task": "SST-2", "idx": 327, "gold": 1, "guess": 1, "correct": 1, "tokens": 60, "logits": [5.28125, 14.375]}
+{"task": "SST-2", "idx": 739, "gold": 0, "guess": 0, "correct": 1, "tokens": 74, "logits": [13.6875, 10.375]}
+{"task": "SST-2", "idx": 415, "gold": 1, "guess": 1, "correct": 1, "tokens": 79, "logits": [6.625, 14.9375]}
+{"task": "SST-2", "idx": 444, "gold": 0, "guess": 0, "correct": 1, "tokens": 89, "logits": [13.9375, 11.0]}
+{"task": "SST-2", "idx": 537, "gold": 1, "guess": 1, "correct": 1, "tokens": 73, "logits": [5.875, 14.9375]}
+{"task": "COPA", "idx": 34, "gold": 0, "guess": 0, "correct": 1, "tokens": 63, "logits": [9.4375, 4.6875]}
+{"task": "COPA", "idx": 93, "gold": 0, "guess": 0, "correct": 1, "tokens": 56, "logits": [8.5, 1.5234375]}
+{"task": "COPA", "idx": 4, "gold": 0, "guess": 0, "correct": 1, "tokens": 57, "logits": [9.375, 5.3125]}
+{"task": "COPA", "idx": 87, "gold": 0, "guess": 0, "correct": 1, "tokens": 57, "logits": [10.0, 4.9375]}
+{"task": "COPA", "idx": 69, "gold": 1, "guess": 1, "correct": 1, "tokens": 56, "logits": [10.25, 11.125]}
+{"task": "COPA", "idx": 99, "gold": 1, "guess": 0, "correct": 0, "tokens": 67, "logits": [11.5625, 8.8125]}
+{"task": "COPA", "idx": 75, "gold": 1, "guess": 1, "correct": 1, "tokens": 60, "logits": [9.3125, 11.3125]}
+{"task": "COPA", "idx": 41, "gold": 0, "guess": 1, "correct": 0, "tokens": 60, "logits": [6.625, 12.3125]}
+{"task": "COPA", "idx": 83, "gold": 0, "guess": 1, "correct": 0, "tokens": 65, "logits": [11.5, 12.8125]}
+{"task": "COPA", "idx": 16, "gold": 0, "guess": 0, "correct": 1, "tokens": 68, "logits": [11.125, 7.1875]}
+{"task": "COPA", "idx": 21, "gold": 0, "guess": 0, "correct": 1, "tokens": 61, "logits": [10.1875, 4.5625]}
+{"task": "COPA", "idx": 96, "gold": 0, "guess": 1, "correct": 0, "tokens": 60, "logits": [9.25, 13.5]}
+{"task": "COPA", "idx": 82, "gold": 1, "guess": 1, "correct": 1, "tokens": 65, "logits": [9.8125, 13.25]}
+{"task": "COPA", "idx": 48, "gold": 0, "guess": 0, "correct": 1, "tokens": 57, "logits": [10.9375, 9.375]}
+{"task": "COPA", "idx": 60, "gold": 1, "guess": 1, "correct": 1, "tokens": 61, "logits": [11.125, 14.0625]}
+{"task": "COPA", "idx": 40, "gold": 0, "guess": 0, "correct": 1, "tokens": 63, "logits": [10.375, 8.1875]}
+{"task": "COPA", "idx": 32, "gold": 0, "guess": 0, "correct": 1, "tokens": 55, "logits": [8.8125, 1.8203125]}
+{"task": "COPA", "idx": 52, "gold": 1, "guess": 1, "correct": 1, "tokens": 60, "logits": [11.0625, 12.0]}
+{"task": "COPA", "idx": 62, "gold": 0, "guess": 0, "correct": 1, "tokens": 61, "logits": [10.5, 8.6875]}
+{"task": "COPA", "idx": 74, "gold": 0, "guess": 0, "correct": 1, "tokens": 60, "logits": [10.25, 3.109375]}
+{"task": "COPA", "idx": 85, "gold": 0, "guess": 1, "correct": 0, "tokens": 64, "logits": [9.625, 12.5625]}
+{"task": "COPA", "idx": 18, "gold": 0, "guess": 0, "correct": 1, "tokens": 59, "logits": [10.9375, 9.0]}
+{"task": "COPA", "idx": 0, "gold": 0, "guess": 0, "correct": 1, "tokens": 61, "logits": [8.8125, 4.1875]}
+{"task": "COPA", "idx": 92, "gold": 0, "guess": 0, "correct": 1, "tokens": 60, "logits": [11.5625, 10.625]}
+{"task": "COPA", "idx": 77, "gold": 1, "guess": 1, "correct": 1, "tokens": 54, "logits": [2.921875, 12.9375]}
+{"task": "COPA", "idx": 66, "gold": 1, "guess": 1, "correct": 1, "tokens": 68, "logits": [4.40625, 14.1875]}
+{"task": "COPA", "idx": 71, "gold": 1, "guess": 1, "correct": 1, "tokens": 61, "logits": [9.25, 11.8125]}
+{"task": "COPA", "idx": 49, "gold": 1, "guess": 0, "correct": 0, "tokens": 65, "logits": [9.0625, 3.453125]}
+{"task": "COPA", "idx": 90, "gold": 1, "guess": 0, "correct": 0, "tokens": 60, "logits": [10.0, 10.0]}
+{"task": "COPA", "idx": 42, "gold": 0, "guess": 0, "correct": 1, "tokens": 67, "logits": [11.9375, 8.875]}
+{"task": "COPA", "idx": 51, "gold": 1, "guess": 1, "correct": 1, "tokens": 60, "logits": [7.75, 11.3125]}
+{"task": "COPA", "idx": 22, "gold": 1, "guess": 0, "correct": 0, "tokens": 66, "logits": [9.125, 6.8125]}
+{"task": "COPA", "idx": 54, "gold": 1, "guess": 1, "correct": 1, "tokens": 60, "logits": [6.40625, 14.25]}
+{"task": "COPA", "idx": 56, "gold": 1, "guess": 0, "correct": 0, "tokens": 71, "logits": [11.125, 10.8125]}
+{"task": "COPA", "idx": 59, "gold": 1, "guess": 1, "correct": 1, "tokens": 58, "logits": [9.375, 15.0625]}
+{"task": "COPA", "idx": 86, "gold": 0, "guess": 0, "correct": 1, "tokens": 61, "logits": [9.125, 4.625]}
+{"task": "COPA", "idx": 45, "gold": 0, "guess": 0, "correct": 1, "tokens": 67, "logits": [10.25, 1.6640625]}
+{"task": "COPA", "idx": 13, "gold": 1, "guess": 0, "correct": 0, "tokens": 71, "logits": [10.375, 7.21875]}
+{"task": "COPA", "idx": 46, "gold": 1, "guess": 1, "correct": 1, "tokens": 68, "logits": [9.8125, 12.6875]}
+{"task": "COPA", "idx": 35, "gold": 0, "guess": 1, "correct": 0, "tokens": 65, "logits": [7.25, 13.4375]}
+{"task": "COPA", "idx": 2, "gold": 1, "guess": 1, "correct": 1, "tokens": 56, "logits": [6.15625, 13.0625]}
+{"task": "COPA", "idx": 89, "gold": 1, "guess": 1, "correct": 1, "tokens": 55, "logits": [1.984375, 12.6875]}
+{"task": "COPA", "idx": 6, "gold": 1, "guess": 0, "correct": 0, "tokens": 64, "logits": [10.6875, 8.0625]}
+{"task": "COPA", "idx": 24, "gold": 1, "guess": 1, "correct": 1, "tokens": 61, "logits": [10.375, 10.8125]}
+{"task": "COPA", "idx": 37, "gold": 0, "guess": 0, "correct": 1, "tokens": 69, "logits": [9.25, 3.59375]}
+{"task": "COPA", "idx": 10, "gold": 1, "guess": 1, "correct": 1, "tokens": 70, "logits": [11.1875, 12.5625]}
+{"task": "COPA", "idx": 68, "gold": 1, "guess": 1, "correct": 1, "tokens": 66, "logits": [9.0625, 12.6875]}
+{"task": "COPA", "idx": 81, "gold": 0, "guess": 0, "correct": 1, "tokens": 59, "logits": [9.875, 4.09375]}
+{"task": "COPA", "idx": 64, "gold": 0, "guess": 0, "correct": 1, "tokens": 57, "logits": [10.25, 2.703125]}
+{"task": "COPA", "idx": 94, "gold": 0, "guess": 0, "correct": 1, "tokens": 59, "logits": [9.6875, 4.375]}
+{"task": "COPA", "idx": 33, "gold": 1, "guess": 0, "correct": 0, "tokens": 61, "logits": [10.25, 5.96875]}
+{"task": "COPA", "idx": 91, "gold": 0, "guess": 0, "correct": 1, "tokens": 62, "logits": [9.6875, 6.4375]}
+{"task": "COPA", "idx": 31, "gold": 1, "guess": 1, "correct": 1, "tokens": 58, "logits": [4.6875, 15.375]}
+{"task": "COPA", "idx": 44, "gold": 1, "guess": 1, "correct": 1, "tokens": 72, "logits": [2.5625, 14.0]}
+{"task": "COPA", "idx": 67, "gold": 1, "guess": 1, "correct": 1, "tokens": 61, "logits": [8.1875, 15.125]}
+{"task": "COPA", "idx": 78, "gold": 1, "guess": 1, "correct": 1, "tokens": 60, "logits": [9.9375, 10.75]}
+{"task": "COPA", "idx": 14, "gold": 0, "guess": 1, "correct": 0, "tokens": 61, "logits": [10.0625, 12.625]}
+{"task": "COPA", "idx": 73, "gold": 1, "guess": 1, "correct": 1, "tokens": 60, "logits": [8.25, 13.6875]}
+{"task": "COPA", "idx": 39, "gold": 1, "guess": 1, "correct": 1, "tokens": 56, "logits": [7.9375, 14.6875]}
+{"task": "COPA", "idx": 70, "gold": 1, "guess": 1, "correct": 1, "tokens": 58, "logits": [5.5625, 15.375]}
+{"task": "COPA", "idx": 98, "gold": 1, "guess": 1, "correct": 1, "tokens": 59, "logits": [10.1875, 10.625]}
+{"task": "COPA", "idx": 88, "gold": 0, "guess": 0, "correct": 1, "tokens": 65, "logits": [10.8125, 4.875]}
+{"task": "COPA", "idx": 7, "gold": 1, "guess": 0, "correct": 0, "tokens": 58, "logits": [10.8125, 9.1875]}
+{"task": "COPA", "idx": 15, "gold": 0, "guess": 1, "correct": 0, "tokens": 61, "logits": [11.6875, 12.625]}
+{"task": "COPA", "idx": 65, "gold": 0, "guess": 0, "correct": 1, "tokens": 63, "logits": [11.875, 10.3125]}
+{"task": "COPA", "idx": 20, "gold": 1, "guess": 1, "correct": 1, "tokens": 59, "logits": [10.125, 12.4375]}
+{"task": "COPA", "idx": 11, "gold": 1, "guess": 0, "correct": 0, "tokens": 67, "logits": [12.1875, 11.0625]}
+{"task": "COPA", "idx": 26, "gold": 1, "guess": 1, "correct": 1, "tokens": 68, "logits": [11.3125, 12.875]}
+{"task": "COPA", "idx": 97, "gold": 1, "guess": 0, "correct": 0, "tokens": 59, "logits": [10.1875, 7.25]}
+{"task": "COPA", "idx": 30, "gold": 0, "guess": 0, "correct": 1, "tokens": 63, "logits": [10.625, 8.625]}
+{"task": "COPA", "idx": 36, "gold": 1, "guess": 0, "correct": 0, "tokens": 57, "logits": [11.25, 6.5625]}
+{"task": "COPA", "idx": 38, "gold": 0, "guess": 0, "correct": 1, "tokens": 62, "logits": [9.8125, 4.21875]}
+{"task": "COPA", "idx": 29, "gold": 1, "guess": 1, "correct": 1, "tokens": 59, "logits": [7.09375, 12.0625]}
+{"task": "COPA", "idx": 76, "gold": 1, "guess": 1, "correct": 1, "tokens": 64, "logits": [4.4375, 14.5625]}
+{"task": "COPA", "idx": 57, "gold": 1, "guess": 1, "correct": 1, "tokens": 61, "logits": [5.8125, 15.625]}
+{"task": "COPA", "idx": 95, "gold": 0, "guess": 0, "correct": 1, "tokens": 58, "logits": [10.875, 8.5]}
+{"task": "COPA", "idx": 1, "gold": 1, "guess": 0, "correct": 0, "tokens": 62, "logits": [11.0625, 10.5625]}
+{"task": "COPA", "idx": 53, "gold": 0, "guess": 0, "correct": 1, "tokens": 65, "logits": [11.6875, 8.3125]}
+{"task": "COPA", "idx": 5, "gold": 0, "guess": 0, "correct": 1, "tokens": 62, "logits": [8.75, 3.28125]}
+{"task": "COPA", "idx": 55, "gold": 1, "guess": 0, "correct": 0, "tokens": 59, "logits": [10.9375, 9.8125]}
+{"task": "COPA", "idx": 3, "gold": 1, "guess": 1, "correct": 1, "tokens": 68, "logits": [7.90625, 12.75]}
+{"task": "COPA", "idx": 47, "gold": 1, "guess": 0, "correct": 0, "tokens": 62, "logits": [9.4375, 4.90625]}
+{"task": "COPA", "idx": 17, "gold": 1, "guess": 1, "correct": 1, "tokens": 58, "logits": [9.25, 13.125]}
+{"task": "COPA", "idx": 61, "gold": 1, "guess": 1, "correct": 1, "tokens": 61, "logits": [10.875, 14.3125]}
+{"task": "COPA", "idx": 58, "gold": 0, "guess": 1, "correct": 0, "tokens": 56, "logits": [11.0625, 13.875]}
+{"task": "COPA", "idx": 63, "gold": 0, "guess": 1, "correct": 0, "tokens": 63, "logits": [5.5, 13.875]}
+{"task": "COPA", "idx": 19, "gold": 1, "guess": 1, "correct": 1, "tokens": 67, "logits": [9.5, 15.1875]}
+{"task": "COPA", "idx": 9, "gold": 1, "guess": 0, "correct": 0, "tokens": 67, "logits": [11.125, 11.125]}
+{"task": "COPA", "idx": 80, "gold": 1, "guess": 0, "correct": 0, "tokens": 63, "logits": [10.0, 6.90625]}
+{"task": "COPA", "idx": 72, "gold": 1, "guess": 0, "correct": 0, "tokens": 59, "logits": [10.6875, 8.25]}
+{"task": "COPA", "idx": 50, "gold": 0, "guess": 0, "correct": 1, "tokens": 70, "logits": [9.25, 3.140625]}
+{"task": "COPA", "idx": 79, "gold": 0, "guess": 0, "correct": 1, "tokens": 68, "logits": [10.6875, 5.65625]}
+{"task": "COPA", "idx": 12, "gold": 1, "guess": 1, "correct": 1, "tokens": 56, "logits": [2.9375, 14.25]}
+{"task": "COPA", "idx": 43, "gold": 0, "guess": 0, "correct": 1, "tokens": 68, "logits": [10.8125, 9.9375]}
+{"task": "COPA", "idx": 25, "gold": 0, "guess": 0, "correct": 1, "tokens": 61, "logits": [10.5625, 5.75]}
+{"task": "COPA", "idx": 84, "gold": 1, "guess": 1, "correct": 1, "tokens": 55, "logits": [10.875, 12.5625]}
+{"task": "COPA", "idx": 23, "gold": 1, "guess": 1, "correct": 1, "tokens": 66, "logits": [12.0, 13.75]}
+{"task": "COPA", "idx": 8, "gold": 1, "guess": 0, "correct": 0, "tokens": 65, "logits": [10.9375, 8.125]}
+{"task": "COPA", "idx": 28, "gold": 0, "guess": 0, "correct": 1, "tokens": 65, "logits": [10.75, 6.46875]}
+{"task": "COPA", "idx": 27, "gold": 1, "guess": 1, "correct": 1, "tokens": 59, "logits": [12.0, 12.0625]}
