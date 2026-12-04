@@ -1,6 +1,7 @@
 """Score the same ten public tasks at a given pretraining or SFT checkpoint."""
 import argparse
 import hashlib
+import fcntl
 import json
 from pathlib import Path
 from types import SimpleNamespace
@@ -33,6 +34,14 @@ def main():
     args = parser.parse_args()
     directory = Path("results/scaling/benchmarks")
     directory.mkdir(exist_ok=True,parents=True)
+    locks = Path("runs/overnight-scaling/checks")
+    locks.mkdir(exist_ok=True,parents=True)
+    with (locks/f"qa-{args.name}.lock").open("a") as lock:
+        fcntl.flock(lock,fcntl.LOCK_EX)
+        evaluate(args,directory)
+
+
+def evaluate(args,directory):
     questions = Path("runs/overnight/bench/questions.jsonl")
     manifest = json.loads((questions.parent/"manifest.json").read_text())
     assert hashlib.sha256(questions.read_bytes()).hexdigest() == manifest["questions_sha256"]
