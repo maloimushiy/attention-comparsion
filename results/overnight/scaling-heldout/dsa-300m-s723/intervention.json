@@ -1,0 +1,238 @@
+{
+  "checkpoint": "runs/overnight-scaling/dsa-300m-s723/step-006400.pt",
+  "checkpoint_sha256": "3b1baf00aca5025d8f53d47d15f21b7f945b7e36e4a54670078242dcb5aa5f1c",
+  "parameters": 307636272,
+  "cases": [
+    [
+      "fineweb",
+      188,
+      326158
+    ],
+    [
+      "fineweb",
+      1113,
+      1799276
+    ],
+    [
+      "fineweb",
+      1163,
+      1878823
+    ],
+    [
+      "fineweb",
+      1396,
+      2207137
+    ],
+    [
+      "pg19",
+      2,
+      252275
+    ],
+    [
+      "pg19",
+      5,
+      499490
+    ],
+    [
+      "pg19",
+      9,
+      1162389
+    ],
+    [
+      "pg19",
+      10,
+      1509319
+    ]
+  ],
+  "thresholds": {
+    "min_document_tokens": 10241,
+    "target_tokens": 128,
+    "mandatory_recent": 8,
+    "extra_keys": 8,
+    "oracle_chunk": 128
+  },
+  "split": "validation",
+  "summary": [
+    {
+      "domain": "fineweb",
+      "context": 1024,
+      "policy": "native",
+      "documents": 4,
+      "targets": 512,
+      "nll": 3.0577858090400696,
+      "delta_nll": {
+        "mean": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "resampling_groups": 4
+      },
+      "p_exact_signflip": 1.0
+    },
+    {
+      "domain": "fineweb",
+      "context": 1024,
+      "policy": "oracle8+8",
+      "documents": 4,
+      "targets": 512,
+      "nll": 3.0563177466392517,
+      "delta_nll": {
+        "mean": -0.001468062400817871,
+        "lo": -0.20043575763702393,
+        "hi": 0.17309749126434326,
+        "resampling_groups": 4
+      },
+      "p_exact_signflip": 1.0
+    },
+    {
+      "domain": "fineweb",
+      "context": 1024,
+      "policy": "recent16",
+      "documents": 4,
+      "targets": 512,
+      "nll": 3.302894175052643,
+      "delta_nll": {
+        "mean": 0.24510836601257324,
+        "lo": 0.12465846538543701,
+        "hi": 0.4195703864097595,
+        "resampling_groups": 4
+      },
+      "p_exact_signflip": 0.125
+    },
+    {
+      "domain": "fineweb",
+      "context": 10240,
+      "policy": "native",
+      "documents": 4,
+      "targets": 512,
+      "nll": 3.3355786204338074,
+      "delta_nll": {
+        "mean": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "resampling_groups": 4
+      },
+      "p_exact_signflip": 1.0
+    },
+    {
+      "domain": "fineweb",
+      "context": 10240,
+      "policy": "oracle8+8",
+      "documents": 4,
+      "targets": 512,
+      "nll": 3.6190986037254333,
+      "delta_nll": {
+        "mean": 0.283519983291626,
+        "lo": 0.18949216604232788,
+        "hi": 0.36982691287994385,
+        "resampling_groups": 4
+      },
+      "p_exact_signflip": 0.125
+    },
+    {
+      "domain": "fineweb",
+      "context": 10240,
+      "policy": "recent16",
+      "documents": 4,
+      "targets": 512,
+      "nll": 3.302788496017456,
+      "delta_nll": {
+        "mean": -0.03279012441635132,
+        "lo": -0.0786285400390625,
+        "hi": 0.013048291206359863,
+        "resampling_groups": 4
+      },
+      "p_exact_signflip": 0.5
+    },
+    {
+      "domain": "pg19",
+      "context": 1024,
+      "policy": "native",
+      "documents": 4,
+      "targets": 512,
+      "nll": 3.209296703338623,
+      "delta_nll": {
+        "mean": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "resampling_groups": 4
+      },
+      "p_exact_signflip": 1.0
+    },
+    {
+      "domain": "pg19",
+      "context": 1024,
+      "policy": "oracle8+8",
+      "documents": 4,
+      "targets": 512,
+      "nll": 3.3434706926345825,
+      "delta_nll": {
+        "mean": 0.13417398929595947,
+        "lo": 0.07057154178619385,
+        "hi": 0.2005786895751953,
+        "resampling_groups": 4
+      },
+      "p_exact_signflip": 0.125
+    },
+    {
+      "domain": "pg19",
+      "context": 1024,
+      "policy": "recent16",
+      "documents": 4,
+      "targets": 512,
+      "nll": 3.3868191242218018,
+      "delta_nll": {
+        "mean": 0.1775224208831787,
+        "lo": 0.12441974878311157,
+        "hi": 0.2416563630104065,
+        "resampling_groups": 4
+      },
+      "p_exact_signflip": 0.125
+    },
+    {
+      "domain": "pg19",
+      "context": 10240,
+      "policy": "native",
+      "documents": 4,
+      "targets": 512,
+      "nll": 3.427344560623169,
+      "delta_nll": {
+        "mean": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "resampling_groups": 4
+      },
+      "p_exact_signflip": 1.0
+    },
+    {
+      "domain": "pg19",
+      "context": 10240,
+      "policy": "oracle8+8",
+      "documents": 4,
+      "targets": 512,
+      "nll": 3.638708531856537,
+      "delta_nll": {
+        "mean": 0.21136397123336792,
+        "lo": 0.1753736138343811,
+        "hi": 0.23011231422424316,
+        "resampling_groups": 4
+      },
+      "p_exact_signflip": 0.125
+    },
+    {
+      "domain": "pg19",
+      "context": 10240,
+      "policy": "recent16",
+      "documents": 4,
+      "targets": 512,
+      "nll": 3.3880578875541687,
+      "delta_nll": {
+        "mean": -0.039286673069000244,
+        "lo": -0.08333617448806763,
+        "hi": 0.00902402400970459,
+        "resampling_groups": 4
+      },
+      "p_exact_signflip": 0.25
+    }
+  ],
+  "seconds": 35.285873213084415
+}

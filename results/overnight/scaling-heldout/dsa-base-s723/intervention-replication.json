@@ -1,0 +1,334 @@
+{
+  "checkpoint": "runs/overnight-scaling/dsa-base-s723/step-006400.pt",
+  "checkpoint_sha256": "bd226b5e7d2be04f09da9f82f9c93e9d5633d3ff334759d9ecf1a13eb0fe4671",
+  "parameters": 27505680,
+  "cases": [
+    [
+      "fineweb",
+      22,
+      51600
+    ],
+    [
+      "fineweb",
+      123,
+      191894
+    ],
+    [
+      "fineweb",
+      360,
+      554004
+    ],
+    [
+      "fineweb",
+      404,
+      624922
+    ],
+    [
+      "fineweb",
+      514,
+      809734
+    ],
+    [
+      "fineweb",
+      576,
+      924299
+    ],
+    [
+      "fineweb",
+      583,
+      946286
+    ],
+    [
+      "fineweb",
+      616,
+      1014585
+    ],
+    [
+      "fineweb",
+      674,
+      1113761
+    ],
+    [
+      "fineweb",
+      787,
+      1280619
+    ],
+    [
+      "fineweb",
+      852,
+      1379195
+    ],
+    [
+      "fineweb",
+      944,
+      1490536
+    ],
+    [
+      "fineweb",
+      1049,
+      1709550
+    ],
+    [
+      "fineweb",
+      1071,
+      1745977
+    ],
+    [
+      "fineweb",
+      1305,
+      2053592
+    ],
+    [
+      "pg19",
+      0,
+      108307
+    ],
+    [
+      "pg19",
+      1,
+      140884
+    ],
+    [
+      "pg19",
+      3,
+      344205
+    ],
+    [
+      "pg19",
+      4,
+      409284
+    ],
+    [
+      "pg19",
+      6,
+      705901
+    ],
+    [
+      "pg19",
+      7,
+      803814
+    ],
+    [
+      "pg19",
+      8,
+      1085231
+    ],
+    [
+      "pg19",
+      11,
+      1608987
+    ],
+    [
+      "pg19",
+      12,
+      1766368
+    ],
+    [
+      "pg19",
+      13,
+      1911755
+    ],
+    [
+      "pg19",
+      14,
+      1986744
+    ],
+    [
+      "pg19",
+      15,
+      2152695
+    ]
+  ],
+  "panel": "independent",
+  "thresholds": {
+    "min_document_tokens": 10241,
+    "target_tokens": 128,
+    "mandatory_recent": 8,
+    "extra_keys": 8,
+    "oracle_chunk": 128
+  },
+  "split": "validation",
+  "summary": [
+    {
+      "domain": "fineweb",
+      "context": 1024,
+      "policy": "native",
+      "documents": 15,
+      "targets": 1920,
+      "nll": 2.8302212238311766,
+      "delta_nll": {
+        "mean": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "resampling_groups": 15
+      },
+      "p_exact_signflip": 1.0
+    },
+    {
+      "domain": "fineweb",
+      "context": 1024,
+      "policy": "oracle8+8",
+      "documents": 15,
+      "targets": 1920,
+      "nll": 2.8471298217773438,
+      "delta_nll": {
+        "mean": 0.016908597946166993,
+        "lo": -0.017003563245137535,
+        "hi": 0.05256412347157791,
+        "resampling_groups": 15
+      },
+      "p_exact_signflip": 0.38690185546875
+    },
+    {
+      "domain": "fineweb",
+      "context": 1024,
+      "policy": "recent16",
+      "documents": 15,
+      "targets": 1920,
+      "nll": 3.0272130489349367,
+      "delta_nll": {
+        "mean": 0.19699182510375976,
+        "lo": 0.15622751394907633,
+        "hi": 0.24687642494837442,
+        "resampling_groups": 15
+      },
+      "p_exact_signflip": 6.103515625e-05
+    },
+    {
+      "domain": "fineweb",
+      "context": 10240,
+      "policy": "native",
+      "documents": 15,
+      "targets": 1920,
+      "nll": 3.1484548727671307,
+      "delta_nll": {
+        "mean": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "resampling_groups": 15
+      },
+      "p_exact_signflip": 1.0
+    },
+    {
+      "domain": "fineweb",
+      "context": 10240,
+      "policy": "oracle8+8",
+      "documents": 15,
+      "targets": 1920,
+      "nll": 3.720403448740641,
+      "delta_nll": {
+        "mean": 0.5719485759735108,
+        "lo": 0.4853566181659698,
+        "hi": 0.6638859434922536,
+        "resampling_groups": 15
+      },
+      "p_exact_signflip": 6.103515625e-05
+    },
+    {
+      "domain": "fineweb",
+      "context": 10240,
+      "policy": "recent16",
+      "documents": 15,
+      "targets": 1920,
+      "nll": 3.0272249539693195,
+      "delta_nll": {
+        "mean": -0.12122991879781088,
+        "lo": -0.1488797076543172,
+        "hi": -0.09426233410835266,
+        "resampling_groups": 15
+      },
+      "p_exact_signflip": 6.103515625e-05
+    },
+    {
+      "domain": "pg19",
+      "context": 1024,
+      "policy": "native",
+      "documents": 12,
+      "targets": 1536,
+      "nll": 3.0406521757443747,
+      "delta_nll": {
+        "mean": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "resampling_groups": 12
+      },
+      "p_exact_signflip": 1.0
+    },
+    {
+      "domain": "pg19",
+      "context": 1024,
+      "policy": "oracle8+8",
+      "documents": 12,
+      "targets": 1536,
+      "nll": 3.102063020070394,
+      "delta_nll": {
+        "mean": 0.06141084432601929,
+        "lo": 0.009977709750334423,
+        "hi": 0.10708900441726048,
+        "resampling_groups": 12
+      },
+      "p_exact_signflip": 0.0498046875
+    },
+    {
+      "domain": "pg19",
+      "context": 1024,
+      "policy": "recent16",
+      "documents": 12,
+      "targets": 1536,
+      "nll": 3.274366090695063,
+      "delta_nll": {
+        "mean": 0.2337139149506887,
+        "lo": 0.17719607080022493,
+        "hi": 0.28591627354423205,
+        "resampling_groups": 12
+      },
+      "p_exact_signflip": 0.00048828125
+    },
+    {
+      "domain": "pg19",
+      "context": 10240,
+      "policy": "native",
+      "documents": 12,
+      "targets": 1536,
+      "nll": 3.281100273132324,
+      "delta_nll": {
+        "mean": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "resampling_groups": 12
+      },
+      "p_exact_signflip": 1.0
+    },
+    {
+      "domain": "pg19",
+      "context": 10240,
+      "policy": "oracle8+8",
+      "documents": 12,
+      "targets": 1536,
+      "nll": 3.6800910234451294,
+      "delta_nll": {
+        "mean": 0.3989907503128052,
+        "lo": 0.31774974912405013,
+        "hi": 0.4853020831942557,
+        "resampling_groups": 12
+      },
+      "p_exact_signflip": 0.00048828125
+    },
+    {
+      "domain": "pg19",
+      "context": 10240,
+      "policy": "recent16",
+      "documents": 12,
+      "targets": 1536,
+      "nll": 3.2743952771027884,
+      "delta_nll": {
+        "mean": -0.00670499602953593,
+        "lo": -0.05250594466924667,
+        "hi": 0.03987423951427141,
+        "resampling_groups": 12
+      },
+      "p_exact_signflip": 0.79736328125
+    }
+  ],
+  "seconds": 22.144960433011875
+}
