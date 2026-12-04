@@ -189,7 +189,7 @@ def score_figures():
     data = list(csv.DictReader((ROOT/"ten-benchmarks.csv").open()))
     tasks = sorted({r["task"] for r in data})
     columns = [(m,s,ph) for m,s in MODELS for ph in ("pretrain","sft")]
-    values = {(r["task"],r["mode"],r["scale"],r["phase"]):100*int(r["letter_hits"])/int(r["n"]) for r in data}
+    values = {(r["task"],r["mode"],r["scale"],r["phase"]):100*int(r["length_norm_hits"])/int(r["n"]) for r in data}
     matrix = np.array([[values[(t,)+col] for col in columns] for t in tasks])
     fig,ax = plt.subplots(figsize=(13,5.4),layout="constrained")
     im = ax.imshow(matrix,vmin=0,vmax=100,cmap="YlGnBu",aspect="auto")
@@ -200,7 +200,7 @@ def score_figures():
             ax.text(j,i,f"{matrix[i,j]:.0f}",ha="center",va="center",color="white" if matrix[i,j]>55 else "#152b34")
     for x in np.arange(1.5,len(columns)-1,2):
         ax.axvline(x,color="white",linewidth=2)
-    fig.colorbar(im,ax=ax,label="Верный выбор буквы, %",shrink=.8)
+    fig.colorbar(im,ax=ax,label="Верный вариант по вероятности ответа, %",shrink=.8)
     fig.savefig(ROOT/"benchmarks.png",dpi=180)
     plt.close(fig)
     perf = list(csv.DictReader((ROOT/"performance.csv").open()))
@@ -228,7 +228,14 @@ def score_figures():
         ax.set_title(title)
         ax.grid(axis="y",alpha=.22)
     axes[0].set_ylabel("Токены в секунду")
-    axes[-1].legend(frameon=False,fontsize=7)
+    from matplotlib.ticker import FixedLocator, FuncFormatter, NullLocator
+    for ax,ticks in zip(axes,((6000,10000,20000,40000,60000),
+                              (20000,40000,80000,160000,320000),(35,50,70,100,150))):
+        ax.yaxis.set_major_locator(FixedLocator(ticks))
+        ax.yaxis.set_minor_locator(NullLocator())
+        ax.yaxis.set_major_formatter(FuncFormatter(lambda v,_: f"{v/1000:g}k" if v >= 1000 else f"{v:g}"))
+    handles,labels = axes[-1].get_legend_handles_labels()
+    fig.legend(handles,labels,loc="outside lower center",ncol=6,frameon=False,fontsize=8)
     fig.savefig(ROOT/"throughput.png",dpi=180)
     plt.close(fig)
 

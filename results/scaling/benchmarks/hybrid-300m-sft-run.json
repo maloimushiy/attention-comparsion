@@ -1,0 +1,10 @@
+{
+  "checkpoint": "runs/overnight/scaling-sft/hybrid-300m/best.pt",
+  "sha256": "095c8160b5ecfe6d54138b8eede24524d96422c82586542b07de44fc167d1a88",
+  "questions_sha256": "69fe2abd454951bee54dfaae567fc809a3e68303869f6e08c82c51e6c43c516f",
+  "n": 1252,
+  "prediction_sha256": {
+    "hybrid-300m-sft-letter.jsonl": "347cd33052728c044b9eff0330465f3a4528dfd573a3ace82ce4107c8066452b",
+    "hybrid-300m-sft-answers.jsonl": "c1b9610a1a5b6acb5c8dcbceca6f9bdb10821390e1b7feaa796ab786bfdef83f"
+  }
+}

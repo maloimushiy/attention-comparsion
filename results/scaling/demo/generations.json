@@ -1,0 +1,54 @@
+{
+  "prompt": "Please look up the current weather in Bristol.",
+  "expected": {
+    "name": "get_weather",
+    "arguments": {
+      "city": "Bristol"
+    }
+  },
+  "generation": "greedy, full prefix",
+  "responses": [
+    {
+      "mode": "full",
+      "scale": "base",
+      "checkpoint": "runs/overnight/scaling-sft/full-base/best.pt",
+      "response": "{\"name\":\"find_book\",\"arguments\":{\"city\":\"10001-01-01-01-01-01-01-01-01-01-01-01-01-01-01-01-01-01-01-01-01-01",
+      "exact": false
+    },
+    {
+      "mode": "hybrid",
+      "scale": "base",
+      "checkpoint": "runs/overnight/scaling-sft/hybrid-base/best.pt",
+      "response": "{\"name\":\"get_book_book\",\"arguments\":{\"title\":\"Hello, Bookie\"}}",
+      "exact": false
+    },
+    {
+      "mode": "dsa",
+      "scale": "base",
+      "checkpoint": "runs/overnight/scaling-sft/dsa-base/best.pt",
+      "response": "{\"name\":\"convert_to_min_min_min_min_min_min_min_min_min_min_min_min_min_min_min_min_min_min_min_min_min_min_min_min_min_min_min_m",
+      "exact": false
+    },
+    {
+      "mode": "full",
+      "scale": "300m",
+      "checkpoint": "runs/overnight/scaling-sft/full-300m/best.pt",
+      "response": "{\"name\":\"find_book\",\"arguments\":{\"city\":\"Find a book by title\"}}",
+      "exact": false
+    },
+    {
+      "mode": "hybrid",
+      "scale": "300m",
+      "checkpoint": "runs/overnight/scaling-sft/hybrid-300m/best.pt",
+      "response": "{\"name\":\"get_weather_book\",\"arguments\":{}}",
+      "exact": false
+    },
+    {
+      "mode": "dsa",
+      "scale": "300m",
+      "checkpoint": "runs/overnight/scaling-sft/dsa-300m/best.pt",
+      "response": "{\"name\":\"find_book_fruit\",\"arguments\":{\"title\":\"Fruits\",\"title\":\"Fruit\"}}",
+      "exact": false
+    }
+  ]
+}

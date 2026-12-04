@@ -1,0 +1,13 @@
+mode,scale,params,stage,path,bytes,sha256
+full,base,27300864,pretrain,~/efficient-attention/runs/overnight-scaling/full-base-s723/step-006400.pt,109233294,e1a20bc6480d8bbee18b9635bdf73c226440747b03f607d10ba738b1d55519b1
+full,base,27300864,sft,~/efficient-attention/runs/overnight/scaling-sft/full-base/best.pt,109226975,9b812fa46126fe9b25d6d27a4747fa79bc7f688a5e0c9a5969e24f343479889a
+hybrid,base,27300864,pretrain,~/efficient-attention/runs/overnight-scaling/hybrid-base-s723/step-006400.pt,109233358,338de8eeec2fe6423e4d5facac34d68bab8feed6aaf8696f4df7c17a90b40d72
+hybrid,base,27300864,sft,~/efficient-attention/runs/overnight/scaling-sft/hybrid-base/best.pt,109226975,8bc6633608f4f8d73a62a6ed05a7a2ff54645183cbe58efe6da9c790614d2101
+dsa,base,27505680,pretrain,~/efficient-attention/runs/overnight-scaling/dsa-base-s723/step-006400.pt,110064189,bd226b5e7d2be04f09da9f82f9c93e9d5633d3ff334759d9ecf1a13eb0fe4671
+dsa,base,27505680,sft,~/efficient-attention/runs/overnight/scaling-sft/dsa-base/best.pt,110056110,3159bbb128b5057bbd3193772cbeca45d9944fd6a0e7909cc3ad2a15af3f4e16
+full,300m,306407424,pretrain,~/efficient-attention/runs/overnight-scaling/full-300m-s723/step-006400.pt,1225715261,bdf445d3ceafe4627f179d3939c693ea346db4e055c83d913f8b9b19456a0565
+full,300m,306407424,sft,~/efficient-attention/runs/overnight/scaling-sft/full-300m/best.pt,1225697582,f8c5c5678fd1343d8ac994232a59e49780676b00cca68c6206deb7631d5fd8be
+hybrid,300m,306407424,pretrain,~/efficient-attention/runs/overnight-scaling/hybrid-300m-s723/step-006400.pt,1225715261,d34053ea99d6054c4391de40cf43763851aed60eb6e2d56f0003dd19439f046b
+hybrid,300m,306407424,sft,~/efficient-attention/runs/overnight/scaling-sft/hybrid-300m/best.pt,1225697582,095c8160b5ecfe6d54138b8eede24524d96422c82586542b07de44fc167d1a88
+dsa,300m,307636272,pretrain,~/efficient-attention/runs/overnight-scaling/dsa-300m-s723/step-006400.pt,1230665789,3b1baf00aca5025d8f53d47d15f21b7f945b7e36e4a54670078242dcb5aa5f1c
+dsa,300m,307636272,sft,~/efficient-attention/runs/overnight/scaling-sft/dsa-300m/best.pt,1230642766,2b68392279815ef12c8c8a84f737810085749c09587e040926ee93bec55a65aa
