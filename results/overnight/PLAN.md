@@ -21,3 +21,7 @@ Before comparing instruction-tuned checkpoints, draw up to 96 examples per BFCL 
 ## Choice scoring sensitivity
 
 A model trained only to predict stories may not know to emit a choice letter. On the same frozen ten sets, also rank candidate answer strings by average continuation log probability and its change from a question-free prompt (PMI per token). Keep all three scores visible, with the original letter protocol primary. The second protocol is exploratory and was added after the Qwen baseline letter scores were available.
+
+## Counterfactual tool calls at a distance
+
+Hold a parcel-status request, the ordering of three function schemas, distractors, target key and evidence depth fixed. Change only the four-digit depot code in the register. A pair passes if both greedy completions call the correct function with the corresponding code and no extra argument. Contrast distant vs near evidence at 1024, 2048, 4096, 8192 and 10240 actual input tokens. Run 24 pairs per length and location. Report call validity, argument accuracy and pair accuracy separately. Files contain simulated function descriptions and generated strings.
