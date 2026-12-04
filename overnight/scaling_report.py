@@ -116,6 +116,46 @@ def performance():
     write_csv("performance.csv",results)
 
 
+def score_figures():
+    import matplotlib.pyplot as plt
+    data = list(csv.DictReader((ROOT/"ten-benchmarks.csv").open()))
+    tasks = sorted({r["task"] for r in data})
+    columns = [(m,s,ph) for m,s in MODELS for ph in ("pretrain","sft")]
+    values = {(r["task"],r["mode"],r["scale"],r["phase"]):100*int(r["letter_hits"])/int(r["n"]) for r in data}
+    matrix = np.array([[values[(t,)+col] for col in columns] for t in tasks])
+    fig,ax = plt.subplots(figsize=(10,5.3),layout="constrained")
+    im = ax.imshow(matrix,vmin=0,vmax=100,cmap="YlGnBu",aspect="auto")
+    ax.set_yticks(range(len(tasks)),labels=tasks)
+    ax.set_xticks(range(len(columns)),labels=[f"{SIZES[s]}\n{PAPER_NAMES[m]}\n{('SFT' if ph=='sft' else 'LM')}" for m,s,ph in columns])
+    for i in range(matrix.shape[0]):
+        for j in range(matrix.shape[1]):
+            ax.text(j,i,f"{matrix[i,j]:.0f}",ha="center",va="center",color="white" if matrix[i,j]>55 else "#152b34")
+    for x in (1.5,3.5,5.5):
+        ax.axvline(x,color="white",linewidth=2)
+    fig.colorbar(im,ax=ax,label="Верный выбор буквы, %",shrink=.8)
+    fig.savefig(ROOT/"benchmarks.png",dpi=180)
+    plt.close(fig)
+    perf = list(csv.DictReader((ROOT/"performance.csv").open()))
+    fig,axes = plt.subplots(1,3,figsize=(12,3.8),layout="constrained")
+    for ax,phase,title in zip(axes,("optimizer_step","prefill","decode"),("Шаг обучения","Prefill · batch 1","Decode · batch 1")):
+        for mode,scale in MODELS:
+            selected = sorted((r for r in perf if r["mode"]==mode and r["scale"]==scale and r["phase"]==phase
+                               and (r["protocol"]=="common" if phase=="optimizer_step" else r["batch"]=="1")),key=lambda r:int(r["ctx"]))
+            ax.plot([int(r["ctx"]) for r in selected],[float(r["tokens_s"]) for r in selected],
+                    color="#237a77" if scale=="base" else "#a84922",linestyle="-" if mode=="full" else "--",
+                    marker="o" if mode=="full" else "s",label=f"{SIZES[scale]} {PAPER_NAMES[mode].lower()}")
+        ax.set_xscale("log",base=2)
+        ax.set_xticks([1024,2048,10240],labels=["1k","2k","10k"])
+        ax.set_yscale("log")
+        ax.set_xlabel("Контекст, токены")
+        ax.set_title(title)
+        ax.grid(axis="y",alpha=.22)
+    axes[0].set_ylabel("Токены в секунду")
+    axes[-1].legend(frameon=False,fontsize=7)
+    fig.savefig(ROOT/"throughput.png",dpi=180)
+    plt.close(fig)
+
+
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--partial",action="store_true",help="Render observed validation curves while runs are active")
@@ -124,3 +164,4 @@ if __name__=="__main__":
     if not args.partial:
         benchmark_table()
         performance()
+        score_figures()
