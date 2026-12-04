@@ -117,19 +117,6 @@ def prefill(model, ids, capacity):
     return scores, Cache(layers,length,capacity,cos,sin)
 
 
-def selected_positions(iq, keys, gate):
-    """Match the tiled prefill indexer's BF16 scores and newest-first tie rule."""
-    t = keys.size(1)
-    dot = (iq[:,0] @ keys.transpose(1,2)).relu()
-    scores = (dot * gate[:,0,:,None]).float().sum(1).bfloat16().contiguous()
-    signed = scores.view(torch.int16).to(torch.int32)
-    ordered = torch.where(signed < 0, signed ^ 32767, signed)
-    pos = torch.arange(t,device=keys.device,dtype=torch.int32)
-    ranked = (ordered << 15) | pos
-    ranked = torch.where(pos[None,:] >= t-8, (1<<30) | pos, ranked)
-    return ranked.topk(min(16,t),dim=1).indices
-
-
 @torch.inference_mode()
 def decode(model, ids, cache):
     pos = cache.position
@@ -151,8 +138,9 @@ def decode(model, ids, cache):
             else:
                 iq,ik,gate = layer.indexer.project(u,cos,sin)
                 stored.index_keys[:,pos:pos+1].copy_(ik)
-                idx = selected_positions(iq,stored.index_keys[:,:visible],gate)
+                from dsa_cached_selector import select_last
                 from sparse_read import sparse_cached_read
+                idx = select_last(iq,stored.index_keys,gate,pos)
                 yc = sparse_cached_read(q,stored.keys,stored.values,idx,pos)
             if stored.state is not None:
                 q1,k1,v1 = (a[:,h:,0].float().contiguous() for a in (q,k,v))
