@@ -1,0 +1,10 @@
+{
+  "checkpoint": "runs/overnight/scaling-sft/dsa-base/best.pt",
+  "sha256": "3159bbb128b5057bbd3193772cbeca45d9944fd6a0e7909cc3ad2a15af3f4e16",
+  "questions_sha256": "69fe2abd454951bee54dfaae567fc809a3e68303869f6e08c82c51e6c43c516f",
+  "n": 1252,
+  "prediction_sha256": {
+    "dsa-base-sft-letter.jsonl": "6a3e0513ad27fde076e2286ff661fd30ed6c87f427174d2e335f161a54a60d39",
+    "dsa-base-sft-answers.jsonl": "5bc1cd490beb587cfa2fcef4a1310e9a9a3e0dcdc891bec6a79da56966bff37b"
+  }
+}

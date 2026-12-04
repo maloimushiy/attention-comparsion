@@ -1,0 +1,10 @@
+{
+  "checkpoint": "runs/overnight-scaling/dsa-base-s723/step-006400.pt",
+  "sha256": "bd226b5e7d2be04f09da9f82f9c93e9d5633d3ff334759d9ecf1a13eb0fe4671",
+  "questions_sha256": "69fe2abd454951bee54dfaae567fc809a3e68303869f6e08c82c51e6c43c516f",
+  "n": 1252,
+  "prediction_sha256": {
+    "dsa-base-letter.jsonl": "3d309996f85ceb810d8982b5c10862d398461091abec17e6bf8e77b19ccb0ed5",
+    "dsa-base-answers.jsonl": "d9cbee6ffbd04d0e5a64179ff0a76f5be4f475525e54fda55aa8371366fb3865"
+  }
+}
