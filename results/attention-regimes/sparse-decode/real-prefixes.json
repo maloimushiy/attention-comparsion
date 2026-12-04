@@ -1,0 +1,82 @@
+[
+  {
+    "weights": "runs/overnight-scaling/dsa-base-s723/step-006400.pt",
+    "context": 1024,
+    "refill": 0,
+    "total": 66,
+    "correct": 66,
+    "max_logit_difference": 0.0
+  },
+  {
+    "weights": "runs/overnight-scaling/dsa-base-s723/step-006400.pt",
+    "context": 65,
+    "refill": 1,
+    "total": 66,
+    "correct": 66,
+    "max_logit_difference": 0.0
+  },
+  {
+    "weights": "runs/overnight-scaling/dsa-base-s723/step-006400.pt",
+    "context": 880,
+    "refill": 2,
+    "total": 66,
+    "correct": 66,
+    "max_logit_difference": 0.0
+  },
+  {
+    "weights": "runs/overnight-scaling/dsa-base-s723/step-006400.pt",
+    "context": 1,
+    "refill": 3,
+    "total": 66,
+    "correct": 66,
+    "max_logit_difference": 0.0
+  },
+  {
+    "weights": "runs/overnight-scaling/dsa-base-s723/step-006400.pt",
+    "context": 1024,
+    "refill": 4,
+    "total": 66,
+    "correct": 66,
+    "max_logit_difference": 0.0
+  },
+  {
+    "weights": "runs/overnight-scaling/dsa-300m-s723/step-006400.pt",
+    "context": 1024,
+    "refill": 0,
+    "total": 66,
+    "correct": 66,
+    "max_logit_difference": 0.0
+  },
+  {
+    "weights": "runs/overnight-scaling/dsa-300m-s723/step-006400.pt",
+    "context": 65,
+    "refill": 1,
+    "total": 66,
+    "correct": 66,
+    "max_logit_difference": 0.0
+  },
+  {
+    "weights": "runs/overnight-scaling/dsa-300m-s723/step-006400.pt",
+    "context": 880,
+    "refill": 2,
+    "total": 66,
+    "correct": 66,
+    "max_logit_difference": 0.0
+  },
+  {
+    "weights": "runs/overnight-scaling/dsa-300m-s723/step-006400.pt",
+    "context": 1,
+    "refill": 3,
+    "total": 66,
+    "correct": 66,
+    "max_logit_difference": 0.0
+  },
+  {
+    "weights": "runs/overnight-scaling/dsa-300m-s723/step-006400.pt",
+    "context": 1024,
+    "refill": 4,
+    "total": 66,
+    "correct": 66,
+    "max_logit_difference": 0.0
+  }
+]

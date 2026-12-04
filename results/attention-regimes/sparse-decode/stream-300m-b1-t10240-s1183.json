@@ -1,0 +1,24 @@
+{
+  "correct": 64,
+  "total": 64,
+  "last_logit_max_abs": 0.0,
+  "prompt_tokens": 10240,
+  "batch": 1,
+  "setup_including_prefill_ms": 1022.3725568503141,
+  "ms_per_step_with_token_copy": 5.027523311582627,
+  "ms_per_step_samples": [
+    5.016046921809902,
+    5.015792106860317,
+    5.015858936531004,
+    5.015655591705581,
+    5.015800172259333,
+    5.015983406337909,
+    5.015779530367581
+  ],
+  "median_ms_per_step": 5.015800172259333,
+  "cache_mib": 974.8992919921875,
+  "weights": "runs/overnight-scaling/dsa-300m-s723/step-006400.pt",
+  "seed": 1183,
+  "device": "NVIDIA RTX A4000",
+  "torch": "2.8.0+cu128"
+}
