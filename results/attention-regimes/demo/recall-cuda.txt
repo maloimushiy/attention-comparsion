@@ -1,0 +1,4 @@
+seed=73, length=1024, keys=256, examples=128, device=cuda
+sharp   20274/32768 = 61.871%
+product 32559/32768 = 99.362%
+full    32754/32768 = 99.957%

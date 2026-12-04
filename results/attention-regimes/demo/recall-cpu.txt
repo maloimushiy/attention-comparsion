@@ -1,0 +1,4 @@
+seed=73, length=1024, keys=256, examples=128, device=cpu
+sharp   20261/32768 = 61.832%
+product 32556/32768 = 99.353%
+full    32754/32768 = 99.957%
