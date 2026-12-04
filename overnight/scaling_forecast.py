@@ -44,7 +44,10 @@ def main():
                 forecasts.append(dict(mode=mode,scale=scale,domain=domain,actual_65m=true,
                                       predicted_65m=pred,absolute_error=abs(pred-true),
                                       flat_baseline_abs_error=abs(train[-1]-true),exponent_grid_b=b))
-        for step in (100,200,400,800,1600,3200,6400):
+    for mode in ("full","hybrid","dsa"):
+        small_steps = {step for arch,size,step in lookup if arch == mode and size == "base"}
+        big_steps = {step for arch,size,step in lookup if arch == mode and size == "300m"}
+        for step in sorted((small_steps & big_steps) - {0}):
             for domain in ("fineweb","pg19","mixture"):
                 metric=domain+"_nll"
                 small=float(lookup[mode,"base",step][metric])

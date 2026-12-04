@@ -1,4 +1,4 @@
-"""Aggregate the four-model experiments and render reproducible loss curves."""
+"""Aggregate the six-model experiments and render reproducible loss curves."""
 import argparse
 import csv
 import json
@@ -159,6 +159,8 @@ def score_figures():
         for mode,scale in MODELS:
             selected = sorted((r for r in perf if r["mode"]==mode and r["scale"]==scale and r["phase"]==phase
                                and (r["protocol"]=="common" if phase=="optimizer_step" else r["batch"]=="1")),key=lambda r:int(r["ctx"]))
+            if not selected:
+                continue
             ax.plot([int(r["ctx"]) for r in selected],[float(r["tokens_s"]) for r in selected],
                     color="#237a77" if scale=="base" else "#a84922",linestyle={"full":"-","hybrid":"--","dsa":":"}[mode],
                     marker={"full":"o","hybrid":"s","dsa":"^"}[mode],label=f"{SIZES[scale]} {PAPER_NAMES[mode].lower()}")
