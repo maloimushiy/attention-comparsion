@@ -9,8 +9,11 @@ from dsa_selector import _merge, _top_tile
 @triton.jit
 def _last_tiles(Q, K, G, Partial, Pos, CAP: tl.constexpr, NT: tl.constexpr,
                 SQ: tl.constexpr, SK: tl.constexpr, SG: tl.constexpr,
-                BQ: tl.constexpr, BK: tl.constexpr, R: tl.constexpr):
+                BQ: tl.constexpr, BK: tl.constexpr, R: tl.constexpr,
+                DEVICE_POSITION: tl.constexpr = False):
     tile, batch = tl.program_id(0), tl.program_id(1)
+    if DEVICE_POSITION:
+        Pos = tl.load(Pos).to(tl.int32)
     qi = tl.full((BQ,), Pos, tl.int32)
     ki = tile * BK + tl.arange(0, BK)
     if tile * BK <= Pos:
@@ -27,10 +30,17 @@ def _last_tiles(Q, K, G, Partial, Pos, CAP: tl.constexpr, NT: tl.constexpr,
 
 def select_last(query, keys, gate, position):
     """Select up to sixteen causal keys in an allocated [batch, capacity, 16] cache."""
+    if not 0 <= position < keys.size(1):
+        raise ValueError("Invalid cached position")
+    return _select_last(query, keys, gate, position, False)
+
+
+def _select_last(query, keys, gate, position, device_position):
+    # For graph replay the caller checks each step against capacity on the host.
     b, cap, d = keys.shape
     if d != 16 or query.shape != (b, 1, 2, 16) or gate.shape != (b, 1, 2):
         raise ValueError("Invalid cached lightning-indexer shapes")
-    if not 0 <= position < cap <= 32768:
+    if not 1 <= cap <= 32768:
         raise ValueError("Invalid cached position or capacity")
     if not keys.is_cuda or any(x.device != keys.device or x.dtype != torch.bfloat16
                                for x in (keys, query, gate)):
@@ -43,6 +53,6 @@ def select_last(query, keys, gate, position):
     sg = (gate.stride(0), 0, gate.stride(2))
     with torch.cuda.device(keys.device):
         _last_tiles[(nt, b)](query, keys, gate, partial, position, cap, nt, sq,
-                             keys.stride(), sg, 16, 128, 16, num_warps=4)
+                             keys.stride(), sg, 16, 128, 16, device_position, num_warps=4)
         _merge[(b,)](partial, out, nt, 16, triton.next_power_of_2(nt * 16), num_warps=4)
     return out

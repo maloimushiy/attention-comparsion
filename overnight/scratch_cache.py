@@ -59,10 +59,23 @@ def memory(k,v):
 
 
 @torch.inference_mode()
-def prefill(model, ids, capacity):
+def prefill(model, ids, capacity, *, reuse=None):
     if model.training or not ids.is_cuda or ids.ndim != 2 or not 1 <= ids.shape[1] <= capacity:
         raise ValueError("Expected a CUDA eval model and an input of length 1..capacity")
     batch, length = ids.shape
+    if reuse is not None:
+        if model.mode not in ("full","dsa") or reuse.capacity != capacity or len(reuse.layers) != len(model.blocks):
+            raise ValueError("Cache reuse requires a matching dense or DSA cache")
+        for layer,stored in zip(model.blocks,reuse.layers):
+            shape = (batch,layer.heads,capacity,model.dim)
+            indexed = stored.index_keys
+            if (stored.keys.shape != shape or stored.values.shape != shape or stored.state is not None
+                    or any(v.device != ids.device or v.dtype != torch.bfloat16 for v in (stored.keys,stored.values))
+                    or (indexed is None) != (model.mode == "full")):
+                raise ValueError("Incompatible KV buffers for prefill")
+            if indexed is not None and (indexed.shape != (batch,capacity,16) or indexed.device != ids.device
+                                        or indexed.dtype != torch.bfloat16):
+                raise ValueError("Incompatible DSA index cache")
     device = ids.device
     x = model.embed(ids).bfloat16()
     d = model.dim
@@ -71,7 +84,8 @@ def prefill(model, ids, capacity):
     cos, sin = angles.cos().to(x.dtype), angles.sin().to(x.dtype)
     layers = []
     with torch.autocast("cuda",dtype=torch.bfloat16):
-        for layer in model.blocks:
+        for i,layer in enumerate(model.blocks):
+            stored = reuse.layers[i] if reuse is not None else None
             u = layer.ln1(x)
             q,k,v = qkv(layer,x,cos[:length],sin[:length],u)
             index_keys = None
@@ -82,12 +96,12 @@ def prefill(model, ids, capacity):
                     iq,ik,gate = layer.indexer.project(u,cos[:length],sin[:length])
                     indices = tiled_select(iq,ik,gate,recent=8)
                     yc = sparse_read(q,k,v,indices)
-                    index_keys = ik.new_empty((batch,capacity,ik.size(-1)))
+                    index_keys = stored.index_keys if stored else ik.new_empty((batch,capacity,ik.size(-1)))
                     index_keys[:,:length].copy_(ik)
                 else:
                     yc = F.scaled_dot_product_attention(q,k,v,is_causal=True)
-                keys = k.new_empty((batch,layer.heads,capacity,d))
-                values = torch.empty_like(keys)
+                keys = stored.keys if stored else k.new_empty((batch,layer.heads,capacity,d))
+                values = stored.values if stored else torch.empty_like(keys)
                 keys[:,:,:length].copy_(k)
                 values[:,:,:length].copy_(v)
                 state = None
