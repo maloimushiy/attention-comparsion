@@ -1,0 +1,189 @@
+{
+  "run": "runs/overnight-scaling/hybrid-300m-s723",
+  "config": {
+    "mode": "hybrid",
+    "scale": "300m",
+    "seed": 723,
+    "data_seed": 19073,
+    "steps": 6400,
+    "microbatch": 2,
+    "checkpoint_from_length": 2048,
+    "lr": 0.0003,
+    "fineweb": "runs/scaling-data/fineweb",
+    "pg19": "runs/overnight-scratch/pg19",
+    "tag": "",
+    "smoke": false,
+    "sources": {
+      "fineweb": "72ddc0161658e069b38bbf0c0aec78003e4358cf2b9389b88ec3681cf2148cca",
+      "pg19": "77747d9820a7c4f0e0ca137eca7b93c86fadb7d51e621161b9754b8b463e5679"
+    },
+    "tokenizer_sha256": "1bd3b758f6a12368ce60c7322ab07ce277402a429a2c254d853224fd4ee66e2b",
+    "params": 306407424,
+    "tokens_per_step": 10240
+  },
+  "source_files": {
+    "overnight/scratch_lm.py": "f5f8dcb5a71e3bcb53e6cb04e8e86171b68a4ba78a5167861616bd8685b363b2",
+    "overnight/scratch_scaling.py": "2871f8e5ae6937c05cbbe7fea053f587058e7f2e5e3f8f02003af6ea6878c26e",
+    "recall_model.py": "0a6db5f74a8febffa4fb5a8d78bd66c753d9d0012c9c75a393ee4de75eae2fa3"
+  },
+  "smoke": [
+    {
+      "args": {
+        "mode": "hybrid",
+        "scale": "300m",
+        "seed": 723,
+        "data_seed": 19073,
+        "steps": 6400,
+        "microbatch": 2,
+        "checkpoint_from_length": 2048,
+        "lr": 0.0003,
+        "fineweb": "runs/scaling-data/fineweb",
+        "pg19": "runs/overnight-scratch/pg19",
+        "tag": "",
+        "smoke": true
+      },
+      "params": 306407424,
+      "rows": [
+        {
+          "context": 1024,
+          "seconds": 3.530340963974595,
+          "tokens_per_second": 2900.569691283136,
+          "loss": 8.515434265136719,
+          "norm": 5.564188480377197,
+          "peak_mib": 5987.94775390625
+        },
+        {
+          "context": 1024,
+          "seconds": 1.221355543937534,
+          "tokens_per_second": 8384.12700611913,
+          "loss": 8.54352855682373,
+          "norm": 1.3203802108764648,
+          "peak_mib": 8338.86328125
+        },
+        {
+          "context": 2048,
+          "seconds": 1.466806371929124,
+          "tokens_per_second": 6981.153201927048,
+          "loss": 8.5204496383667,
+          "norm": 0.631458044052124,
+          "peak_mib": 5652.35498046875
+        },
+        {
+          "context": 10240,
+          "seconds": 1.5918653118424118,
+          "tokens_per_second": 6432.705030897563,
+          "loss": 8.448110580444336,
+          "norm": 0.43601468205451965,
+          "peak_mib": 5596.126953125
+        }
+      ],
+      "gpu": "NVIDIA RTX A4000",
+      "torch": "2.8.0+cu128"
+    },
+    {
+      "args": {
+        "mode": "hybrid",
+        "scale": "300m",
+        "seed": 723,
+        "data_seed": 19073,
+        "steps": 6400,
+        "microbatch": 5,
+        "checkpoint_from_length": 2048,
+        "lr": 0.0003,
+        "fineweb": "runs/scaling-data/fineweb",
+        "pg19": "runs/overnight-scratch/pg19",
+        "tag": "",
+        "smoke": true
+      },
+      "params": 306407424,
+      "rows": [
+        {
+          "context": 1024,
+          "seconds": 2.1431934610009193,
+          "tokens_per_second": 4777.916779952142,
+          "loss": 8.515741348266602,
+          "norm": 5.5651631355285645,
+          "peak_mib": 10560.30712890625
+        },
+        {
+          "context": 1024,
+          "seconds": 1.4763773269951344,
+          "tokens_per_second": 6935.89627310346,
+          "loss": 8.54340934753418,
+          "norm": 1.310423731803894,
+          "peak_mib": 12832.44921875
+        },
+        {
+          "context": 2048,
+          "seconds": 1.3189102218020707,
+          "tokens_per_second": 7763.985622924924,
+          "loss": 8.520784378051758,
+          "norm": 0.6305663585662842,
+          "peak_mib": 5594.4921875
+        },
+        {
+          "context": 10240,
+          "seconds": 1.323464117012918,
+          "tokens_per_second": 7737.270597945535,
+          "loss": 8.44798469543457,
+          "norm": 0.4357961118221283,
+          "peak_mib": 5598.244140625
+        }
+      ],
+      "gpu": "NVIDIA RTX A4000",
+      "torch": "2.8.0+cu128"
+    }
+  ],
+  "training": {
+    "checkpoints": [
+      {
+        "step": 1600,
+        "predictions": 16384000,
+        "elapsed_s": 2167.7599799621385,
+        "validation_ppl": {
+          "fineweb": 28.898437183236258,
+          "pg19": 20.446159158811003
+        }
+      },
+      {
+        "step": 3200,
+        "predictions": 32768000,
+        "elapsed_s": 4345.891258025076,
+        "validation_ppl": {
+          "fineweb": 20.653443365655306,
+          "pg19": 16.082504310131593
+        }
+      },
+      {
+        "step": 4800,
+        "predictions": 49152000,
+        "elapsed_s": 6511.328473781003,
+        "validation_ppl": {
+          "fineweb": 17.006015637414844,
+          "pg19": 14.135234804715285
+        }
+      },
+      {
+        "step": 5600,
+        "predictions": 57344000,
+        "elapsed_s": 7589.214939731173,
+        "validation_ppl": {
+          "fineweb": 15.784082101807407,
+          "pg19": 13.616202297051899
+        }
+      },
+      {
+        "step": 6400,
+        "predictions": 65536000,
+        "elapsed_s": 8657.361736462219,
+        "validation_ppl": {
+          "fineweb": 15.048058042826916,
+          "pg19": 12.711424727377434
+        }
+      }
+    ],
+    "predictions_per_second_including_intermediate_validation_and_checkpoints": 7569.97362417952,
+    "timer": "Wall time from first update through final validation, including earlier checkpoint writes. Excludes corpus preparation, model construction, initial validation, final checkpoint publication and the frozen test.",
+    "evaluation_context_tokens": 1024
+  }
+}
