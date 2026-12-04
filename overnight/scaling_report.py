@@ -109,10 +109,10 @@ def performance():
     for mode,scale in MODELS:
         data=json.loads((ROOT/"performance"/f"{mode}-{scale}.json").read_text())
         for row in data["results"]:
-            results.append(dict(mode=mode,scale=scale,phase=row["phase"],ctx=row["context"],batch=row["batch"],
+            results.append(dict(mode=mode,scale=scale,phase=row["phase"],protocol=row.get("protocol","inference"),ctx=row["context"],batch=row["batch"],
                                 microbatch=row.get("microbatch",""),p20_ms=row["p20_ms"],p50_ms=row["p50_ms"],
                                 p80_ms=row["p80_ms"],tokens_s=row["tokens_s"],peak_mib=row["peak_mib"],
-                                cache_mib=row.get("cache_mib",""),repetitions=row["repeats"]))
+                                reserved_peak_mib=row["reserved_peak_mib"],cache_mib=row.get("cache_mib",""),repetitions=row["repeats"]))
     write_csv("performance.csv",results)
 
 

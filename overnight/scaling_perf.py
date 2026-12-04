@@ -31,7 +31,8 @@ def timing(fn, repeats=10, warmup=3):
         samples.append((time.perf_counter()-start)*1000)
     return dict(p20_ms=float(np.percentile(samples,20)),p50_ms=statistics.median(samples),
                 p80_ms=float(np.percentile(samples,80)), repeats=repeats, warmup=warmup,
-                peak_mib=torch.cuda.max_memory_allocated()/2**20, start_mib=initial/2**20)
+                peak_mib=torch.cuda.max_memory_allocated()/2**20, reserved_peak_mib=torch.cuda.max_memory_reserved()/2**20,
+                start_mib=initial/2**20)
 
 
 @torch.inference_mode()
@@ -125,7 +126,10 @@ def main():
         del model
         gc.collect()
         torch.cuda.empty_cache()
-        results += train_bench(args.weights,args.microbatch,args.checkpoint_from_length)
+        native = train_bench(args.weights,args.microbatch,args.checkpoint_from_length)
+        results.extend(dict(r,protocol="run") for r in native)
+        common = native if (args.microbatch,args.checkpoint_from_length)==(2,2048) else train_bench(args.weights,2,2048)
+        results.extend(dict(r,protocol="common",checkpoint_from_length=2048) for r in common)
     out = dict(checkpoint=str(args.weights),parameters=params,device=torch.cuda.get_device_name(),
                torch=torch.__version__,cuda=torch.version.cuda,parity=parity,results=results)
     args.output.parent.mkdir(exist_ok=True,parents=True)
