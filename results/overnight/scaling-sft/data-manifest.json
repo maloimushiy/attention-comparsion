@@ -1,0 +1,25 @@
+{
+  "train": {
+    "examples": 3892,
+    "sha256": "ac18debb6009a98623a5903d320af1de427d81edb5ddc5b920486901e6167905"
+  },
+  "val": {
+    "examples": 192,
+    "sha256": "6f233f5098bbfaf09bf117bf1090997ee0ed3b96706e272d274913f0f88e9675"
+  },
+  "test": {
+    "examples": 384,
+    "sha256": "0df55152af2a0d4320b792bb70fbbfe084d75b7550ddd1cdbaa487e2842eccb4"
+  },
+  "split_ids_sha256": "039ba9c33fa8e708d40e272e5b8b71a12d8e7b1b0197cfa6bdd2cabc4c401cc2",
+  "sources": {
+    "apigen.parquet": [
+      "https://huggingface.co/datasets/argilla/apigen-function-calling/resolve/170a8a7e0832101f2495a00c9ad9ba1821d3a9b0/data/train-00000-of-00001.parquet",
+      "e7a318d5369c67372770e5c6fbb9a3908c001bc2913e4781aedecb3ac9a076a5"
+    ],
+    "dolly.jsonl": [
+      "https://huggingface.co/datasets/databricks/databricks-dolly-15k/resolve/bdd27f4d94b9c1f951818a7da7fd7aeea5dbff1a/databricks-dolly-15k.jsonl",
+      "2df9083338b4abd6bceb5635764dab5d833b393b55759dffb0959b6fcbf794ec"
+    ]
+  }
+}

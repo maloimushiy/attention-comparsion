@@ -9,7 +9,6 @@ from pathlib import Path
 
 import requests
 import torch
-from transformers import AutoModelForCausalLM, AutoTokenizer
 
 BASE = Path("runs/overnight/sft/base")
 DATA = Path("runs/overnight/bench/chat")
@@ -129,6 +128,7 @@ def tool_grade(text, gold, category):
 @torch.inference_mode()
 def evaluate(args):
     from langdetect import DetectorFactory
+    from transformers import AutoModelForCausalLM, AutoTokenizer
     DetectorFactory.seed = 0
     sys.path.insert(0, str(DATA.resolve()))
     from instruction_following_eval import evaluation_lib as grader

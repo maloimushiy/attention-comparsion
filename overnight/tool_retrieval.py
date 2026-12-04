@@ -22,11 +22,16 @@ def split(name):
     return [r for r in records if r["source"] == "tools"]
 
 
-def ranks(train, target):
+def fit_schema_encoder(train):
     extractor = FeatureUnion([("words", TfidfVectorizer(ngram_range=(1,2), sublinear_tf=True)),
                               ("chars", TfidfVectorizer(analyzer="char_wb", ngram_range=(3,5), sublinear_tf=True))])
     training_schemas = sorted({schema_text(f) for r in train for f in r["tools"]})
     extractor.fit([r["query"] for r in train] + training_schemas)
+    return extractor
+
+
+def ranks(train, target):
+    extractor = fit_schema_encoder(train)
     train_features = extractor.transform([r["query"] for r in train])
     by_name = {}
     for i, row in enumerate(train):
