@@ -1,0 +1,10 @@
+{
+  "checkpoint": "runs/overnight-scaling/dsa-300m-s723/step-006400.pt",
+  "sha256": "3b1baf00aca5025d8f53d47d15f21b7f945b7e36e4a54670078242dcb5aa5f1c",
+  "questions_sha256": "69fe2abd454951bee54dfaae567fc809a3e68303869f6e08c82c51e6c43c516f",
+  "n": 1252,
+  "prediction_sha256": {
+    "dsa-300m-letter.jsonl": "910db1af86d6914f648ae4797eb28fc8446b00751d0ba503dbed2084164e69fa",
+    "dsa-300m-answers.jsonl": "70dfc87c6452a1b5519fa1b4e30677d09296e598f350c530d2d0d6a32f35007e"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "checkpoint": "runs/overnight/scaling-sft/full-300m/best.pt",
+  "sha256": "f8c5c5678fd1343d8ac994232a59e49780676b00cca68c6206deb7631d5fd8be",
+  "questions_sha256": "69fe2abd454951bee54dfaae567fc809a3e68303869f6e08c82c51e6c43c516f",
+  "n": 1252,
+  "prediction_sha256": {
+    "full-300m-sft-letter.jsonl": "0b464883ab3ba339b5d6112038714249393651bb50aa572ad0f7f79734afe4b3",
+    "full-300m-sft-answers.jsonl": "5af0849f823f45a5a295827c09a2cf799d194dabb52261126b0b7214e86b5a85"
+  }
+}
