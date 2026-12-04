@@ -1,0 +1,6 @@
+{
+  "checkpoint": "runs/overnight/scaling-sft/hybrid-base/best.pt",
+  "sha256": "8bc6633608f4f8d73a62a6ed05a7a2ff54645183cbe58efe6da9c790614d2101",
+  "questions_sha256": "69fe2abd454951bee54dfaae567fc809a3e68303869f6e08c82c51e6c43c516f",
+  "n": 1252
+}

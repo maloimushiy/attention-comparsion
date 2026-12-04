@@ -1,0 +1,6 @@
+{
+  "checkpoint": "runs/overnight/scaling-sft/full-base/best.pt",
+  "sha256": "9b812fa46126fe9b25d6d27a4747fa79bc7f688a5e0c9a5969e24f343479889a",
+  "questions_sha256": "69fe2abd454951bee54dfaae567fc809a3e68303869f6e08c82c51e6c43c516f",
+  "n": 1252
+}
