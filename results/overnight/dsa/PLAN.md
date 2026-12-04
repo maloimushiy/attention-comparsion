@@ -19,4 +19,4 @@ The project DSA variant chooses 16 positions per query and shares them across ei
 
 ## Completion
 
-Experiments 1–6 completed, including the second 10,240-character training seed. The 1,024-character mixed policy was selected on validation. GPU 5 was reassigned to the higher-priority 500M dense run before experiments 7–9 launched. Their from-scratch comparison, streaming selector and sparse TinyStories transfer remain prospective.
+Experiments 1–6 completed, including the second 10,240-character training seed. The 1,024-character mixed policy was selected on validation. GPU 5 was reassigned to the 306M hybrid FineWeb-Edu / PG-19 run before experiments 7–9 launched. The original from-scratch Shakespeare comparison, streaming selector and TinyStories transfer remain prospective. The later 27M and 306M sparse BPE continuations used FineWeb-Edu / PG-19 and the validated sparse backward. [BPE transfer protocol](../scaling-heldout/DSA.md)
