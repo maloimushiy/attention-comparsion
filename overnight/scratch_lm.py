@@ -58,6 +58,28 @@ def prefix_attention(q, k, v, chunk=64):
     )
 
 
+class LightningIndexer(nn.Module):
+    """Two rotary query heads and one shared 16-channel index key."""
+
+    def __init__(self, width):
+        super().__init__()
+        self.query = nn.Linear(width, 32, bias=False)
+        self.key = nn.Linear(width, 16, bias=False)
+        self.gate = nn.Linear(width, 2)
+
+    def project(self, u, cos, sin):
+        b, t, _ = u.shape
+        # The 16-channel RoPE frequency grid is a subset of the main grid.
+        step = cos.shape[-1] // 8
+        ci, si = cos[..., ::step], sin[..., ::step]
+        iq = self.query(u).reshape(b, t, 2, 16).transpose(1, 2)
+        return (
+            rotary(iq, ci, si).transpose(1, 2),
+            rotary(self.key(u), ci, si),
+            self.gate(u),
+        )
+
+
 class Layer(nn.Module):
     def __init__(self, mode, width, heads):
         super().__init__()
@@ -74,7 +96,36 @@ class Layer(nn.Module):
             nn.Linear(width * 4, width),
         )
 
+        if mode == "dsa":
+            self.indexer = LightningIndexer(width)
+
+    def forward_dsa(self, x, cos, sin, phase, offset):
+        from overnight.dsa_attention import attention
+
+        b, t, width = x.shape
+        u = self.ln1(x)
+        q, k, v = (
+            self.qkv(u)
+            .reshape(b, t, 3, self.heads, width // self.heads)
+            .permute(2, 0, 3, 1, 4)
+        )
+        y, aux = attention(
+            self.indexer,
+            u,
+            rotary(q, cos, sin),
+            rotary(k, cos, sin),
+            v,
+            cos,
+            sin,
+            phase,
+            offset,
+        )
+        x = x + self.out(y.transpose(1, 2).reshape_as(x))
+        return x + self.mlp(self.ln2(x)), aux
+
     def forward(self, x, cos, sin):
+        if self.mode == "dsa":
+            return self.forward_dsa(x, cos, sin, None, 0)[0]
         b, t, _ = x.shape
         q, k, v = (
             self.qkv(self.ln1(x))
@@ -102,6 +153,7 @@ class GPT(nn.Module):
     def __init__(self, mode, scale="base"):
         super().__init__()
         width, heads, layers = SCALES[scale]
+        self.mode = mode
         self.dim = width // heads
         self.checkpoint_from_length = None
         self.embed = nn.Embedding(VOCAB, width)
@@ -109,6 +161,9 @@ class GPT(nn.Module):
         self.norm = nn.LayerNorm(width)
         self.apply(self.init)
         for block in self.blocks:
+            if mode == "dsa":
+                nn.init.zeros_(block.indexer.gate.weight)
+                nn.init.constant_(block.indexer.gate.bias, 0.5)
             nn.init.normal_(block.out.weight, std=0.02 / (2 * layers) ** 0.5)
             nn.init.normal_(block.mlp[-1].weight, std=0.02 / (2 * layers) ** 0.5)
 
@@ -119,7 +174,9 @@ class GPT(nn.Module):
             if isinstance(module, nn.Linear) and module.bias is not None:
                 nn.init.zeros_(module.bias)
 
-    def forward(self, ids, last=None, *, positions=None):
+    def forward(
+        self, ids, last=None, *, positions=None, router_phase=None, router_offset=0
+    ):
         dim = self.dim
         angles = torch.outer(
             torch.arange(ids.size(1), device=ids.device),
@@ -132,8 +189,27 @@ class GPT(nn.Module):
             and self.checkpoint_from_length is not None
             and ids.shape[1] >= self.checkpoint_from_length
         )
+        aux = x.new_zeros((), dtype=torch.float32)
+        if router_phase is not None and (
+            self.mode != "dsa" or router_phase not in {"dense", "sparse"}
+        ):
+            raise ValueError(
+                "router supervision requires a DSA model and dense or sparse phase"
+            )
         for block in self.blocks:
-            if recompute:
+            if router_phase is not None:
+                args = (x, cos, sin, router_phase, router_offset)
+                if recompute:
+                    x, loss = checkpoint_block(
+                        block.forward_dsa,
+                        *args,
+                        use_reentrant=False,
+                        preserve_rng_state=False,
+                    )
+                else:
+                    x, loss = block.forward_dsa(*args)
+                aux = aux + loss
+            elif recompute:
                 x = checkpoint_block(
                     block, x, cos, sin, use_reentrant=False, preserve_rng_state=False
                 )
@@ -146,7 +222,8 @@ class GPT(nn.Module):
         if positions is not None:
             batch = torch.arange(len(x), device=ids.device)[:, None]
             x = x[batch, positions]
-        return F.linear(self.norm(x), self.embed.weight)
+        logits = F.linear(self.norm(x), self.embed.weight)
+        return logits if router_phase is None else (logits, aux / len(self.blocks))
 
 
 def load_gpt(checkpoint, device="cpu", *, triton_window=False):
