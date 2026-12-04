@@ -92,16 +92,27 @@ def train_bench(checkpoint, microbatch, checkpoint_from):
     for length in CTXS:
         model = load_gpt(checkpoint,device="cuda").train()
         model.checkpoint_from_length = checkpoint_from
-        opt = torch.optim.AdamW([{"params":[p for p in model.parameters() if p.ndim>=2],"weight_decay":.1},
-                                 {"params":[p for p in model.parameters() if p.ndim<2],"weight_decay":0.}],
-                                lr=3e-4,betas=(.9,.95),fused=True)
         seq = torch.randint(0,4096,(TOKENS_PER_STEP//length,length+1),
                             generator=torch.Generator().manual_seed(1973))
-        result = timing(lambda: update(model,opt,seq,microbatch),6,2)
+        if model.blocks[0].mode=="dsa":
+            from dsa_transfer import optimizers as dsa_optimizers, update as dsa_update
+            optim = dsa_optimizers(model)
+            step = 0
+            def measured():
+                nonlocal step
+                step += 1
+                return dsa_update(model,*optim,seq,microbatch,"sparse",step)
+        else:
+            optim = torch.optim.AdamW([{"params":[p for p in model.parameters() if p.ndim>=2],"weight_decay":.1},
+                                       {"params":[p for p in model.parameters() if p.ndim<2],"weight_decay":0.}],
+                                      lr=3e-4,betas=(.9,.95),fused=True)
+            def measured():
+                return update(model,optim,seq,microbatch)
+        result = timing(measured,6,2)
         results.append(dict(phase="optimizer_step",batch=len(seq),microbatch=min(microbatch,len(seq)),
                             context=length,tokens_per_update=TOKENS_PER_STEP,
                             tokens_s=1000*TOKENS_PER_STEP/result["p50_ms"],**result))
-        del model,opt
+        del measured,model,optim
         gc.collect()
         torch.cuda.empty_cache()
     return results
