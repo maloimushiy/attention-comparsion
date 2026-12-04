@@ -134,6 +134,43 @@ def performance():
     write_csv("performance.csv",results)
 
 
+def model_summary():
+    """Join the six final checkpoints to the exact weights used by every evaluation."""
+    sft = ROOT.parent/"overnight"/"scaling-sft"
+    heldout = ROOT.parent/"overnight"/"scaling-heldout"
+    metrics = list(csv.DictReader((sft/"metrics.csv").open()))
+    benchmarks = list(csv.DictReader((ROOT/"ten-benchmarks.csv").open()))
+    curves = list(csv.DictReader((ROOT/"loss.csv").open()))
+    weights = {(r["mode"], r["scale"], r["stage"]):r["sha256"]
+               for r in csv.DictReader((ROOT/"weights.csv").open())}
+    rows = []
+    for mode,scale in MODELS:
+        name = f"{mode}-{scale}"
+        final = next(r for r in curves if (r["mode"],r["scale"],r["step"]) == (mode,scale,"6400"))
+        held = json.loads((heldout/f"{name}-s723"/"step-006400.json").read_text())
+        tuning = json.loads((sft/f"{name}-train.json").read_text())
+        assert held["checkpoint_sha256"] == tuning["base_sha256"] == weights[mode,scale,"pretrain"]
+        assert tuning["output_sha256"] == weights[mode,scale,"sft"]
+        assert int(final["tokens"]) == held["predictions"] == 65536000
+        assert int(final["params"]) == held["parameters"]
+        row = dict(model=name, params=held["parameters"], pretrain_tokens=held["predictions"],
+                   fineweb_val_nll=final["fineweb_nll"], pg19_val_nll=final["pg19_nll"])
+        for suite, value in held["suites"].items():
+            for ctx in (1024,2048,10240):
+                row[f"{suite}_test_ppl_{ctx}"] = value["scores"][str(ctx)]["ppl"]
+        for phase in ("pretrain","sft"):
+            tasks = [r for r in benchmarks if (r["mode"],r["scale"],r["phase"]) == (mode,scale,phase)]
+            assert len(tasks) == 10 and sum(int(r["n"]) for r in tasks) == 1252
+            for metric in ("letter","length_norm","pmi"):
+                row[f"{phase}_{metric}_macro"] = np.mean([int(r[metric+"_hits"])/int(r["n"]) for r in tasks])
+            stage = "base" if phase == "pretrain" else "sft"
+            instructions = next(r for r in metrics if r["model"] == name and r["stage"] == stage)
+            row[f"{phase}_exact_calls_out_of_192"] = round(float(instructions["exact"])*192)
+            row[f"{phase}_ifeval_prompts_out_of_32"] = round(float(instructions["ifeval_prompt"])*32)
+        rows.append(row)
+    write_csv("model-summary.csv",rows)
+
+
 def score_figures():
     import matplotlib.pyplot as plt
     data = list(csv.DictReader((ROOT/"ten-benchmarks.csv").open()))
@@ -192,3 +229,4 @@ if __name__=="__main__":
         benchmark_table()
         performance()
         score_figures()
+        model_summary()
