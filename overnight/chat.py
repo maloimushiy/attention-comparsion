@@ -31,6 +31,13 @@ def generate(args):
         input_ids = tok.encode(prompt).ids
         if len(input_ids) + args.max_new > 10240:
             raise ValueError("Prompt plus generation exceeds the 10240-token experiment length")
+        if getattr(args, "scratch_decoder", "reference") == "sparse-graph":
+            if args.device != "cuda" or model.mode != "dsa":
+                raise ValueError("The sparse graph requires a DSA checkpoint on CUDA")
+            from regimes_dsa_generate import generate_ids
+            ids = torch.tensor([input_ids],device="cuda")
+            output = generate_ids(model.bfloat16(), ids, args.max_new, tok.token_to_id("<|endoftext|>"))
+            return tok.decode(output)
         full = generate_text(model, tok, prompt, torch.device(args.device), args.max_new, 10240, 0, 0)
         return full.removeprefix(tok.decode(input_ids))
     from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -53,6 +60,8 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--arch", choices=("scratch","qwen"), required=True)
     p.add_argument("--device", choices=("cuda","cpu"), default="cuda" if torch.cuda.is_available() else "cpu")
+    p.add_argument("--scratch-decoder", choices=("reference", "sparse-graph"), default="reference",
+                   help="Use a reusable BF16 CUDA graph for cached DSA inference")
     p.add_argument("--weights", type=Path, required=True, help="Scratch .pt file or Qwen model directory")
     p.add_argument("--tokenizer", type=Path, default=Path("results/overnight/scratch/tokenizer.json"))
     p.add_argument("--adapter", type=Path, help="Optional Qwen LoRA adapter")
@@ -62,4 +71,6 @@ if __name__ == "__main__":
     args = p.parse_args()
     if args.max_new <= 0 or (args.arch == "scratch" and args.adapter):
         p.error("Use a positive generation length and pass --adapter only for Qwen")
+    if args.arch != "scratch" and args.scratch_decoder != "reference":
+        p.error("--scratch-decoder sparse-graph needs --arch scratch")
     print(generate(args))

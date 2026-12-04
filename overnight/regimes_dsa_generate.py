@@ -54,16 +54,16 @@ class SparseGenerator:
         # Warm, capture, and then restore the first input and position. Only suffix
         # slots have been touched; they are overwritten before becoming visible.
         side = torch.cuda.Stream(device=ids.device)
-        side.wait_stream(torch.cuda.current_stream())
+        side.wait_stream(torch.cuda.current_stream(ids.device))
         with torch.cuda.stream(side):
             for _ in range(3):
                 self.cursor.fill_(ids.size(1))
                 self.token.copy_(self.first)
                 graph_step(model,self.cache,self.token,self.cursor)
-        torch.cuda.current_stream().wait_stream(side)
+        torch.cuda.current_stream(ids.device).wait_stream(side)
         self.cursor.fill_(ids.size(1))
         self.token.copy_(self.first)
-        with torch.cuda.graph(self.graph):
+        with torch.cuda.device(ids.device), torch.cuda.graph(self.graph):
             self.logits = graph_step(model,self.cache,self.token,self.cursor)
         self.cursor.fill_(ids.size(1))
         self.token.copy_(self.first)
@@ -92,6 +92,19 @@ class SparseGenerator:
 
 
 @torch.inference_mode()
+def generate_ids(model, ids, max_new, eos):
+    """Generate a fixed horizon for one prompt and return IDs through the first EOS."""
+    if ids.size(0) != 1:
+        raise ValueError("Text generation expects one prompt")
+    session=SparseGenerator(model,ids,max_new)
+    tokens=[session.first.clone()]
+    for _ in range(max_new-1):
+        tokens.append(session.advance().clone())
+    out=torch.cat(tokens,1)[0].tolist()
+    return out[:out.index(eos)] if eos in out else out
+
+
+@torch.inference_mode()
 def main():
     from tokenizers import Tokenizer
     p=argparse.ArgumentParser(description=__doc__)
@@ -104,13 +117,8 @@ def main():
     if args.max_new + ids.size(1)>10240:
         p.error("Text generation supports the evaluated 10240-token context")
     model=load_gpt(args.weights,device="cuda").bfloat16().eval()
-    session=SparseGenerator(model,ids,args.max_new)
-    tokens=[session.first.clone()]
-    for _ in range(args.max_new-1):
-        tokens.append(session.advance().clone())
-    out=torch.cat(tokens,1)[0].tolist()
-    eos=tokenizer.token_to_id("<|endoftext|>")
-    print(tokenizer.decode(out[:out.index(eos)] if eos in out else out))
+    out=generate_ids(model,ids,args.max_new,tokenizer.token_to_id("<|endoftext|>"))
+    print(tokenizer.decode(out))
 
 
 if __name__=="__main__":

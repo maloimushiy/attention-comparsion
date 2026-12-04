@@ -1,6 +1,5 @@
 """Measure eight greedy steps replayed at fixed cache positions for dense and DSA models."""
 import argparse
-import gc
 import json
 from pathlib import Path
 import statistics
@@ -23,11 +22,11 @@ def timed(fn):
     return result, 1000 * (time.perf_counter() - start)
 
 
-def block(model, cache, start, first):
+def block(model, cache, start, first, steps):
     cache.position = start
     token = first
     tokens = []
-    for _ in range(STEPS):
+    for _ in range(steps):
         logits = decode(model, token, cache)
         token = logits.argmax(-1, keepdim=True)
         tokens.append(token)
@@ -35,13 +34,13 @@ def block(model, cache, start, first):
 
 
 @torch.inference_mode()
-def measure(model, mode, size, batch, length, seed):
+def measure(model, mode, size, batch, length, seed, steps=STEPS, requests=0):
     generator = torch.Generator(device="cuda").manual_seed(seed)
     def prompt():
         return torch.randint(0, model.embed.num_embeddings, (batch,length), generator=generator, device="cuda")
-    (scores, cache), prefill_ms = timed(lambda: prefill(model, prompt(), length+STEPS))
+    (scores, cache), prefill_ms = timed(lambda: prefill(model, prompt(), length+steps))
     first = scores.argmax(-1, keepdim=True)
-    eager = lambda: block(model, cache, length, first)
+    eager = lambda: block(model, cache, length, first, steps)
     side = torch.cuda.Stream()
     side.wait_stream(torch.cuda.current_stream())
     with torch.cuda.stream(side):
@@ -67,7 +66,7 @@ def measure(model, mode, size, batch, length, seed):
         return dict(tokens=matches,max_logit_error=err.max().item())
     checks = [check()]
     ids = prompt()
-    (scores, _), warmed_prefill_ms = timed(lambda: prefill(model, ids, length+STEPS, reuse=cache))
+    (scores, _), warmed_prefill_ms = timed(lambda: prefill(model, ids, length+steps, reuse=cache))
     first.copy_(scores.argmax(-1, keepdim=True))
     checks.append(check())
     samples = {"eager": [], "graph": []}
@@ -76,8 +75,17 @@ def measure(model, mode, size, batch, length, seed):
         for backend in order:
             fn = eager if backend=="eager" else graph.replay
             _, elapsed = timed(fn)
-            samples[backend].append(elapsed/STEPS)
-    return dict(mode=mode,size=size,batch=batch,context=length,steps=STEPS,seed=seed,
+            samples[backend].append(elapsed/steps)
+    request_ms=[]
+    for _ in range(requests):
+        new_prompt = prompt()
+        def request():
+            initial, _ = prefill(model,new_prompt,length+steps,reuse=cache)
+            first.copy_(initial.argmax(-1, keepdim=True))
+            graph.replay()
+        _,duration=timed(request)
+        request_ms.append(duration)
+    return dict(request_prefill_and_decode_ms=request_ms,mode=mode,size=size,batch=batch,context=length,steps=steps,seed=seed,
                 device=torch.cuda.get_device_name(),torch=torch.__version__,cuda=torch.version.cuda,
                 cold_prefill_ms=prefill_ms,warmed_prefill_ms=warmed_prefill_ms,capture_ms=capture_ms,
                 cache_mib=cache.bytes()/2**20,checks=checks,samples_ms_per_step=samples,
@@ -91,11 +99,13 @@ def main():
     parser.add_argument("--batch",type=int,required=True)
     parser.add_argument("--length",type=int,required=True)
     parser.add_argument("--seed",type=int,required=True)
+    parser.add_argument("--steps",type=int,default=STEPS)
+    parser.add_argument("--requests",type=int,default=0)
     parser.add_argument("--output",type=Path,required=True)
     args = parser.parse_args()
     weights = Path(f"runs/overnight-scaling/{args.mode}-{args.size}-s723/step-006400.pt")
     model = load_gpt(weights,device="cuda").bfloat16().eval()
-    result = measure(model,args.mode,args.size,args.batch,args.length,args.seed)
+    result = measure(model,args.mode,args.size,args.batch,args.length,args.seed,args.steps,args.requests)
     result["weights"] = str(weights)
     args.output.parent.mkdir(exist_ok=True,parents=True)
     tmp = args.output.with_suffix(".tmp")
