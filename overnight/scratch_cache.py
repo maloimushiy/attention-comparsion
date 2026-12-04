@@ -14,6 +14,7 @@ class LayerCache:
     keys: torch.Tensor
     values: torch.Tensor
     state: torch.Tensor | None
+    index_keys: torch.Tensor | None = None
 
 
 @dataclass
@@ -30,12 +31,14 @@ class Cache:
             tensors.extend((layer.keys, layer.values))
             if layer.state is not None:
                 tensors.append(layer.state)
+            if layer.index_keys is not None:
+                tensors.append(layer.index_keys)
         return sum(x.numel() * x.element_size() for x in tensors)
 
 
-def qkv(layer, x, cos, sin):
+def qkv(layer, x, cos, sin, normalized=None):
     batch, length, width = x.shape
-    q,k,v = layer.qkv(layer.ln1(x)).reshape(batch,length,3,layer.heads,width//layer.heads).permute(2,0,3,1,4)
+    q,k,v = layer.qkv(layer.ln1(x) if normalized is None else normalized).reshape(batch,length,3,layer.heads,width//layer.heads).permute(2,0,3,1,4)
     return rotary(q,cos,sin), rotary(k,cos,sin), v
 
 
@@ -69,9 +72,20 @@ def prefill(model, ids, capacity):
     layers = []
     with torch.autocast("cuda",dtype=torch.bfloat16):
         for layer in model.blocks:
-            q,k,v = qkv(layer,x,cos[:length],sin[:length])
-            if layer.mode == "full":
-                yc = F.scaled_dot_product_attention(q,k,v,is_causal=True)
+            u = layer.ln1(x)
+            q,k,v = qkv(layer,x,cos[:length],sin[:length],u)
+            index_keys = None
+            if layer.mode in ("full","dsa"):
+                if layer.mode=="dsa":
+                    from dsa_selector import tiled_select
+                    from sparse_read import sparse_read
+                    iq,ik,gate = layer.indexer.project(u,cos[:length],sin[:length])
+                    indices = tiled_select(iq,ik,gate,recent=8)
+                    yc = sparse_read(q,k,v,indices)
+                    index_keys = ik.new_empty((batch,capacity,ik.size(-1)))
+                    index_keys[:,:length].copy_(ik)
+                else:
+                    yc = F.scaled_dot_product_attention(q,k,v,is_causal=True)
                 keys = k.new_empty((batch,layer.heads,capacity,d))
                 values = torch.empty_like(keys)
                 keys[:,:,:length].copy_(k)
@@ -97,10 +111,23 @@ def prefill(model, ids, capacity):
                 keys.index_copy_(2,slots,k[:,:h,start:])
                 values.index_copy_(2,slots,v[:,:h,start:])
                 state = memory(k[:,h:],v[:,h:])
-            layers.append(LayerCache(keys,values,state))
+            layers.append(LayerCache(keys,values,state,index_keys))
             x = residual(layer,x,yc)
         scores = F.linear(model.norm(x[:,-1]),model.embed.weight)
     return scores, Cache(layers,length,capacity,cos,sin)
+
+
+def selected_positions(iq, keys, gate):
+    """Match the tiled prefill indexer's BF16 scores and newest-first tie rule."""
+    t = keys.size(1)
+    dot = (iq[:,0] @ keys.transpose(1,2)).relu()
+    scores = (dot * gate[:,0,:,None]).float().sum(1).bfloat16().contiguous()
+    signed = scores.view(torch.int16).to(torch.int32)
+    ordered = torch.where(signed < 0, signed ^ 32767, signed)
+    pos = torch.arange(t,device=keys.device,dtype=torch.int32)
+    ranked = (ordered << 15) | pos
+    ranked = torch.where(pos[None,:] >= t-8, (1<<30) | pos, ranked)
+    return ranked.topk(min(16,t),dim=1).indices
 
 
 @torch.inference_mode()
@@ -111,13 +138,22 @@ def decode(model, ids, cache):
     x = model.embed(ids).bfloat16()
     with torch.autocast("cuda",dtype=torch.bfloat16):
         for layer, stored in zip(model.blocks,cache.layers):
-            q,k,v = qkv(layer,x,cache.cos[pos:pos+1],cache.sin[pos:pos+1])
+            u = layer.ln1(x)
+            cos, sin = cache.cos[pos:pos+1], cache.sin[pos:pos+1]
+            q,k,v = qkv(layer,x,cos,sin,u)
             h = stored.keys.size(1)
             slot = pos if stored.state is None else pos%64
             visible = pos+1 if stored.state is None else min(64,pos+1)
             stored.keys[:,:,slot:slot+1].copy_(k[:,:h])
             stored.values[:,:,slot:slot+1].copy_(v[:,:h])
-            yc = F.scaled_dot_product_attention(q[:,:h],stored.keys[:,:,:visible],stored.values[:,:,:visible])
+            if stored.index_keys is None:
+                yc = F.scaled_dot_product_attention(q[:,:h],stored.keys[:,:,:visible],stored.values[:,:,:visible])
+            else:
+                iq,ik,gate = layer.indexer.project(u,cos,sin)
+                stored.index_keys[:,pos:pos+1].copy_(ik)
+                idx = selected_positions(iq,stored.index_keys[:,:visible],gate)
+                take = idx[:,None,:,None].expand(-1,h,-1,k.size(-1))
+                yc = F.scaled_dot_product_attention(q,stored.keys.gather(2,take),stored.values.gather(2,take))
             if stored.state is not None:
                 q1,k1,v1 = (a[:,h:,0].float().contiguous() for a in (q,k,v))
                 lin, stored.state = triton_step(q1,k1,v1,stored.state,sharp=True)
