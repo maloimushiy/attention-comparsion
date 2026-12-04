@@ -1,0 +1,26 @@
+{
+  "n": 1252,
+  "flagged": {
+    "fineweb": [
+      [
+        "BoolQ",
+        447
+      ],
+      [
+        "BoolQ",
+        625
+      ],
+      [
+        "BoolQ",
+        1191
+      ],
+      [
+        "BoolQ",
+        2821
+      ]
+    ],
+    "pg19": [],
+    "sft": []
+  },
+  "method": "case-insensitive 13-word contiguous question span, or complete 5\u201312-word stem; no matching across documents"
+}
