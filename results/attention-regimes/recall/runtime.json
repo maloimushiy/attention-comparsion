@@ -1,0 +1,9 @@
+{
+  "gpu": "NVIDIA RTX A4000",
+  "torch": "2.8.0+cu128",
+  "evaluation_seconds": 26.180303824832663,
+  "new_training_seconds": 237.68354629096575,
+  "extra_candidate_seconds": {
+    "hot8": 47.452958066016436
+  }
+}

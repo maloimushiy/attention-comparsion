@@ -1,0 +1,31 @@
+{
+  "seed": 73,
+  "criterion": "mean query accuracy at K128/T512 and K256/T1024",
+  "candidates": [
+    {
+      "mode": "sharp",
+      "accuracy_by_keys": {
+        "128": 0.93682861328125,
+        "256": 0.613739013671875
+      },
+      "mean": 0.7752838134765625
+    },
+    {
+      "mode": "hot8",
+      "accuracy_by_keys": {
+        "128": 0.923095703125,
+        "256": 0.58721923828125
+      },
+      "mean": 0.755157470703125
+    },
+    {
+      "mode": "product",
+      "accuracy_by_keys": {
+        "128": 0.99951171875,
+        "256": 0.9940185546875
+      },
+      "mean": 0.99676513671875
+    }
+  ],
+  "winner": "product"
+}

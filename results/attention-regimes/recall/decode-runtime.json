@@ -1,0 +1,7 @@
+{
+  "gpu": "NVIDIA RTX A4000",
+  "torch": "2.8.0+cu128",
+  "seed": 73,
+  "total_seconds": 7.018667832016945,
+  "implementation": "PyTorch eager, BF16 autocast, persistent FP32 linear state, preallocated BF16 dense KV"
+}
