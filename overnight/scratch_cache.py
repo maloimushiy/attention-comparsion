@@ -125,9 +125,15 @@ def decode(model, ids, cache):
     x = model.embed(ids).bfloat16()
     with torch.autocast("cuda",dtype=torch.bfloat16):
         for layer, stored in zip(model.blocks,cache.layers):
-            u = layer.ln1(x)
+            # Single-row GEMV and prefill GEMM round BF16 projections differently.
+            # A small tile keeps DSA's discrete top-k routing close to prefix inference.
+            routed = stored.index_keys is not None
+            tile = x.expand(-1,32,-1).contiguous() if routed else x
+            u = layer.ln1(tile)
             cos, sin = cache.cos[pos:pos+1], cache.sin[pos:pos+1]
-            q,k,v = qkv(layer,x,cos,sin,u)
+            q,k,v = qkv(layer,tile,cos,sin,u)
+            if routed:
+                q,k,v = q[:,:,:1],k[:,:,:1],v[:,:,:1]
             h = stored.keys.size(1)
             slot = pos if stored.state is None else pos%64
             visible = pos+1 if stored.state is None else min(64,pos+1)
@@ -137,6 +143,7 @@ def decode(model, ids, cache):
                 yc = F.scaled_dot_product_attention(q[:,:h],stored.keys[:,:,:visible],stored.values[:,:,:visible])
             else:
                 iq,ik,gate = layer.indexer.project(u,cos,sin)
+                iq,ik,gate = iq[:,:1],ik[:,:1],gate[:,:1]
                 stored.index_keys[:,pos:pos+1].copy_(ik)
                 from dsa_cached_selector import select_last
                 from sparse_read import sparse_cached_read
@@ -146,7 +153,11 @@ def decode(model, ids, cache):
                 q1,k1,v1 = (a[:,h:,0].float().contiguous() for a in (q,k,v))
                 lin, stored.state = triton_step(q1,k1,v1,stored.state,sharp=True)
                 yc = torch.cat((yc,lin[:,:,None].to(yc.dtype)),1)
-            x = residual(layer,x,yc)
+            if routed:
+                yc = yc.expand(-1,-1,tile.size(1),-1)
+                x = residual(layer,tile,yc)[:,:1].contiguous()
+            else:
+                x = residual(layer,x,yc)
         logits = F.linear(model.norm(x[:,0]),model.embed.weight)
     cache.position += 1
     return logits
