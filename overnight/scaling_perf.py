@@ -1,4 +1,4 @@
-"""Measure four scratch decoders on an RTX A4000 with real prefill and cached decode."""
+"""Measure scratch decoders on an RTX A4000 with real prefill and cached decode."""
 import argparse
 import gc
 import json
@@ -46,7 +46,9 @@ def verify(model):
             if offset:
                 logits = decode(model,ids[:,t+offset-1:t+offset],cache)
             n = t+offset
-            padded = torch.nn.functional.pad(ids[:,:n],(0,(-n)%64))
+            padded = ids[:,:n]
+            if model.mode == "hybrid":
+                padded = torch.nn.functional.pad(padded,(0,(-n)%64))
             with torch.autocast("cuda",dtype=torch.bfloat16):
                 expected = model(padded,positions=torch.full((2,1),n-1,device="cuda"))[:,0].float()
             error = (logits.float()-expected).abs()
@@ -55,14 +57,15 @@ def verify(model):
             mean = error.mean().item()
             max_error = error.max().item()
             # BF16 block GEMMs and recurrent sums use different reduction order.
-            if not torch.isfinite(error).all() or mean > 0.18 or (changed & (margins>0.5)).any():
+            passed = bool(torch.isfinite(error).all() and mean <= 0.18 and not (changed & (margins>0.5)).any())
+            if not passed and model.mode != "dsa":
                 raise RuntimeError(f"Cached decode parity failed length {n}: MAE {mean}, max {max_error}")
-            rows.append(dict(length=t,offset=offset,mean_abs=mean,max_abs=max_error,top1_matches=int((~changed).sum()),n=2))
+            rows.append(dict(length=t,offset=offset,passed=passed,strong_flips=int((changed & (margins>0.5)).sum()),mean_abs=mean,max_abs=max_error,top1_matches=int((~changed).sum()),n=2))
     return rows
 
 
 @torch.inference_mode()
-def infer(model):
+def infer(model, cache_passed):
     model.bfloat16().eval()
     result = []
     rng = torch.Generator(device="cuda").manual_seed(7181)
@@ -80,9 +83,26 @@ def infer(model):
                 nonlocal token
                 token = decode(model,token,cache).argmax(-1,keepdim=True)
             metrics = timing(step,32,4)
-            result.append(dict(phase="decode",batch=b,context=t,cache_mib=cache.bytes()/2**20,
+            phase = "decode" if cache_passed else "decode_cache_experimental"
+            result.append(dict(phase=phase,batch=b,context=t,cache_mib=cache.bytes()/2**20,
                                tokens_s=1000*b/metrics["p50_ms"], **metrics))
             del cache, logits, token
+            if model.mode == "dsa":
+                # Canonical greedy generator, with the same causal tail padding as SFT.
+                history = torch.zeros((b,cap),device=ids.device,dtype=ids.dtype)
+                history[:,:t] = ids
+                cursor = t
+                def recompute_step():
+                    nonlocal cursor
+                    end = ((cursor+63)//64)*64
+                    with torch.autocast("cuda",dtype=torch.bfloat16):
+                        positions = torch.full((b,1),cursor-1,device=ids.device)
+                        scores = model(history[:,:end],positions=positions)
+                    history[:,cursor:cursor+1] = scores.argmax(-1)
+                    cursor += 1
+                metrics = timing(recompute_step,32,4)
+                result.append(dict(phase="decode_recompute",batch=b,context=t,
+                                   tokens_s=1000*b/metrics["p50_ms"], **metrics))
     return result
 
 
@@ -133,7 +153,7 @@ def main():
     if args.verify_only:
         results = []
     else:
-        results = infer(model)
+        results = infer(model, all(r["passed"] for r in parity))
         del model
         gc.collect()
         torch.cuda.empty_cache()

@@ -12,6 +12,7 @@ def _read(
     V,
     Idx,
     Out,
+    Offset,
     T: tl.constexpr,
     H: tl.constexpr,
     D: tl.constexpr,
@@ -28,7 +29,7 @@ def _read(
     d = tl.arange(0, BD)
     r = tl.arange(0, BR)
     where = tl.load(Idx + (b * T + t) * R + r, mask=r < R, other=-1).to(tl.int32)
-    used = (r < R) & (where >= 0) & (where <= t)
+    used = (r < R) & (where >= 0) & (where <= t + Offset)
     mask = used[:, None] & (d[None, :] < D)
     query = tl.load(
         Q + b * QS[0] + h * QS[1] + t * QS[2] + d * QS[3], d < D, other=0
@@ -81,6 +82,7 @@ def sparse_read(q, k, v, indices):
             v,
             indices.contiguous(),
             output,
+            0,
             t,
             h,
             d,
@@ -92,4 +94,22 @@ def sparse_read(q, k, v, indices):
             v.stride(),
             num_warps=4,
         )
+    return output
+
+
+def sparse_cached_read(q, k, v, indices, position):
+    """Use the prefill kernel's FP32 reduction for one query against an allocated KV cache."""
+    b, h, one, d = q.shape
+    if one != 1 or k.shape != v.shape or k.shape[:2] != (b, h) or k.shape[-1] != d:
+        raise ValueError("Incompatible single-query/cache shapes")
+    if indices.ndim != 2 or indices.size(0) != b or not 0 <= position < k.size(2):
+        raise ValueError("Invalid cached indices or position")
+    r = indices.size(1)
+    if not 1 <= r <= 64 or not 1 <= d <= 128:
+        raise ValueError("Unsupported sparse read width")
+    output = q.new_empty((b, h, 1, d))
+    with torch.cuda.device(q.device):
+        _read[(1, b*h)](q,k,v,indices.contiguous(),output,position,1,h,d,r,
+                        triton.next_power_of_2(d),triton.next_power_of_2(r),
+                        q.stride(),k.stride(),v.stride(),num_warps=4)
     return output

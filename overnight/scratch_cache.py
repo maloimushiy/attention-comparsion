@@ -152,8 +152,8 @@ def decode(model, ids, cache):
                 iq,ik,gate = layer.indexer.project(u,cos,sin)
                 stored.index_keys[:,pos:pos+1].copy_(ik)
                 idx = selected_positions(iq,stored.index_keys[:,:visible],gate)
-                take = idx[:,None,:,None].expand(-1,h,-1,k.size(-1))
-                yc = F.scaled_dot_product_attention(q,stored.keys.gather(2,take),stored.values.gather(2,take))
+                from sparse_read import sparse_cached_read
+                yc = sparse_cached_read(q,stored.keys,stored.values,idx,pos)
             if stored.state is not None:
                 q1,k1,v1 = (a[:,h:,0].float().contiguous() for a in (q,k,v))
                 lin, stored.state = triton_step(q1,k1,v1,stored.state,sharp=True)
