@@ -157,13 +157,20 @@ def score_figures():
     fig,axes = plt.subplots(1,3,figsize=(12,3.8),layout="constrained")
     for ax,phase,title in zip(axes,("optimizer_step","prefill","decode"),("Шаг обучения","Prefill · batch 1","Decode · batch 1")):
         for mode,scale in MODELS:
-            selected = sorted((r for r in perf if r["mode"]==mode and r["scale"]==scale and r["phase"]==phase
-                               and (r["protocol"]=="common" if phase=="optimizer_step" else r["batch"]=="1")),key=lambda r:int(r["ctx"]))
-            if not selected:
-                continue
+            scope = [r for r in perf if r["mode"] == mode and r["scale"] == scale]
+            wanted = phase
+            label = f"{SIZES[scale]} {PAPER_NAMES[mode].lower()}"
+            if phase == "decode" and not any(r["phase"] == "decode" for r in scope):
+                wanted = "decode_recompute"
+                label += " · пересчёт"
+            selected = sorted((r for r in scope if r["phase"] == wanted and
+                               (r["protocol"] == "common" if phase == "optimizer_step" else r["batch"] == "1")),
+                              key=lambda r: int(r["ctx"]))
+            if len(selected) != 3:
+                raise ValueError(f"{mode}/{scale} missing timing rows for {wanted}")
             ax.plot([int(r["ctx"]) for r in selected],[float(r["tokens_s"]) for r in selected],
                     color="#237a77" if scale=="base" else "#a84922",linestyle={"full":"-","hybrid":"--","dsa":":"}[mode],
-                    marker={"full":"o","hybrid":"s","dsa":"^"}[mode],label=f"{SIZES[scale]} {PAPER_NAMES[mode].lower()}")
+                    marker={"full":"o","hybrid":"s","dsa":"^"}[mode],label=label)
         ax.set_xscale("log",base=2)
         ax.set_xticks([1024,2048,10240],labels=["1k","2k","10k"])
         ax.set_yscale("log")
