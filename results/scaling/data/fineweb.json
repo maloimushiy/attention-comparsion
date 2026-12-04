@@ -1,0 +1,55 @@
+{
+  "url": "https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu/resolve/87f09149ef4734204d70ed1d046ddc9ca3f2b8f9/sample/10BT/000_00000.parquet",
+  "source_sha256": "b1ba7b2ce4cb5ea6ef42dca40263eabb85f37700d01693a68e9b30a31d78e871",
+  "tokenizer_sha256": "1bd3b758f6a12368ce60c7322ab07ce277402a429a2c254d853224fd4ee66e2b",
+  "eos": 0,
+  "row_group_order_seed": 19073,
+  "host_assignment": "BLAKE2b-64(host) mod 1000, test <25, val <50",
+  "exact_dedup": "lowercase and collapse Unicode whitespace",
+  "excluded": {
+    "gutenberg_marker": 41,
+    "invalid_or_length": 1,
+    "duplicate_text": 29
+  },
+  "splits": {
+    "train": {
+      "tokens": 180001276,
+      "documents": 104143,
+      "website_hosts": 69325,
+      "length_p50_p90_p99": [
+        1040,
+        3222,
+        13445
+      ],
+      "long_documents": 1657,
+      "sha256": "13ab05c8c2183ae64c9e48b0a60bcec7425cffa3fa6030b0e6785124063d9607",
+      "offsets_sha256": "017eebd26308740e78c3eef04627fdb17e6fb6d24d9315d45c686e8796ce7724"
+    },
+    "val": {
+      "tokens": 2500585,
+      "documents": 1569,
+      "website_hosts": 1058,
+      "length_p50_p90_p99": [
+        1003,
+        3007,
+        12300
+      ],
+      "long_documents": 19,
+      "sha256": "6ec9dbc9a9838031bd4aa1f8aff585de9fd1bb13c98407b88a590a460592e340",
+      "offsets_sha256": "26c784c48fd69ac357eeae9a693b9024dd077c8407d50d5a118dc9d27298b5a5"
+    },
+    "test": {
+      "tokens": 2500149,
+      "documents": 1171,
+      "website_hosts": 754,
+      "length_p50_p90_p99": [
+        1174,
+        4339,
+        17376
+      ],
+      "long_documents": 32,
+      "sha256": "f34a6661df3476f3a46093a6aaeee7ba1b066314cdee6843576196cdad83e685",
+      "offsets_sha256": "f7f3581b2491d917334530061da5fc9f6b162e876996c6afd38e8526bedb506b"
+    }
+  }
+}

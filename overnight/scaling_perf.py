@@ -1,0 +1,138 @@
+"""Measure four scratch decoders on an RTX A4000 with real prefill and cached decode."""
+import argparse
+import gc
+import json
+import math
+import statistics
+import time
+from pathlib import Path
+
+import numpy as np
+import torch
+
+from scratch_cache import decode, prefill
+from scratch_lm import load_gpt
+from scratch_scaling import TOKENS_PER_STEP, update
+
+CTXS = (1024, 2048, 10240)
+
+
+def timing(fn, repeats=10, warmup=3):
+    for _ in range(warmup):
+        fn()
+    torch.cuda.synchronize()
+    torch.cuda.reset_peak_memory_stats()
+    initial = torch.cuda.memory_allocated()
+    samples = []
+    for _ in range(repeats):
+        start = time.perf_counter()
+        fn()
+        torch.cuda.synchronize()
+        samples.append((time.perf_counter()-start)*1000)
+    return dict(p20_ms=float(np.percentile(samples,20)),p50_ms=statistics.median(samples),
+                p80_ms=float(np.percentile(samples,80)), repeats=repeats, warmup=warmup,
+                peak_mib=torch.cuda.max_memory_allocated()/2**20, start_mib=initial/2**20)
+
+
+@torch.inference_mode()
+def verify(model):
+    rows = []
+    rng = torch.Generator(device="cuda").manual_seed(7171)
+    for t in (1,17,63,64,127,1024,10240):
+        ids = torch.randint(0,4096,(2,t+5),device="cuda",generator=rng)
+        logits, cache = prefill(model,ids[:,:t],t+5)
+        for offset in range(6):
+            if offset:
+                logits = decode(model,ids[:,t+offset-1:t+offset],cache)
+            n = t+offset
+            padded = torch.nn.functional.pad(ids[:,:n],(0,(-n)%64))
+            with torch.autocast("cuda",dtype=torch.bfloat16):
+                expected = model(padded,positions=torch.full((2,1),n-1,device="cuda"))[:,0].float()
+            error = (logits.float()-expected).abs()
+            margins = expected.topk(2).values.diff().abs().flatten()
+            changed = logits.argmax(-1)!=expected.argmax(-1)
+            mean = error.mean().item()
+            max_error = error.max().item()
+            # BF16 block GEMMs and recurrent sums use different reduction order.
+            if not torch.isfinite(error).all() or mean > 0.18 or (changed & (margins>0.5)).any():
+                raise RuntimeError(f"Cached decode parity failed length {n}: MAE {mean}, max {max_error}")
+            rows.append(dict(length=t,offset=offset,mean_abs=mean,max_abs=max_error,top1_matches=int((~changed).sum()),n=2))
+    return rows
+
+
+@torch.inference_mode()
+def infer(model):
+    model.bfloat16().eval()
+    result = []
+    rng = torch.Generator(device="cuda").manual_seed(7181)
+    for b in (1,4):
+        for t in CTXS:
+            ids = torch.randint(0,4096,(b,t),device="cuda",generator=rng)
+            cap = t+64
+            metrics = timing(lambda: prefill(model,ids,cap),7,2)
+            result.append(dict(phase="prefill",batch=b,context=t,
+                               tokens_s=1000*b*t/metrics["p50_ms"], **metrics))
+            logits,cache = prefill(model,ids,cap)
+            # Run actual batched greedy generations. Each step consumes its own last prediction.
+            token = logits.argmax(-1,keepdim=True)
+            def step():
+                nonlocal token
+                token = decode(model,token,cache).argmax(-1,keepdim=True)
+            metrics = timing(step,32,4)
+            result.append(dict(phase="decode",batch=b,context=t,cache_mib=cache.bytes()/2**20,
+                               tokens_s=1000*b/metrics["p50_ms"], **metrics))
+            del cache, logits, token
+    return result
+
+
+def train_bench(checkpoint, microbatch, checkpoint_from):
+    results = []
+    # Benchmark disposable copies. Every length starts from the same weights.
+    for length in CTXS:
+        model = load_gpt(checkpoint,device="cuda").train()
+        model.checkpoint_from_length = checkpoint_from
+        opt = torch.optim.AdamW([{"params":[p for p in model.parameters() if p.ndim>=2],"weight_decay":.1},
+                                 {"params":[p for p in model.parameters() if p.ndim<2],"weight_decay":0.}],
+                                lr=3e-4,betas=(.9,.95),fused=True)
+        seq = torch.randint(0,4096,(TOKENS_PER_STEP//length,length+1),
+                            generator=torch.Generator().manual_seed(1973))
+        result = timing(lambda: update(model,opt,seq,microbatch),6,2)
+        results.append(dict(phase="optimizer_step",batch=len(seq),microbatch=min(microbatch,len(seq)),
+                            context=length,tokens_per_update=TOKENS_PER_STEP,
+                            tokens_s=1000*TOKENS_PER_STEP/result["p50_ms"],**result))
+        del model,opt
+        gc.collect()
+        torch.cuda.empty_cache()
+    return results
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--weights",type=Path,required=True)
+    parser.add_argument("--output",type=Path,required=True)
+    parser.add_argument("--microbatch",type=int,default=2)
+    parser.add_argument("--checkpoint-from-length",type=int,default=2048)
+    parser.add_argument("--verify-only",action="store_true")
+    args = parser.parse_args()
+    model = load_gpt(args.weights,device="cuda")
+    params = sum(p.numel() for p in model.parameters())
+    model.bfloat16()
+    parity = verify(model)
+    if args.verify_only:
+        results = []
+    else:
+        results = infer(model)
+        del model
+        gc.collect()
+        torch.cuda.empty_cache()
+        results += train_bench(args.weights,args.microbatch,args.checkpoint_from_length)
+    out = dict(checkpoint=str(args.weights),parameters=params,device=torch.cuda.get_device_name(),
+               torch=torch.__version__,cuda=torch.version.cuda,parity=parity,results=results)
+    args.output.parent.mkdir(exist_ok=True,parents=True)
+    temp = args.output.with_suffix(".tmp")
+    temp.write_text(json.dumps(out,indent=2)+"\n")
+    temp.replace(args.output)
+
+
+if __name__ == "__main__":
+    main()
