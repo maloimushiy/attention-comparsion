@@ -9,3 +9,7 @@ Use identical data order and batch schedule at fixed token counts. Since both sa
 ## Instruction tuning and benchmarking
 
 Instruction-tune all four decoders on the same assistant-only Dolly/APIGen split. Score strict tool name and full arguments, JSON schema validity, test losses per source, and ordinary answers. Run all ten fixed benchmark subsets before and after instruction tuning. Measure end-to-end optimizer-step throughput, full-prompt prefill, and cached autoregressive decoding on RTX A4000. Record precision, batch, context, warmup, parameter count and memory. Report the full-size practical compute ceiling and the actual trained token budget.
+
+## Прогноз следующего удвоения
+
+Для каждой пары размера и внимания отдельно сравним веб и книги. По четырём удвоениям (4,096 / 8,192 / 16,384 / 32,768 млн токенов) подберём зависимость loss = C + A × (D / 4,096 млн)⁻ᵇ. Для b используем сетку 0,02–1,00, A и C допускаем неотрицательными. Заранее отложенная пятая точка — 65,536 млн. Публикуем ошибку прогноза и ошибку простого прогноза, который оставляет loss на предыдущем уровне. Параметр C по четырём точкам отдельно не интерпретируется. Результат относится к одной инициализации и расписанию обучения.
