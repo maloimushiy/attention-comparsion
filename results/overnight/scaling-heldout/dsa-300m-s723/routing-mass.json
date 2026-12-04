@@ -1,0 +1,136 @@
+{
+  "checkpoint": "runs/overnight-scaling/dsa-300m-s723/step-006400.pt",
+  "checkpoint_sha256": "3b1baf00aca5025d8f53d47d15f21b7f945b7e36e4a54670078242dcb5aa5f1c",
+  "split": "validation",
+  "cases": [
+    [
+      "fineweb",
+      188,
+      326158
+    ],
+    [
+      "fineweb",
+      1113,
+      1799276
+    ],
+    [
+      "fineweb",
+      1163,
+      1878823
+    ],
+    [
+      "fineweb",
+      1396,
+      2207137
+    ],
+    [
+      "pg19",
+      2,
+      252275
+    ],
+    [
+      "pg19",
+      5,
+      499490
+    ],
+    [
+      "pg19",
+      9,
+      1162389
+    ],
+    [
+      "pg19",
+      10,
+      1509319
+    ]
+  ],
+  "query_offsets": [
+    -128,
+    -124,
+    -120,
+    -116,
+    -112,
+    -108,
+    -104,
+    -100,
+    -96,
+    -92,
+    -88,
+    -84,
+    -80,
+    -76,
+    -72,
+    -68,
+    -64,
+    -60,
+    -56,
+    -52,
+    -48,
+    -44,
+    -40,
+    -36,
+    -32,
+    -28,
+    -24,
+    -20,
+    -16,
+    -12,
+    -8,
+    -4
+  ],
+  "summary": [
+    {
+      "domain": "fineweb",
+      "context": 1024,
+      "documents": 4,
+      "queries_per_layer": 128,
+      "layers": 24,
+      "retained_mass": 0.1250080115472277,
+      "constrained_oracle_mass": 0.15052524383645505,
+      "global_oracle_mass": 0.1694435202710641,
+      "recent_mass": 0.07598371449663925,
+      "retained_over_constrained": 0.833482646693786,
+      "nonlocal_overlap": 0.4132486979166667
+    },
+    {
+      "domain": "fineweb",
+      "context": 10240,
+      "documents": 4,
+      "queries_per_layer": 128,
+      "layers": 24,
+      "retained_mass": 0.02779704962813412,
+      "constrained_oracle_mass": 0.05941353712357037,
+      "global_oracle_mass": 0.06784372536155085,
+      "recent_mass": 0.024295612325659022,
+      "retained_over_constrained": 0.41810981711993617,
+      "nonlocal_overlap": 0.030680338541666668
+    },
+    {
+      "domain": "pg19",
+      "context": 1024,
+      "documents": 4,
+      "queries_per_layer": 128,
+      "layers": 24,
+      "retained_mass": 0.1344153285996678,
+      "constrained_oracle_mass": 0.16001481720013544,
+      "global_oracle_mass": 0.17796814150642604,
+      "recent_mass": 0.08214870740387899,
+      "retained_over_constrained": 0.848766939714551,
+      "nonlocal_overlap": 0.4077962239583333
+    },
+    {
+      "domain": "pg19",
+      "context": 10240,
+      "documents": 4,
+      "queries_per_layer": 128,
+      "layers": 24,
+      "retained_mass": 0.032386340004450176,
+      "constrained_oracle_mass": 0.0685554554487074,
+      "global_oracle_mass": 0.07755014742239534,
+      "recent_mass": 0.028273713020704843,
+      "retained_over_constrained": 0.4227450860974689,
+      "nonlocal_overlap": 0.033976236979166664
+    }
+  ],
+  "seconds": 20.186820392962545
+}
