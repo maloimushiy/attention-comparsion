@@ -1,0 +1,2 @@
+seed,route,context,targets,bpc,perplexity,accuracy
+73,dense,2048,53760,3.1589411090449024,8.931739093940685,0.3541480654761905

@@ -1,0 +1,2 @@
+seed,route,context,targets,bpc,perplexity,accuracy
+137,mixed,1024,53760,2.6458129184828225,6.258482632370592,0.4551153273809524

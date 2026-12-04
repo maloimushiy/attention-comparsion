@@ -1,0 +1,18 @@
+{
+  "mode": "full",
+  "context": 2048,
+  "width": 256,
+  "route": "dense",
+  "seed": 73,
+  "corpus": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+  "checkpoint": "runs/overnight-dsa/dense-c2048-s73-w160-j560/end.pt",
+  "checkpoint_sha256": "bbfe54823b3d7d13d4acdbb80e7c3c774cc73938c87b4a82b14f04483c7539cc",
+  "pretrained_checkpoint": "runs/text2048/full-w256-s73/best.pt",
+  "pretrained_sha256": "5d7109d59c7a9c4a146d028f10c75f80b1b2176cc5c845f3753c87f5cf34398b",
+  "warmup_updates": 0,
+  "joint_updates": 560,
+  "train_chars_per_update": 4096,
+  "val_bpc": 3.0864335461133536,
+  "seconds": 33.92519956897013,
+  "device": "NVIDIA RTX A4000"
+}

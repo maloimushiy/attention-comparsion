@@ -1,0 +1,15 @@
+t,integer,max_score_delta,index_mismatches,valid_keys
+1,True,0.0,0,2
+1,False,0.0,0,2
+9,True,0.0,0,90
+9,False,0.0,0,90
+29,True,0.0,0,688
+29,False,0.0,0,688
+127,True,0.0,0,3824
+127,False,0.0,0,3824
+129,True,0.0,0,3888
+129,False,0.0,0,3888
+513,True,0.0,0,16176
+513,False,0.0,0,16176
+1031,True,0.0,0,32752
+1031,False,0.0,0,32752

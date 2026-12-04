@@ -1,0 +1,16 @@
+{
+  "context": 10240,
+  "width": 256,
+  "mode": "dsa",
+  "route": "mixed",
+  "seed": 137,
+  "corpus": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+  "steps": 320,
+  "parent_sha256": "e2ca7c7a5627254b2ae98eebc14ba4f81dacde0722e39b872e60bee9b529552d",
+  "checkpoint": "runs/overnight-dsa/long-c10240-s137-j320/end.pt",
+  "checkpoint_sha256": "5cc47dae1a744dbb6aabea57d72707a5266f6bbedae9cd2af125cf8987b939ee",
+  "params": 4794120,
+  "train_chars": 3276800,
+  "train_seconds": 32.26311397110112,
+  "peak_mib": 1783.72119140625
+}
