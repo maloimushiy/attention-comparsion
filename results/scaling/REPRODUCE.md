@@ -88,3 +88,17 @@ python overnight/chat.py --arch scratch \
 ```
 
 Эталон для этого запроса — `{"name":"get_weather","arguments":{"city":"Bristol"}}`. Произвольные пробелы и порядок ключей в JSON не влияют на проверку. Для обычной инструкции флаг `--tools` опускают.
+
+
+## Сбор итоговых таблиц
+
+После оценки всех шести моделей перечисленные команды связывают файлы с весами по SHA-256, объединяют результаты по чекпойнтам и строят графики. Для 27M в сравнении DSA с полным вниманием используется дополнительная парная плотная ветка.
+
+```bash
+python overnight/scratch_heldout_report.py --require-dsa
+python overnight/scaling_sft_report.py
+python overnight/scaling_weights.py
+python overnight/scaling_report.py --run-root runs/overnight-scaling
+python overnight/scaling_forecast.py
+python overnight/scaling_demo.py
+```

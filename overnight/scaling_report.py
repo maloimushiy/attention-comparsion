@@ -2,6 +2,7 @@
 import argparse
 import csv
 import json
+import shutil
 from pathlib import Path
 
 import numpy as np
@@ -23,6 +24,18 @@ def write_csv(name, rows):
 
 def get_jsonl(path):
     return [json.loads(s) for s in path.read_text().splitlines()]
+
+
+def collect_curves(run_root, partial):
+    for mode,scale in MODELS:
+        source = run_root / f"{mode}-{scale}-s723"
+        if partial and not (source/"config.json").exists():
+            continue
+        dest = ROOT/"curves"/f"{mode}-{scale}"
+        dest.mkdir(exist_ok=True,parents=True)
+        shutil.copyfile(source/"config.json",dest/"config.json")
+        for record in (source/"metrics").glob("step-*.json"):
+            shutil.copyfile(record,dest/record.name)
 
 
 def curves(final):
@@ -223,7 +236,10 @@ def score_figures():
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--partial",action="store_true",help="Render observed validation curves while runs are active")
+    p.add_argument("--run-root",type=Path,help="Collect metric JSONs from the training directory before plotting")
     args=p.parse_args()
+    if args.run_root:
+        collect_curves(args.run_root,args.partial)
     figure(curves(not args.partial))
     if not args.partial:
         benchmark_table()
