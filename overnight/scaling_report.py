@@ -17,7 +17,7 @@ def write_csv(name, rows):
     if not rows:
         raise ValueError(f"No records for {name}")
     with (ROOT/name).open("w") as out:
-        writer = csv.DictWriter(out,fieldnames=rows[0].keys())
+        writer = csv.DictWriter(out,fieldnames=rows[0].keys(),lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
 

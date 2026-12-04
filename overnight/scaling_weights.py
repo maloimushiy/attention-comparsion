@@ -24,7 +24,7 @@ def main():
     dest=Path("results/scaling/weights.csv")
     temp=dest.with_suffix(".tmp")
     with temp.open("w") as out:
-        writer=csv.DictWriter(out,fieldnames=rows[0]);writer.writeheader();writer.writerows(rows)
+        writer=csv.DictWriter(out,fieldnames=rows[0],lineterminator="\n");writer.writeheader();writer.writerows(rows)
     temp.replace(dest)
 
 

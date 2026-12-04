@@ -26,7 +26,7 @@ def fit(train):
 
 def write(path,rows):
     with path.open("w") as out:
-        writer=csv.DictWriter(out,fieldnames=rows[0])
+        writer=csv.DictWriter(out,fieldnames=rows[0],lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
 
