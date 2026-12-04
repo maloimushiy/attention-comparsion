@@ -1,6 +1,6 @@
 # Reproduce native instruction tuning
 
-Run from the repository root with Python 3.12. The six experiments load their matched, in-house 6,400-step parent from runs/overnight-scaling. The tokenizer is results/overnight/scratch/tokenizer.json. Beleriand uses PyTorch 2.8.0+cu128, Triton 3.4.0 and BF16. The data builder verifies both pinned public source files and reconstructs the frozen input order.
+Run from the repository root with Python 3.12. The six experiments load their matched, in-house 6,400-step parent from runs/overnight-scaling. The tokenizer is results/overnight/scratch/tokenizer.json. The experiments used PyTorch 2.8.0+cu128, Triton 3.4.0 and BF16. The data builder verifies both pinned public source files and reconstructs the frozen input order.
 
 ```bash
 python -m pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cu128

@@ -1,6 +1,6 @@
 # Public QA, instruction following and distant evidence
 
-The ten QA tasks use 1,252 validation examples, with up to 128 distinct question strings per task. COPA has 100 validation examples. The dataset versions, selected input digest and validation split sizes are in [manifest.json](manifest.json). The prepared questions stay in `runs/overnight/bench/questions.jsonl` on Beleriand and can be recreated.
+The ten QA tasks use 1,252 validation examples, with up to 128 distinct question strings per task. COPA has 100 validation examples. The dataset versions, selected input digest and validation split sizes are in [manifest.json](manifest.json). The prepared questions stay in `runs/overnight/bench/questions.jsonl` and can be recreated.
 
 | Test | What the model receives |
 |---|---|
@@ -22,7 +22,7 @@ The additional free-generation tasks draw 96 prompts each from IFEval and BFCL v
 
 Per-example files record predictions, reference IDs and length or scoring metadata. Paired 95% bootstrap intervals describe variability across these examples with weights held fixed. For the counterfactual pair metric, an example is a pair. Scores at different context lengths reuse the same keys.
 
-## Reproduce on Beleriand
+## Reproduce
 
 From the repository root, with the effdl environment active and a free GPU selected:
 

@@ -1,4 +1,4 @@
-# TinyStories с нуля на Beleriand
+# TinyStories с нуля
 
 Декодеры nanoGPT с RoPE обучены на RTX A4000. Full использует причинное SDPA. В hybrid у двух голов в каждом слое окно из 64 токенов. Остальные головы используют нормализованное линейное внимание с положительной feature map. Веса эмбеддинга и выходной проекции связаны.
 
@@ -51,4 +51,4 @@ bash overnight/scratch_batch.sh pilots
 python overnight/scratch_sample.py runs/overnight-scratch/full-s723/best.pt 'Once upon a time'
 ```
 
-На Beleriand веса лежат в ~/efficient-attention/runs/overnight-scratch/<имя запуска>/best.pt. Файл last.pt дополнительно содержит состояние AdamW для продолжения прерванного запуска. В test.json сохранены SHA-256 весов, примеры генерации и измерения времени и памяти. Исходные метрики доступны в CSV и JSON в каталоге каждого запуска.
+После обучения веса лежат в ~/efficient-attention/runs/overnight-scratch/<имя запуска>/best.pt. Файл last.pt дополнительно содержит состояние AdamW для продолжения прерванного запуска. В test.json сохранены SHA-256 весов, примеры генерации и измерения времени и памяти. Исходные метрики доступны в CSV и JSON в каталоге каждого запуска.

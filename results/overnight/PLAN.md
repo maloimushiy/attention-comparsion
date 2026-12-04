@@ -1,4 +1,4 @@
-# Night experiments on Beleriand
+# Night experiments
 
 Starting point is 69ba8d3. The four-layer character LM saw 13,107,200 Shakespeare characters per training run. Model comparisons within that family must use the same seed, training context and target positions.
 
@@ -12,7 +12,7 @@ Starting point is 69ba8d3. The four-layer character LM saw 13,107,200 Shakespear
 
 Freeze ten evaluation subsets before inspecting model predictions. Seed 20261204. Sample up to 128 distinct rows per task from pinned validation splits. Score the next-token logits for single-token choice labels in the official chat format, with deterministic choice shuffle. This gives a local zero-shot multiple-choice protocol. Compare adapters by paired item deltas; no checkpoint selection on these tasks. For long recall the length is the actual tokenized input including the template. Report allocations, throughput and accuracy separately.
 
-Beleriand RTX A4000s only. GPU 0 for SFT (95 device-minutes), 5 for DSA (55), 6 for scratch (100), 3 for independent checks (up to 50). Use free devices, with a wall deadline of 08:00 Moscow time. Data sources and pins are recorded by the individual loaders. No hosted inference or external publishing of runs.
+NVIDIA RTX A4000 GPUs only. GPU 0 for SFT (95 device-minutes), 5 for DSA (55), 6 for scratch (100), 3 for independent checks (up to 50). Use free devices, with a wall deadline of 08:00 Moscow time. Data sources and pins are recorded by the individual loaders. No hosted inference or external publishing of runs.
 
 ## Additional generation checks
 

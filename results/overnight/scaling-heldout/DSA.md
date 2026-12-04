@@ -21,7 +21,7 @@
 
 ## Чекпойнты и запуск
 
-Итоговые веса на Beleriand сохраняются в `runs/overnight-scaling/dsa-base-s723/step-006400.pt` и `runs/overnight-scaling/dsa-300m-s723/step-006400.pt`. Для SFT и оценки доступен общий `scratch_lm.load_gpt`. Генерация поддерживает CUDA и CPU. Команды выполняются из корня проекта.
+Итоговые веса сохраняются в `runs/overnight-scaling/dsa-base-s723/step-006400.pt` и `runs/overnight-scaling/dsa-300m-s723/step-006400.pt`. Для SFT и оценки доступен общий `scratch_lm.load_gpt`. Генерация поддерживает CUDA и CPU. Команды выполняются из корня проекта.
 
 ```bash
 PY=~/.conda/envs/effdl/bin/python

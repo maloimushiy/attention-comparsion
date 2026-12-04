@@ -292,7 +292,7 @@ def main():
         "    continuation = torch.cat((first, following), dim=1)",
         "```",
         "",
-        "### Reproduce on Beleriand",
+        "### Reproduce",
         "",
         "Run from the repository root with the pretraining weights under `runs/overnight-scaling`. Both independent runs and the prefill ablation use GPU 5.",
         "",

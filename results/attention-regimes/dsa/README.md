@@ -40,7 +40,7 @@
 
 ### Воспроизведение
 
-Рабочий каталог на Beleriand — `~/efficient-attention`. Смешанные и широкие чекпойнты загружает `regimes_dsa.load_regime`, который восстанавливает реальную политику каждого слоя. Веса находятся в `runs/attention-regimes/dsa/periodic-48.pt` и `runs/attention-regimes/dsa/wide64.pt`. SHA-256 и сведения об исходном чекпойнте сохранены отдельно для каждого. [Манифест смешанного варианта](train-periodic-48.json) · [Манифест широкого варианта](train-wide64.json) · [Проверка причинности](smoke.json) · [Проверка CUDA-градиентов для 64 ключей](wide-smoke.json)
+Рабочий каталог — `~/efficient-attention`. Смешанные и широкие чекпойнты загружает `regimes_dsa.load_regime`, который восстанавливает реальную политику каждого слоя. Веса находятся в `runs/attention-regimes/dsa/periodic-48.pt` и `runs/attention-regimes/dsa/wide64.pt`. SHA-256 и сведения об исходном чекпойнте сохранены отдельно для каждого. [Манифест смешанного варианта](train-periodic-48.json) · [Манифест широкого варианта](train-wide64.json) · [Проверка причинности](smoke.json) · [Проверка CUDA-градиентов для 64 ключей](wide-smoke.json)
 
 ```bash
 PY=~/.conda/envs/effdl/bin/python

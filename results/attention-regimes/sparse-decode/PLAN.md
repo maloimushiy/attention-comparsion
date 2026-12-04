@@ -1,4 +1,4 @@
-# Fixed-length continuation on Beleriand
+# Fixed-length continuation
 
 Use final full and DSA checkpoints at 27M and 306M on an idle RTX A4000. Keep native BF16 weights, learned top-16 (8 recent + 8 selected), and the tile of 32 used for trained sparse decoding. Earlier eager timings for batch 1 at 10k were 14.7 vs 29.3 ms/token (306M).
 
