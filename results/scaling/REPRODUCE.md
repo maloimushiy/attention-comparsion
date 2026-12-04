@@ -46,3 +46,16 @@ bash overnight/scaling_checks.sh tasks full 300m runs/overnight/scaling-sft/full
 На десяти заданиях сохранены три способа оценки. Первый выбирает букву следующего ответа. Второй вычисляет средний log-probability токенов всего варианта. Третий вычитает оценку этого же варианта без вопроса. По каждому протоколу доступны ответы на каждый пример. BLEU/совпадение слов не используются для оценки вызова функции. Вызов проверяется по имени и полному JSON аргументов.
 
 [Методика десяти заданий](../overnight/bench/README.md) · [Протокол SFT](../overnight/scaling-sft/PLAN.md)
+
+## Пример вызова функции
+
+Запрос и две схемы демонстрации зафиксированы до окончания SFT. На вход подаются обычный текст и локальные определения функций. CLI печатает сгенерированный ответ.
+
+```bash
+python overnight/chat.py --arch scratch \
+  --weights runs/overnight/scaling-sft/full-300m/best.pt \
+  --tools results/scaling/demo/functions.json \
+  "Please look up the current weather in Bristol."
+```
+
+Эталон для этого запроса — `{"name":"get_weather","arguments":{"city":"Bristol"}}`. Произвольные пробелы и порядок ключей в JSON не влияют на проверку. Для обычной инструкции флаг `--tools` опускают.
