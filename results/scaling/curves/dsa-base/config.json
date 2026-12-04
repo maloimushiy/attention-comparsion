@@ -1,0 +1,28 @@
+{
+  "mode": "dsa",
+  "scale": "base",
+  "seed": 723,
+  "data_seed": 19073,
+  "steps": 6400,
+  "transfer_step": 3200,
+  "sources": {
+    "fineweb": "72ddc0161658e069b38bbf0c0aec78003e4358cf2b9389b88ec3681cf2148cca",
+    "pg19": "77747d9820a7c4f0e0ca137eca7b93c86fadb7d51e621161b9754b8b463e5679"
+  },
+  "tokenizer_sha256": "1bd3b758f6a12368ce60c7322ab07ce277402a429a2c254d853224fd4ee66e2b",
+  "params": 27505680,
+  "main_params": 27300864,
+  "router_params": 204816,
+  "selected": 16,
+  "reserved_recent": 8,
+  "warm_steps": 64,
+  "sampled_queries_per_sequence": 32,
+  "tokens_per_step": 10240,
+  "microbatch": 10,
+  "checkpoint_from_length": 10240,
+  "parent": "runs/overnight-scaling/full-base-s723-adam3200/last.pt",
+  "parent_sha256": "541efa2bd7f1e2c48f5bc9a5595634bd3a6c00f95adc1351d251a9a393b75cd9",
+  "main_lr": 0.0003,
+  "router_warm_lr": 0.001,
+  "router_sparse_lr": 0.0003
+}
