@@ -1,7 +1,6 @@
 """Generate one response with an in-house decoder or a Qwen checkpoint."""
 import argparse
 import json
-import math
 from pathlib import Path
 
 import torch
@@ -23,33 +22,26 @@ def generate(args):
     if args.arch == "scratch":
         from tokenizers import Tokenizer
         from scratch_lm import load_gpt
-        checkpoint = torch.load(args.weights, map_location="cpu", weights_only=True)
+        from scratch_sample import generate as generate_text
         tok = Tokenizer.from_file(str(args.tokenizer))
-        model = load_gpt(checkpoint, device="cuda")
+        model = load_gpt(args.weights, device=args.device)
         prefix = ("Available functions:\n" + json.dumps(tools, ensure_ascii=False, separators=(",", ":")) +
                   "\n") if tools else ""
-        ids = tok.encode(f"{prefix}Question: {args.prompt}\nAnswer:\n").ids
-        if len(ids) + args.max_new > 10240:
+        prompt = f"{prefix}Question: {args.prompt}\nAnswer:\n"
+        input_ids = tok.encode(prompt).ids
+        if len(input_ids) + args.max_new > 10240:
             raise ValueError("Prompt plus generation exceeds the 10240-token experiment length")
-        start = len(ids)
-        for _ in range(args.max_new):
-            width = math.ceil(len(ids) / 64) * 64
-            inputs = torch.tensor(ids + [0] * (width-len(ids)), device="cuda").unsqueeze(0)
-            with torch.autocast("cuda", dtype=torch.bfloat16):
-                token = int(model(inputs)[0,len(ids)-1].argmax())
-            if token == 0:
-                break
-            ids.append(token)
-        return tok.decode(ids[start:])
+        full = generate_text(model, tok, prompt, torch.device(args.device), args.max_new, 10240, 0, 0)
+        return full.removeprefix(tok.decode(input_ids))
     from transformers import AutoModelForCausalLM, AutoTokenizer
     tokenizer = AutoTokenizer.from_pretrained(args.weights, local_files_only=True)
-    model = AutoModelForCausalLM.from_pretrained(args.weights, torch_dtype=torch.bfloat16,
-                                                 local_files_only=True, attn_implementation="sdpa").cuda().eval()
+    model = AutoModelForCausalLM.from_pretrained(args.weights, torch_dtype=torch.bfloat16 if args.device == "cuda" else torch.float32,
+                                                 local_files_only=True, attn_implementation="sdpa").to(args.device).eval()
     if args.adapter:
         from peft import PeftModel
         model = PeftModel.from_pretrained(model, args.adapter).merge_and_unload().eval()
     ids = tokenizer.apply_chat_template([dict(role="user",content=args.prompt)], tools=tools or None,
-                                        add_generation_prompt=True, return_tensors="pt").cuda()
+                                        add_generation_prompt=True, return_tensors="pt").to(args.device)
     if ids.shape[1] + args.max_new > model.config.max_position_embeddings:
         raise ValueError("Prompt plus generation exceeds the model's positional limit")
     answer = model.generate(input_ids=ids, attention_mask=torch.ones_like(ids), max_new_tokens=args.max_new,
@@ -60,6 +52,7 @@ def generate(args):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--arch", choices=("scratch","qwen"), required=True)
+    p.add_argument("--device", choices=("cuda","cpu"), default="cuda" if torch.cuda.is_available() else "cpu")
     p.add_argument("--weights", type=Path, required=True, help="Scratch .pt file or Qwen model directory")
     p.add_argument("--tokenizer", type=Path, default=Path("results/overnight/scratch/tokenizer.json"))
     p.add_argument("--adapter", type=Path, help="Optional Qwen LoRA adapter")

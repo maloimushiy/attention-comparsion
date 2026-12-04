@@ -117,6 +117,7 @@ def generation(model, tokenizer, split):
         for ex, tokens in zip(group, generated.tolist()):
             truncated = EOS not in tokens
             answer = tokenizer.decode(tokens[:tokens.index(EOS)] if not truncated else tokens)
+            answer = ex.get("forced_text", "") + answer
             row = ex["row"]
             result = dict(id=row["id"], source=row["source"], completion=answer, truncated=int(truncated))
             if row["source"] == "tools":
