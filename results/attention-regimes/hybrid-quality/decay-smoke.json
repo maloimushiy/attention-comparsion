@@ -1,0 +1,35 @@
+{
+  "seed": 7742,
+  "device": "cuda",
+  "dtype": "float32",
+  "reference": "Explicit normalized positive-feature causal attention with exponential distance weights",
+  "rows": [
+    {
+      "length": 64,
+      "forward_dq_dk_dv_max_abs": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "length": 192,
+      "forward_dq_dk_dv_max_abs": [
+        4.76837158203125e-07,
+        1.430511474609375e-06,
+        2.86102294921875e-06,
+        8.344650268554688e-07
+      ]
+    },
+    {
+      "length": 2176,
+      "forward_dq_dk_dv_max_abs": [
+        3.2782554626464844e-07,
+        9.5367431640625e-07,
+        1.9073486328125e-06,
+        1.9073486328125e-06
+      ]
+    }
+  ]
+}

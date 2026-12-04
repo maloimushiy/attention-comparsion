@@ -1,0 +1,91 @@
+{
+  "local_window": 128,
+  "params": 27300864,
+  "parent_weights_sha256": "338de8eeec2fe6423e4d5facac34d68bab8feed6aaf8696f4df7c17a90b40d72",
+  "parent_adam_sha256": "00c772a11457743a390c118466deb4bf00e62f267e0570b2f3c880770f0005e0",
+  "checkpoint": "runs/attention-regimes/hybrid-quality/w128.pt",
+  "checkpoint_sha256": "48a1943a97e0377eca8ae632de6779ce05c3ad0abaf9182ff60b910e15a90a4b",
+  "batch_sha256": "4118077ea51365c9b4814a12ffcb2bca7003ec2d0494b2664bcfadd998784e87",
+  "additional_predictions": 3276800,
+  "predictions": 68812800,
+  "training_seconds": 56.4097930660937,
+  "progress": [
+    {
+      "step": 6401,
+      "domain": "fineweb",
+      "context": 1024,
+      "train_nll": 4.259077072143555,
+      "grad_norm": 3.222201108932495
+    },
+    {
+      "step": 6432,
+      "domain": "pg19",
+      "context": 10240,
+      "train_nll": 3.055762529373169,
+      "grad_norm": 1.0154402256011963
+    },
+    {
+      "step": 6464,
+      "domain": "pg19",
+      "context": 10240,
+      "train_nll": 3.1021084785461426,
+      "grad_norm": 0.9716347455978394
+    },
+    {
+      "step": 6496,
+      "domain": "pg19",
+      "context": 10240,
+      "train_nll": 3.1228106021881104,
+      "grad_norm": 1.0143588781356812
+    },
+    {
+      "step": 6528,
+      "domain": "pg19",
+      "context": 10240,
+      "train_nll": 3.2432754039764404,
+      "grad_norm": 1.2678148746490479
+    },
+    {
+      "step": 6560,
+      "domain": "pg19",
+      "context": 10240,
+      "train_nll": 1.5303996801376343,
+      "grad_norm": 2.8066484928131104
+    },
+    {
+      "step": 6592,
+      "domain": "pg19",
+      "context": 10240,
+      "train_nll": 3.3322181701660156,
+      "grad_norm": 1.2310885190963745
+    },
+    {
+      "step": 6624,
+      "domain": "pg19",
+      "context": 10240,
+      "train_nll": 2.8192057609558105,
+      "grad_norm": 1.0984877347946167
+    },
+    {
+      "step": 6656,
+      "domain": "pg19",
+      "context": 10240,
+      "train_nll": 3.091461181640625,
+      "grad_norm": 1.007953405380249
+    },
+    {
+      "step": 6688,
+      "domain": "pg19",
+      "context": 10240,
+      "train_nll": 3.3325657844543457,
+      "grad_norm": 1.0514016151428223
+    },
+    {
+      "step": 6720,
+      "domain": "pg19",
+      "context": 10240,
+      "train_nll": 3.0577197074890137,
+      "grad_norm": 0.9641495943069458
+    }
+  ]
+}
