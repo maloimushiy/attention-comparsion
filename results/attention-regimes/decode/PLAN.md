@@ -1,0 +1,19 @@
+# End-to-end generation from the trained 27M decoders
+
+Compare full and hybrid attention on the two native 27,300,864-parameter BF16 model checkpoints at step 6400, using GPU 5 of Beleriand for at most 15 GPU-minutes. Measure batch 1, 4 and 8 at 1,024 and 10,240 prompt tokens. Inputs and order seeds are fixed. Each timed request produces eight greedy autoregressive steps, including the language-model head and argmax. Capture the canonical eager steps in one static CUDA Graph per batch, prefix length, and generated span. The exact same capture and memory-staging policy applies to both architectures. Earlier canonical experiments stay intact.
+
+Prefill and decode latency are separate. Report warmed, synchronized wall-time latency per generated step, aggregate output tokens/s, cache bytes including rotary tables, live and reserved CUDA memory, graph capture cost, and the time to stage a fresh prefill cache. Distinguish block decoding speed from complete prompt-plus-eight-step latency and count static buffers in the latter memory measurement. Eager workloads may consume their newly built cache directly. A second independent pass transposes architecture order and changes inputs; claim a wall-time win only if both passes agree. Report both the eager and captured dense baselines. On fixed and alternate inputs verify every generated token and compare final logits, rejecting any token change or final logits mean absolute error above 0.001. Record any out-of-memory shapes as such.
+
+A CUDA Graph replays a static sequence of device operations at stable addresses. The eight-step specialization is reusable across prompts of the same batch and length. It requires a distinct capture to change the span or the prefix length. Warm inference on a side stream before capture. [PyTorch CUDA Graphs design and examples](https://pytorch.org/blog/accelerating-pytorch-with-cuda-graphs/).
+
+## Secondary prefill ablation
+
+The canonical hybrid prefill computes the same positive keys and per-block KᵀV contractions a second time to initialize recurrent state. After launching the preregistered graph benchmark, test exact reuse of these intermediates, preserving all chunk lengths, layer math, weights and output casts. Compare isolated prefill and graph requests with identical input and staging on hybrid, and report the existing native dense SDPA as the dense control. Require identical prefill and continuation argmax at two seeded prompts per shape, and final-logit MAE at most 0.001. Record deviations explicitly. This ablation shares the original 15 GPU-minute budget.
+
+## Long-continuation follow-up
+
+The primary passes agree that hybrid decodes a token faster at 10,240 but the dense model completes a fresh prompt plus eight steps sooner. Test whether the observed prefill penalty is amortized on actual 64-step greedy requests. Use both architectures, batch 4 and 8, 10,240-token prefixes, two independent seeds and reversed order. Time complete warmed requests with actual prefill, KV staging and 64-step graph replay, compare against direct eager and check every generated token. Retain the same total GPU budget. This is a follow-up chosen after the eight-step outcome.
+
+## Final bounded integration check
+
+After the exact reuse implementation passed all initial tests, try removing all-padding-size-zero copies in its block reshapes. Also test the repository's existing fused sliding-window kernel on top of that implementation. A candidate must preserve every generated token on both seeds and prefill and continuation logit MAE at most 0.001 across the test panel to count as a drop-in optimization. Report failed variants as diagnostics. For the best exact long-context variant, measure prompt-plus-8 and prompt-plus-64 requests on B4 and B8 alongside dense native SDPA with the same captured generation and staging. Compare two seeds and reversed order. All measurements share the existing GPU budget.
