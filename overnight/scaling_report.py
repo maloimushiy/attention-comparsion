@@ -7,8 +7,8 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path("results/scaling")
-MODELS = [(mode,scale) for scale in ("base","300m") for mode in ("full","hybrid")]
-PAPER_NAMES = {"full":"Полное","hybrid":"Гибрид"}
+MODELS = [(mode,scale) for scale in ("base","300m") for mode in ("full","hybrid","dsa")]
+PAPER_NAMES = {"full":"Полное","hybrid":"Гибрид","dsa":"DSA"}
 SIZES = {"base":"27M","300m":"306M"}
 
 
@@ -31,6 +31,8 @@ def curves(final):
     anchors = {}
     for mode,scale in MODELS:
         folder = ROOT/"curves"/f"{mode}-{scale}"
+        if not (folder/"config.json").exists() and not final:
+            continue
         cfg = json.loads((folder/"config.json").read_text())
         fingerprints.add((tuple(sorted(cfg["sources"].items())),cfg["tokenizer_sha256"],cfg["data_seed"]))
         last = 0
@@ -60,9 +62,11 @@ def figure(rows):
     for ax,metric,title in zip(axes,("fineweb_nll","pg19_nll"),("FineWeb-Edu","PG-19")):
         for mode,scale in MODELS:
             r=[x for x in rows if x["mode"]==mode and x["scale"]==scale and x["step"]]
+            if not r:
+                continue
             ax.plot([x["tokens"]/1e6 for x in r],[x[metric] for x in r],
-                    marker="o" if mode=="full" else "s",markersize=3,
-                    linestyle="-" if mode=="full" else "--", color=colors[scale],
+                    marker={"full":"o","hybrid":"s","dsa":"^"}[mode],markersize=3,
+                    linestyle={"full":"-","hybrid":"--","dsa":":"}[mode], color=colors[scale],
                     label=f"{SIZES[scale]} · {PAPER_NAMES[mode].lower()}")
         ax.set_xscale("log",base=2)
         ax.set_xticks([1,2,4,8,16,32,64],labels=["1","2","4","8","16","32","64"])
@@ -137,14 +141,14 @@ def score_figures():
     columns = [(m,s,ph) for m,s in MODELS for ph in ("pretrain","sft")]
     values = {(r["task"],r["mode"],r["scale"],r["phase"]):100*int(r["letter_hits"])/int(r["n"]) for r in data}
     matrix = np.array([[values[(t,)+col] for col in columns] for t in tasks])
-    fig,ax = plt.subplots(figsize=(10,5.3),layout="constrained")
+    fig,ax = plt.subplots(figsize=(13,5.4),layout="constrained")
     im = ax.imshow(matrix,vmin=0,vmax=100,cmap="YlGnBu",aspect="auto")
     ax.set_yticks(range(len(tasks)),labels=tasks)
     ax.set_xticks(range(len(columns)),labels=[f"{SIZES[s]}\n{PAPER_NAMES[m]}\n{('SFT' if ph=='sft' else 'LM')}" for m,s,ph in columns])
     for i in range(matrix.shape[0]):
         for j in range(matrix.shape[1]):
             ax.text(j,i,f"{matrix[i,j]:.0f}",ha="center",va="center",color="white" if matrix[i,j]>55 else "#152b34")
-    for x in (1.5,3.5,5.5):
+    for x in np.arange(1.5,len(columns)-1,2):
         ax.axvline(x,color="white",linewidth=2)
     fig.colorbar(im,ax=ax,label="Верный выбор буквы, %",shrink=.8)
     fig.savefig(ROOT/"benchmarks.png",dpi=180)
@@ -156,8 +160,8 @@ def score_figures():
             selected = sorted((r for r in perf if r["mode"]==mode and r["scale"]==scale and r["phase"]==phase
                                and (r["protocol"]=="common" if phase=="optimizer_step" else r["batch"]=="1")),key=lambda r:int(r["ctx"]))
             ax.plot([int(r["ctx"]) for r in selected],[float(r["tokens_s"]) for r in selected],
-                    color="#237a77" if scale=="base" else "#a84922",linestyle="-" if mode=="full" else "--",
-                    marker="o" if mode=="full" else "s",label=f"{SIZES[scale]} {PAPER_NAMES[mode].lower()}")
+                    color="#237a77" if scale=="base" else "#a84922",linestyle={"full":"-","hybrid":"--","dsa":":"}[mode],
+                    marker={"full":"o","hybrid":"s","dsa":"^"}[mode],label=f"{SIZES[scale]} {PAPER_NAMES[mode].lower()}")
         ax.set_xscale("log",base=2)
         ax.set_xticks([1024,2048,10240],labels=["1k","2k","10k"])
         ax.set_yscale("log")
