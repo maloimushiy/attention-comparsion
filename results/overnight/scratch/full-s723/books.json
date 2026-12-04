@@ -1,0 +1,195 @@
+{
+  "sources": [
+    {
+      "repo": "Alice-s-Adventures-in-Wonderland_11",
+      "revision": "7f18748e114b994d5d9454d5793581bc0b9cf9d7",
+      "file": "11-0.txt",
+      "sha256": "49a0b2726606e1290ac03a63978fa1dd1bd38a8d805704d98265f393533ea094",
+      "bpe_tokens": 52884
+    },
+    {
+      "repo": "The-Wonderful-Wizard-of-Oz_55",
+      "revision": "d19a4315b7c6f4471de8840a1a81609b34841dff",
+      "file": "55.txt",
+      "sha256": "18274f31ae11aea07ea9b4f707998636c6f75d784c60d7e8fea0b4d5c2d77af6",
+      "bpe_tokens": 60761
+    },
+    {
+      "repo": "Peter-Pan_16",
+      "revision": "ab78bfda01b61a6649d5591e934d933e4856b460",
+      "file": "16-0.txt",
+      "sha256": "b1e7ade0c061259293c7b07fe3f8ba445b4cf3353e6c657c8cdcd0223bbe0eb8",
+      "bpe_tokens": 86096
+    }
+  ],
+  "scores": [
+    {
+      "book": "Alice-s-Adventures-in-Wonderland_11",
+      "context": "128",
+      "nll": 6.926658645272255,
+      "ppl": 1019.0831660721018,
+      "scored_tokens": 4096
+    },
+    {
+      "book": "Alice-s-Adventures-in-Wonderland_11",
+      "context": "512",
+      "nll": 6.799524798989296,
+      "ppl": 897.420735068054,
+      "scored_tokens": 4096
+    },
+    {
+      "book": "Alice-s-Adventures-in-Wonderland_11",
+      "context": "1024",
+      "nll": 6.8359981924295425,
+      "ppl": 930.7569617351394,
+      "scored_tokens": 4096
+    },
+    {
+      "book": "Alice-s-Adventures-in-Wonderland_11",
+      "context": "2048",
+      "nll": 6.9303247928619385,
+      "ppl": 1022.8261323060823,
+      "scored_tokens": 4096
+    },
+    {
+      "book": "Alice-s-Adventures-in-Wonderland_11",
+      "context": "4096",
+      "nll": 7.019468054175377,
+      "ppl": 1118.1916421379578,
+      "scored_tokens": 4096
+    },
+    {
+      "book": "Alice-s-Adventures-in-Wonderland_11",
+      "context": "8192",
+      "nll": 7.087452694773674,
+      "ppl": 1196.855158855041,
+      "scored_tokens": 4096
+    },
+    {
+      "book": "Alice-s-Adventures-in-Wonderland_11",
+      "context": "10240",
+      "nll": 7.109477952122688,
+      "ppl": 1223.508649245665,
+      "scored_tokens": 4096
+    },
+    {
+      "book": "Alice-s-Adventures-in-Wonderland_11",
+      "context": "10240_replace",
+      "nll": 7.326812669634819,
+      "ppl": 1520.5276163584967,
+      "scored_tokens": 4096
+    },
+    {
+      "book": "The-Wonderful-Wizard-of-Oz_55",
+      "context": "128",
+      "nll": 4.681833505630493,
+      "ppl": 107.9678508646593,
+      "scored_tokens": 4096
+    },
+    {
+      "book": "The-Wonderful-Wizard-of-Oz_55",
+      "context": "512",
+      "nll": 4.543566256761551,
+      "ppl": 94.02552206634367,
+      "scored_tokens": 4096
+    },
+    {
+      "book": "The-Wonderful-Wizard-of-Oz_55",
+      "context": "1024",
+      "nll": 4.540991246700287,
+      "ppl": 93.78371686003779,
+      "scored_tokens": 4096
+    },
+    {
+      "book": "The-Wonderful-Wizard-of-Oz_55",
+      "context": "2048",
+      "nll": 4.5432408303022385,
+      "ppl": 93.99492865183589,
+      "scored_tokens": 4096
+    },
+    {
+      "book": "The-Wonderful-Wizard-of-Oz_55",
+      "context": "4096",
+      "nll": 4.555874690413475,
+      "ppl": 95.18998059554534,
+      "scored_tokens": 4096
+    },
+    {
+      "book": "The-Wonderful-Wizard-of-Oz_55",
+      "context": "8192",
+      "nll": 4.588757216930389,
+      "ppl": 98.3720989829943,
+      "scored_tokens": 4096
+    },
+    {
+      "book": "The-Wonderful-Wizard-of-Oz_55",
+      "context": "10240",
+      "nll": 4.606883779168129,
+      "ppl": 100.17150622198233,
+      "scored_tokens": 4096
+    },
+    {
+      "book": "The-Wonderful-Wizard-of-Oz_55",
+      "context": "10240_replace",
+      "nll": 4.626375317573547,
+      "ppl": 102.14315580235376,
+      "scored_tokens": 4096
+    },
+    {
+      "book": "Peter-Pan_16",
+      "context": "128",
+      "nll": 6.020738303661346,
+      "ppl": 411.8825779125948,
+      "scored_tokens": 4096
+    },
+    {
+      "book": "Peter-Pan_16",
+      "context": "512",
+      "nll": 5.982582360506058,
+      "ppl": 396.46285739425036,
+      "scored_tokens": 4096
+    },
+    {
+      "book": "Peter-Pan_16",
+      "context": "1024",
+      "nll": 5.993769645690918,
+      "ppl": 400.9231029460802,
+      "scored_tokens": 4096
+    },
+    {
+      "book": "Peter-Pan_16",
+      "context": "2048",
+      "nll": 6.030428126454353,
+      "ppl": 415.8930460876481,
+      "scored_tokens": 4096
+    },
+    {
+      "book": "Peter-Pan_16",
+      "context": "4096",
+      "nll": 6.073006764054298,
+      "ppl": 433.98360810955296,
+      "scored_tokens": 4096
+    },
+    {
+      "book": "Peter-Pan_16",
+      "context": "8192",
+      "nll": 6.112196147441864,
+      "ppl": 451.3288121864844,
+      "scored_tokens": 4096
+    },
+    {
+      "book": "Peter-Pan_16",
+      "context": "10240",
+      "nll": 6.135252803564072,
+      "ppl": 461.8558380635783,
+      "scored_tokens": 4096
+    },
+    {
+      "book": "Peter-Pan_16",
+      "context": "10240_replace",
+      "nll": 6.099893882870674,
+      "ppl": 445.810459446147,
+      "scored_tokens": 4096
+    }
+  ]
+}

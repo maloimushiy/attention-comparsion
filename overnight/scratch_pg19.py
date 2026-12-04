@@ -1,6 +1,8 @@
 """Reproduce the book-bounded PG-19 corpus used by the scaling experiment."""
 
+import argparse
 import base64
+import csv
 import concurrent.futures
 import hashlib
 import json
@@ -124,5 +126,48 @@ def main():
     tmp.replace(ROOT / "manifest.json")
 
 
+def catalog():
+    """Join the published corpus order and document boundaries to official book titles."""
+    revision = "b0e1f2925359688af19f8784c23c3deeda52d3ea"
+    url = f"https://raw.githubusercontent.com/google-deepmind/pg19/{revision}/metadata.csv"
+    path = ROOT / "book_metadata.csv"
+    if not path.exists():
+        path.write_bytes(request(url))
+    if (
+        hashlib.sha256(path.read_bytes()).hexdigest()
+        != "fbb2fdb48522927b2e16aa52950f2afeb83c6fa8fed45f0c3dd834e9bc9b43b9"
+    ):
+        raise ValueError("unexpected official PG-19 metadata checksum")
+    with path.open() as stream:
+        metadata = {
+            k: (title, year, link) for k, title, year, link in csv.reader(stream)
+        }
+    corpus = json.loads((ROOT / "manifest.json").read_text())
+    with (OUT / "pg19_books.csv").open("w") as stream:
+        writer = csv.writer(stream, lineterminator="\n")
+        writer.writerow(
+            [
+                "split",
+                "book_index",
+                "gutenberg_id",
+                "title",
+                "publication_year",
+                "bpe_tokens",
+                "gutenberg_url",
+            ]
+        )
+        for split, records in corpus["splits"].items():
+            for i, book in enumerate(records["books"]):
+                book_id = Path(book["name"]).stem
+                title, year, link = metadata[book_id]
+                writer.writerow([split, i, book_id, title, year, book["tokens"], link])
+
+
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--catalog-only", action="store_true")
+    args = parser.parse_args()
+    if args.catalog_only:
+        catalog()
+    else:
+        main()

@@ -1,0 +1,143 @@
+{
+  "run": "runs/overnight-scaling/full-300m-s723",
+  "config": {
+    "mode": "full",
+    "scale": "300m",
+    "seed": 723,
+    "data_seed": 19073,
+    "steps": 6400,
+    "microbatch": 5,
+    "checkpoint_from_length": 2048,
+    "lr": 0.0003,
+    "fineweb": "runs/scaling-data/fineweb",
+    "pg19": "runs/overnight-scratch/pg19",
+    "tag": "",
+    "smoke": false,
+    "sources": {
+      "fineweb": "72ddc0161658e069b38bbf0c0aec78003e4358cf2b9389b88ec3681cf2148cca",
+      "pg19": "77747d9820a7c4f0e0ca137eca7b93c86fadb7d51e621161b9754b8b463e5679"
+    },
+    "tokenizer_sha256": "1bd3b758f6a12368ce60c7322ab07ce277402a429a2c254d853224fd4ee66e2b",
+    "params": 306407424,
+    "tokens_per_step": 10240
+  },
+  "microbatch_smoke": {
+    "2": {
+      "args": {
+        "mode": "full",
+        "scale": "300m",
+        "seed": 723,
+        "data_seed": 19073,
+        "steps": 6400,
+        "microbatch": 2,
+        "checkpoint_from_length": 2048,
+        "lr": 0.0003,
+        "fineweb": "runs/scaling-data/fineweb",
+        "pg19": "runs/overnight-scratch/pg19",
+        "tag": "",
+        "smoke": true
+      },
+      "params": 306407424,
+      "rows": [
+        {
+          "context": 1024,
+          "seconds": 2.527378915110603,
+          "tokens_per_second": 4051.6283248140803,
+          "loss": 8.516061782836914,
+          "norm": 5.221399307250977,
+          "peak_mib": 5081.88525390625
+        },
+        {
+          "context": 1024,
+          "seconds": 1.0376893219072372,
+          "tokens_per_second": 9868.078801446307,
+          "loss": 8.544755935668945,
+          "norm": 1.3070859909057617,
+          "peak_mib": 7419.70703125
+        },
+        {
+          "context": 2048,
+          "seconds": 1.0746688630897552,
+          "tokens_per_second": 9528.516505595237,
+          "loss": 8.530728340148926,
+          "norm": 0.6957843899726868,
+          "peak_mib": 5652.35498046875
+        },
+        {
+          "context": 10240,
+          "seconds": 1.1719110140111297,
+          "tokens_per_second": 8737.864801655282,
+          "loss": 8.455102920532227,
+          "norm": 0.4435674548149109,
+          "peak_mib": 5297.8564453125
+        }
+      ],
+      "gpu": "NVIDIA RTX A4000",
+      "torch": "2.8.0+cu128"
+    },
+    "5": {
+      "args": {
+        "mode": "full",
+        "scale": "300m",
+        "seed": 723,
+        "data_seed": 19073,
+        "steps": 6400,
+        "microbatch": 5,
+        "checkpoint_from_length": 2048,
+        "lr": 0.0003,
+        "fineweb": "runs/scaling-data/fineweb",
+        "pg19": "runs/overnight-scratch/pg19",
+        "tag": "",
+        "smoke": true
+      },
+      "params": 306407424,
+      "rows": [
+        {
+          "context": 1024,
+          "seconds": 2.159034756012261,
+          "tokens_per_second": 4742.860193188038,
+          "loss": 8.516103744506836,
+          "norm": 5.221477031707764,
+          "peak_mib": 8298.55712890625
+        },
+        {
+          "context": 1024,
+          "seconds": 0.6949828409124166,
+          "tokens_per_second": 14734.17672666032,
+          "loss": 8.544816970825195,
+          "norm": 1.3036322593688965,
+          "peak_mib": 10635.37890625
+        },
+        {
+          "context": 2048,
+          "seconds": 0.8355730390176177,
+          "tokens_per_second": 12255.062719638676,
+          "loss": 8.53076457977295,
+          "norm": 0.6969034075737,
+          "peak_mib": 5296.8564453125
+        },
+        {
+          "context": 10240,
+          "seconds": 1.1656807768158615,
+          "tokens_per_second": 8784.566241172199,
+          "loss": 8.454889297485352,
+          "norm": 0.4432552456855774,
+          "peak_mib": 5297.8564453125
+        }
+      ],
+      "gpu": "NVIDIA RTX A4000",
+      "torch": "2.8.0+cu128"
+    }
+  },
+  "device": "NVIDIA RTX A4000, 610.57.04, 16376 MiB",
+  "checkpoint_cpu_smoke": {
+    "step": 100,
+    "input_tokens": 128,
+    "logits_shape": [
+      1,
+      1,
+      4096
+    ],
+    "all_finite": true
+  }
+}

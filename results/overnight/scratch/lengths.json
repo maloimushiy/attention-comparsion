@@ -1,0 +1,119 @@
+{
+  "train": {
+    "documents": 508076,
+    "non_eos_tokens": 116319564,
+    "min": 0,
+    "median": 196.0,
+    "p95": 469.0,
+    "p99": 665.0,
+    "max": 1368,
+    "thresholds": {
+      "128": {
+        "documents_with_more_than_k": 486869,
+        "target_fraction_with_k_earlier_tokens_in_same_story": 0.4439214283849964
+      },
+      "512": {
+        "documents_with_more_than_k": 17967,
+        "target_fraction_with_k_earlier_tokens_in_same_story": 0.018897878606216233
+      },
+      "1024": {
+        "documents_with_more_than_k": 345,
+        "target_fraction_with_k_earlier_tokens_in_same_story": 0.00016092735698355952
+      },
+      "2048": {
+        "documents_with_more_than_k": 0,
+        "target_fraction_with_k_earlier_tokens_in_same_story": 0.0
+      },
+      "4096": {
+        "documents_with_more_than_k": 0,
+        "target_fraction_with_k_earlier_tokens_in_same_story": 0.0
+      },
+      "8192": {
+        "documents_with_more_than_k": 0,
+        "target_fraction_with_k_earlier_tokens_in_same_story": 0.0
+      },
+      "10240": {
+        "documents_with_more_than_k": 0,
+        "target_fraction_with_k_earlier_tokens_in_same_story": 0.0
+      }
+    }
+  },
+  "val": {
+    "documents": 11019,
+    "non_eos_tokens": 2446810,
+    "min": 61,
+    "median": 194.0,
+    "p95": 443.0,
+    "p99": 644.6399999999994,
+    "max": 1069,
+    "thresholds": {
+      "128": {
+        "documents_with_more_than_k": 10528,
+        "target_fraction_with_k_earlier_tokens_in_same_story": 0.4269085053600402
+      },
+      "512": {
+        "documents_with_more_than_k": 328,
+        "target_fraction_with_k_earlier_tokens_in_same_story": 0.016600389895414847
+      },
+      "1024": {
+        "documents_with_more_than_k": 6,
+        "target_fraction_with_k_earlier_tokens_in_same_story": 7.887821285674e-05
+      },
+      "2048": {
+        "documents_with_more_than_k": 0,
+        "target_fraction_with_k_earlier_tokens_in_same_story": 0.0
+      },
+      "4096": {
+        "documents_with_more_than_k": 0,
+        "target_fraction_with_k_earlier_tokens_in_same_story": 0.0
+      },
+      "8192": {
+        "documents_with_more_than_k": 0,
+        "target_fraction_with_k_earlier_tokens_in_same_story": 0.0
+      },
+      "10240": {
+        "documents_with_more_than_k": 0,
+        "target_fraction_with_k_earlier_tokens_in_same_story": 0.0
+      }
+    }
+  },
+  "test": {
+    "documents": 10971,
+    "non_eos_tokens": 2417849,
+    "min": 15,
+    "median": 192.0,
+    "p95": 438.5,
+    "p99": 631.5999999999985,
+    "max": 1118,
+    "thresholds": {
+      "128": {
+        "documents_with_more_than_k": 10462,
+        "target_fraction_with_k_earlier_tokens_in_same_story": 0.4229275690913701
+      },
+      "512": {
+        "documents_with_more_than_k": 318,
+        "target_fraction_with_k_earlier_tokens_in_same_story": 0.015670126629082296
+      },
+      "1024": {
+        "documents_with_more_than_k": 6,
+        "target_fraction_with_k_earlier_tokens_in_same_story": 0.00012200927353196995
+      },
+      "2048": {
+        "documents_with_more_than_k": 0,
+        "target_fraction_with_k_earlier_tokens_in_same_story": 0.0
+      },
+      "4096": {
+        "documents_with_more_than_k": 0,
+        "target_fraction_with_k_earlier_tokens_in_same_story": 0.0
+      },
+      "8192": {
+        "documents_with_more_than_k": 0,
+        "target_fraction_with_k_earlier_tokens_in_same_story": 0.0
+      },
+      "10240": {
+        "documents_with_more_than_k": 0,
+        "target_fraction_with_k_earlier_tokens_in_same_story": 0.0
+      }
+    }
+  }
+}

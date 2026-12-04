@@ -1,0 +1,196 @@
+{
+  "checkpoint": "runs/overnight-scratch/full-s723/best.pt",
+  "sha256": "e64f1e406dccbb08436724306ba9a6684fc7f8696647dd42e4f10643bdb3f0e7",
+  "checkpoint_info": {
+    "mode": "full",
+    "seed": 723,
+    "step": 1200,
+    "params": 27300864,
+    "val_nll": 2.2063317000865936,
+    "val_ppl": 9.082338468932088,
+    "seconds": 120.95345133310184,
+    "predictions": 12288000,
+    "long_steps": 37
+  },
+  "device": "NVIDIA RTX A4000",
+  "torch_version": "2.8.0+cu128",
+  "language": [
+    {
+      "context": "128",
+      "pred_tokens": 6144,
+      "nll": 2.3542463878790536,
+      "ppl": 10.530190191767867,
+      "accuracy": 0.4788411458333333
+    },
+    {
+      "context": "512",
+      "pred_tokens": 6144,
+      "nll": 2.1645345563689866,
+      "ppl": 8.710546704701768,
+      "accuracy": 0.5047200520833334
+    },
+    {
+      "context": "1024",
+      "pred_tokens": 6144,
+      "nll": 2.1634655073285103,
+      "ppl": 8.701239678825015,
+      "accuracy": 0.5052083333333334
+    },
+    {
+      "context": "2048",
+      "pred_tokens": 6144,
+      "nll": 2.1730003704627356,
+      "ppl": 8.784601598950033,
+      "accuracy": 0.5037434895833334
+    },
+    {
+      "context": "4096",
+      "pred_tokens": 6144,
+      "nll": 2.191915708283583,
+      "ppl": 8.952346782793148,
+      "accuracy": 0.5008138020833334
+    },
+    {
+      "context": "8192",
+      "pred_tokens": 6144,
+      "nll": 2.2365927870074906,
+      "ppl": 9.361380669227835,
+      "accuracy": 0.4925130208333333
+    },
+    {
+      "context": "10240",
+      "pred_tokens": 6144,
+      "nll": 2.2609039520223937,
+      "ppl": 9.591755736088745,
+      "accuracy": 0.4889322916666667
+    },
+    {
+      "context": "10240_replace",
+      "pred_tokens": 6144,
+      "nll": 2.3146753584345183,
+      "ppl": 10.121636481402529,
+      "accuracy": 0.4798177083333333
+    }
+  ],
+  "paired_window_bootstrap": {
+    "10240_minus_1024_nll": {
+      "mean": 0.09743844469388326,
+      "lo": 0.08332364925493796,
+      "hi": 0.11259055230766533
+    },
+    "replaced_minus_original_nll": {
+      "mean": 0.053771406412124634,
+      "lo": 0.029363532736897468,
+      "hi": 0.08164834932734569
+    }
+  },
+  "passkey": [
+    {
+      "length": 1024,
+      "placement": "near",
+      "n": 32,
+      "correct": 8,
+      "mean_probability": 0.25604548561386764
+    },
+    {
+      "length": 1024,
+      "placement": "far",
+      "n": 32,
+      "correct": 8,
+      "mean_probability": 0.2498748586513102
+    },
+    {
+      "length": 2048,
+      "placement": "near",
+      "n": 32,
+      "correct": 9,
+      "mean_probability": 0.25527855730615556
+    },
+    {
+      "length": 2048,
+      "placement": "far",
+      "n": 32,
+      "correct": 8,
+      "mean_probability": 0.2500453020911664
+    },
+    {
+      "length": 10240,
+      "placement": "near",
+      "n": 32,
+      "correct": 8,
+      "mean_probability": 0.25606009108014405
+    },
+    {
+      "length": 10240,
+      "placement": "far",
+      "n": 32,
+      "correct": 8,
+      "mean_probability": 0.2501648258185014
+    }
+  ],
+  "prefill": [
+    {
+      "context": 128,
+      "batch": 1,
+      "ms": 4.699664171009014,
+      "tokens_per_second": 27235.98864565646,
+      "peak_allocated_mib": 168.8515625
+    },
+    {
+      "context": 512,
+      "batch": 1,
+      "ms": 5.4763212489585085,
+      "tokens_per_second": 93493.41952818648,
+      "peak_allocated_mib": 173.3125
+    },
+    {
+      "context": 1024,
+      "batch": 1,
+      "ms": 5.260647002918025,
+      "tokens_per_second": 194652.8629333993,
+      "peak_allocated_mib": 186.44140625
+    },
+    {
+      "context": 2048,
+      "batch": 1,
+      "ms": 6.4314776682294905,
+      "tokens_per_second": 318433.8196674156,
+      "peak_allocated_mib": 200.6982421875
+    },
+    {
+      "context": 4096,
+      "batch": 1,
+      "ms": 13.54468084173277,
+      "tokens_per_second": 302406.5349240078,
+      "peak_allocated_mib": 235.3388671875
+    },
+    {
+      "context": 8192,
+      "batch": 1,
+      "ms": 30.410466502265383,
+      "tokens_per_second": 269380.9382828688,
+      "peak_allocated_mib": 308.7451171875
+    },
+    {
+      "context": 10240,
+      "batch": 1,
+      "ms": 40.99075265306359,
+      "tokens_per_second": 249812.44151989676,
+      "peak_allocated_mib": 348.0107421875
+    }
+  ],
+  "ending_matching": {
+    "correct": 64,
+    "n": 64
+  },
+  "samples": [
+    {
+      "prompt": "Once upon a time, there was a little girl named Lily.",
+      "text": "Once upon a time, there was a little girl named Lily. She loved to play outside and play in the garden. One day, she saw a big yellow bird in the yard.\n\nLily was so happy that she stopped to play with the bird. She ran around the garden, knowing that the bird was always waiting for her. From that day on, she was more careful when she played with the bird whenever she wanted.\n\nAfter a while, Lily's mommy came back and helped her find her. Lily remembered that she used"
+    },
+    {
+      "prompt": "Tom found a box in the garden.",
+      "text": "Tom found a box in the garden. It was a big box with a red ball. He wanted to show it to his friends.\n\nHe put the box inside the box and climbed inside. He saw a small bird with a shiny red ball on its nose. He wanted to play with the big ball with his friends. He ran to his mom and asked, \"Mom, can I play with the ball?\" His mom smiled and said, \"Of course, I would like to play with you. But next"
+    }
+  ]
+}

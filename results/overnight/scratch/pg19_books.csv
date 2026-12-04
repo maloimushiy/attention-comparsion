@@ -1,0 +1,545 @@
+split,book_index,gutenberg_id,title,publication_year,bpe_tokens,gutenberg_url
+train,0,11062,The Dozen from Lakerim by Rupert Hughes,1899,94270,http://www.gutenberg.org/ebooks/11062
+train,1,43132,The Little Old Portrait by Mrs. Molesworth,1884,84191,http://www.gutenberg.org/ebooks/43132
+train,2,46519,Robert Annys: Poor Priest by Annie Nathan Meyer,1901,143201,http://www.gutenberg.org/ebooks/46519
+train,3,41142,Book-Plates by William J. Hardy,1893,129247,http://www.gutenberg.org/ebooks/41142
+train,4,1372,The Adventures of Captain Bonneville by Washington Irving,1837,247284,http://www.gutenberg.org/ebooks/1372
+train,5,36683,Days and Nights in London by J. Ewing Ritchie,1880,96252,http://www.gutenberg.org/ebooks/36683
+train,6,38813,Works of Robert G. Ingersoll Complete Contents by Robert G. Ingersoll,1872,69843,http://www.gutenberg.org/ebooks/38813
+train,7,25110,The Approach to Philosophy by Ralph Barton Perry,1905,259169,http://www.gutenberg.org/ebooks/25110
+train,8,35415,Jewish Immigration to the United States from 1881 to 1910,1914,222434,http://www.gutenberg.org/ebooks/35415
+train,9,25068,The Book of Sports: by William Martin,1852,71185,http://www.gutenberg.org/ebooks/25068
+train,10,54948,Poems by S. C. Mercer,1908,88110,http://www.gutenberg.org/ebooks/54948
+train,11,7932,Brook Farm by John Thomas Codman,1894,195104,http://www.gutenberg.org/ebooks/7932
+train,12,51403,Cicero: Letters to Atticus Vol. 3 of 3 by Marcus Tullius Cicero,1918,398279,http://www.gutenberg.org/ebooks/51403
+train,13,11200,The World War and What was Behind It by Louis P. Benezet,1918,144195,http://www.gutenberg.org/ebooks/11200
+train,14,8691,The American Judiciary by Simeon E. Baldwin,1905,245644,http://www.gutenberg.org/ebooks/8691
+train,15,56198,The Abandoned Country by Luis Senarens,1904,73080,http://www.gutenberg.org/ebooks/56198
+train,16,56694,Five Little Bush Girls by E. Lee Ryan,1918,127865,http://www.gutenberg.org/ebooks/56694
+train,17,39968,Lancashire Humour by Thomas Newbigging,1901,64832,http://www.gutenberg.org/ebooks/39968
+train,18,39578,The Broncho Rider Boys on the Wyoming Trail by Frank Fowler,1914,113480,http://www.gutenberg.org/ebooks/39578
+train,19,3667,Wolfville Days by Alfred Henry Lewis,1902,184038,http://www.gutenberg.org/ebooks/3667
+train,20,5398,A Traveller in War-Time by Winston Churchill,1918,44175,http://www.gutenberg.org/ebooks/5398
+train,21,37173,In a Glass Darkly v. 2/3 by Joseph Sheridan Le Fanu,1872,79568,http://www.gutenberg.org/ebooks/37173
+train,22,52866,Eclectic Magazine of Foreign Literature Science and Art by Various,1885,254601,http://www.gutenberg.org/ebooks/52866
+train,23,40511,Commander Lawless V.C. by Rolf Bennett,1916,76991,http://www.gutenberg.org/ebooks/40511
+train,24,39145,The Devourers by Annie Vivanti Chartres,1910,189038,http://www.gutenberg.org/ebooks/39145
+train,25,38579,Recitations for the Social Circle by James Clarence Harvey,1896,161481,http://www.gutenberg.org/ebooks/38579
+train,26,24588,The Natural History of Chocolate by D. de Quelus,1730,46386,http://www.gutenberg.org/ebooks/24588
+train,27,51242,Electricity in Locomotion by Adam Gowens Whyte,1911,68503,http://www.gutenberg.org/ebooks/51242
+train,28,41564,Mabel Vol. I (of 3) by Emma Warburton,1854,112163,http://www.gutenberg.org/ebooks/41564
+train,29,1605,The Crock of Gold by James Stephens,1912,103181,http://www.gutenberg.org/ebooks/1605
+train,30,38076,Our Philadelphia by Elizabeth Robins Pennell,1914,214075,http://www.gutenberg.org/ebooks/38076
+train,31,16979,The Discipline of War by John Hasloch Potter,1915,43370,http://www.gutenberg.org/ebooks/16979
+train,32,29792,Buffalo Bill's Spy Trailer by Colonel Prentiss Ingraham,1908,111969,http://www.gutenberg.org/ebooks/29792
+train,33,34883,Barrington by Charles James Lever,1907,138455,http://www.gutenberg.org/ebooks/34883
+train,34,33324,K. K. K. Sketches Humorous and Didactic by James Melville Beard,1877,107146,http://www.gutenberg.org/ebooks/33324
+train,35,3722,A Daughter Of The Land by Gene Stratton-Porter,1918,234340,http://www.gutenberg.org/ebooks/3722
+train,36,57417,The Courtship of Miles Standish by Henry Wadsworth Longfellow,1905,49013,http://www.gutenberg.org/ebooks/57417
+train,37,33300,Mary by Bjornstjerne Bjornson,1909,92084,http://www.gutenberg.org/ebooks/33300
+train,38,6191,Northern Lights Complete by Gilbert Parker,1909,212739,http://www.gutenberg.org/ebooks/6191
+train,39,2830,Reginald by Saki,1911,29478,http://www.gutenberg.org/ebooks/2830
+train,40,3424,For the Term of His Natural Life by Marcus Clarke,1846,380171,http://www.gutenberg.org/ebooks/3424
+train,41,17864,Memories of Childhood's Slavery Days by Annie L. Burton,1909,35138,http://www.gutenberg.org/ebooks/17864
+train,42,43314,Adventures on the Roof of the World by Mrs. Aubrey Le Blond,1904,166356,http://www.gutenberg.org/ebooks/43314
+train,43,46709,Memoirs of Joseph Grimaldi by Joseph Grimaldi,1838,271463,http://www.gutenberg.org/ebooks/46709
+train,44,30941,German Classics of the Nineteenth and Twentieth Centuries by Various,1914,362613,http://www.gutenberg.org/ebooks/30941
+train,45,42296,The Duchess of Trajetto by Anne Manning,1863,99441,http://www.gutenberg.org/ebooks/42296
+train,46,989,A Theological-Political Treatise Part 1 by Benedict of Spinoza,1670,66922,http://www.gutenberg.org/ebooks/989
+train,47,2198,Stories from Pentamerone by Giambattista Basile,1894,140634,http://www.gutenberg.org/ebooks/2198
+train,48,31761,Wilson's Tales of the Borders and of Scotland,1884,195820,http://www.gutenberg.org/ebooks/31761
+train,49,9162,Becket and other plays by Alfred Lord Tennyson,1892,162825,http://www.gutenberg.org/ebooks/9162
+train,50,27111,First History of New Brunswick by Peter Fisher,1825,135125,http://www.gutenberg.org/ebooks/27111
+train,51,51314,In Bad Company and other stories by Rolf Boldrewood,1903,429273,http://www.gutenberg.org/ebooks/51314
+train,52,8374,Alton Locke Tailor And Poet by Charles Kingsley,1881,384436,http://www.gutenberg.org/ebooks/8374
+train,53,37492,The Chalice Of Courage by Cyrus Townsend Brady,1912,151352,http://www.gutenberg.org/ebooks/37492
+train,54,36977,The Village of Youth by Bessie Hatton,1895,55858,http://www.gutenberg.org/ebooks/36977
+train,55,210,An International Episode by Henry James,1878,55961,http://www.gutenberg.org/ebooks/210
+train,56,35061,Two Years on Trek by Louis Eug? du Moulin,1897,229322,http://www.gutenberg.org/ebooks/35061
+train,57,5249,Travels in England in 1782 by Charles P. Moritz,1886,106785,http://www.gutenberg.org/ebooks/5249
+train,58,49410,The Works of Garcilaso de la Vega by Garcilaso de la Vega,1823,228761,http://www.gutenberg.org/ebooks/49410
+train,59,8198,The Fourth Watch by H. A. Cody,1911,141417,http://www.gutenberg.org/ebooks/8198
+train,60,41593,Unexplored Spain by Abel Chapman and Walter J. Buck,1907,372345,http://www.gutenberg.org/ebooks/41593
+train,61,31563,Walladmor: by Thomas De Quincey,1825,90078,http://www.gutenberg.org/ebooks/31563
+train,62,53358,War to the Knife by Rolf Boldrewood,1899,257950,http://www.gutenberg.org/ebooks/53358
+train,63,1168,The Pool in the Desert by Sara Jeanette Duncan,1903,136942,http://www.gutenberg.org/ebooks/1168
+train,64,17464,Great Singers First Series by George T. Ferris,1879,115068,http://www.gutenberg.org/ebooks/17464
+train,65,56656,Medical Jurisprudence as it Relates to Insanity,1817,38309,http://www.gutenberg.org/ebooks/56656
+train,66,45407,The Pansy Magazine May 1886 by Various,1886,81543,http://www.gutenberg.org/ebooks/45407
+train,67,8934,The Forest Lovers by Maurice Hewlett,1898,189480,http://www.gutenberg.org/ebooks/8934
+train,68,44413,The Sea Rovers by Rufus Rockwell Wilson,1906,100294,http://www.gutenberg.org/ebooks/44413
+train,69,34121,Calavar by Robert Montgomery Bird,1854,406469,http://www.gutenberg.org/ebooks/34121
+train,70,26770,Notes and Queries Index of Vol. 3 Jan-Jun 1851 by Various,1851,69252,http://www.gutenberg.org/ebooks/26770
+train,71,44730,Memorabilia Mathematica by Robert Edouard Moritz,1914,459066,http://www.gutenberg.org/ebooks/44730
+train,72,3848,Memoirs of Madame La Marquise De Montespan Vol. 2,1899,34811,http://www.gutenberg.org/ebooks/3848
+train,73,50970,An Account of the Escape of Six Federal Soldiers from Prison,1887,107798,http://www.gutenberg.org/ebooks/50970
+train,74,46158,Tea and Tea Drinking by Arthur Reade,1884,75091,http://www.gutenberg.org/ebooks/46158
+train,75,24597,Games For All Occasions by Mary E. Blain,1909,89714,http://www.gutenberg.org/ebooks/24597
+train,76,40414,Sophy of Kravonia by Anthony Hope,1906,189416,http://www.gutenberg.org/ebooks/40414
+train,77,28642,Joe Strong on the Trapeze by Vance Barnum,1916,92613,http://www.gutenberg.org/ebooks/28642
+train,78,6380,Cornelli by Johanna Spyri,1892,89100,http://www.gutenberg.org/ebooks/6380
+train,79,56771,Harper's Young People April 18 1882 by Various,1882,35149,http://www.gutenberg.org/ebooks/56771
+train,80,56439,Old Clinkers by Harvey J. O'Higgins,1909,82836,http://www.gutenberg.org/ebooks/56439
+train,81,36590,The English Stage by Augustin Filon,1897,182447,http://www.gutenberg.org/ebooks/36590
+train,82,29972,The Fathers of Confederation by A. H. U. Colquhoun,1916,101206,http://www.gutenberg.org/ebooks/29972
+train,83,43027,Getting Gold by J. C. F. Johnson,1904,261513,http://www.gutenberg.org/ebooks/43027
+train,84,33679,Seeds of Michigan Weeds by William James Beal,1910,64645,http://www.gutenberg.org/ebooks/33679
+train,85,443,The Love Affairs of a Bibliomaniac by Eugene Field,1896,80903,http://www.gutenberg.org/ebooks/443
+train,86,6668,Annette The Metis Spy by Joseph Edmund Collins,1886,93064,http://www.gutenberg.org/ebooks/6668
+train,87,33970,The Raid of The Guerilla and Other Stories,1912,134103,http://www.gutenberg.org/ebooks/33970
+train,88,55285,Lives of Famous London Beggars by John Thomas Smith,1897,39183,http://www.gutenberg.org/ebooks/55285
+train,89,48475,On The Stage-And Off by Jerome K. Jerome,1891,79195,http://www.gutenberg.org/ebooks/48475
+train,90,31314,The Trumpeter of S?ingen by Joseph Victor von Scheffel,1877,144272,http://www.gutenberg.org/ebooks/31314
+train,91,34028,Races and Immigration in America by John R. Commons,1907,161919,http://www.gutenberg.org/ebooks/34028
+train,92,4423,Rhoda Fleming Vol. 3 by George Meredith,1865,75179,http://www.gutenberg.org/ebooks/4423
+train,93,3806,A Modern Cinderella by Louisa May Alcott,1860,78147,http://www.gutenberg.org/ebooks/3806
+train,94,43743,Munster Village by Mary Hamilton,1778,129800,http://www.gutenberg.org/ebooks/43743
+train,95,46662,The Story of Chartres by Cecil Headlam,1902,240483,http://www.gutenberg.org/ebooks/46662
+train,96,27570,Buchanan's Journal of Man July 1887 V.1 No.6 ed. by J.R. Buchanan,1887,43901,http://www.gutenberg.org/ebooks/27570
+train,97,54845,Marie Grubbe by Jens Peter Jacobsen,1917,153496,http://www.gutenberg.org/ebooks/54845
+train,98,21304,Begumbagh by George Manville Fenn,1879,112945,http://www.gutenberg.org/ebooks/21304
+train,99,53144,Correspondence of the Family of Haddock 1657-1719 by Various,1690,69637,http://www.gutenberg.org/ebooks/53144
+train,100,26337,The Great Events by Famous Historians Volume 9 by Various,1905,345658,http://www.gutenberg.org/ebooks/26337
+train,101,12029,George Washington's Rules of Civility by Moncure D. Conway,1886,67274,http://www.gutenberg.org/ebooks/12029
+train,102,2974,Flight from London to Berlin by Jacques Casanova de Seingalt,1894,68496,http://www.gutenberg.org/ebooks/2974
+train,103,379,Worldly Ways and Byways by Eliot Gregory,1899,132425,http://www.gutenberg.org/ebooks/379
+train,104,42318,The Salem witchcraft The planchette mystery and Modern spiritualism,1886,122302,http://www.gutenberg.org/ebooks/42318
+train,105,34761,Dr. Adriaan by Louis Couperus,1918,173044,http://www.gutenberg.org/ebooks/34761
+train,106,44490,Northern Spain by Edgar T. A. Wigram,1906,172730,http://www.gutenberg.org/ebooks/44490
+train,107,7735,Paul Clifford Complete by Edward Bulwer-Lytton,1848,390549,http://www.gutenberg.org/ebooks/7735
+train,108,1835,The Case of The Pool of Blood in the Pastor's Study by Augusta Groner,1911,33628,http://www.gutenberg.org/ebooks/1835
+train,109,51165,The Regimental Records of the British Army by John S. Farmer,1901,199625,http://www.gutenberg.org/ebooks/51165
+train,110,55779,To Herat and Cabul by G. A. Henty,1901,255502,http://www.gutenberg.org/ebooks/55779
+train,111,34045,A Christmas Child by Mrs. Molesworth,1880,88910,http://www.gutenberg.org/ebooks/34045
+train,112,43093,Coaching with Anecdotes of the Road by William Pitt Lennox,1876,113621,http://www.gutenberg.org/ebooks/43093
+train,113,36000,The Boy Scouts Under Fire in Mexico by Lieut. Howard Payton,1914,120056,http://www.gutenberg.org/ebooks/36000
+train,114,42327,Peter of New Amsterdam by James Otis,1910,62000,http://www.gutenberg.org/ebooks/42327
+train,115,50475,The Young Ship-Builders of Elm Island by Elijah Kellogg,1872,128012,http://www.gutenberg.org/ebooks/50475
+train,116,3592,Essays Vol. 12 of 19 by Michel de Montaigne,1877,50354,http://www.gutenberg.org/ebooks/3592
+train,117,52501,The First Men in the Moon by H. G. Wells,1901,147433,http://www.gutenberg.org/ebooks/52501
+train,118,9314,The Calling of Dan Matthews by Harold Bell Wright,1909,168121,http://www.gutenberg.org/ebooks/9314
+train,119,39090,Travelers Five Along Life's Highway by Annie Fellows Johnston,1911,64236,http://www.gutenberg.org/ebooks/39090
+train,120,46820,Experiments and Observations Relative to the Influence,1793,57053,http://www.gutenberg.org/ebooks/46820
+train,121,35555,Kim by Rudyard Kipling,1901,224107,http://www.gutenberg.org/ebooks/35555
+train,122,35416,The Romance of Biography (Vol 2 of 2) by Anna Jameson,1837,147103,http://www.gutenberg.org/ebooks/35416
+train,123,2942,Two Penniless Princesses by Charlotte M. Yonge,1891,142334,http://www.gutenberg.org/ebooks/2942
+train,124,49840,The Present Method of Inoculating for the Small-Pox,1779,62230,http://www.gutenberg.org/ebooks/49840
+train,125,82,Ivanhoe by Walter Scott,1820,416548,http://www.gutenberg.org/ebooks/82
+train,126,52846,Old Friends at Cambridge and Elsewhere by J. Willis Clark,1900,197552,http://www.gutenberg.org/ebooks/52846
+train,127,36137,The Preface to the Aeneis of Virgil (1718) by Joseph Trapp,1720,64822,http://www.gutenberg.org/ebooks/36137
+train,128,39630,Recollections of Abraham Lincoln 1847-1865 by Ward Hill Lamon,1911,227969,http://www.gutenberg.org/ebooks/39630
+train,129,3588,Essays Vol. 8 of 19 by Michel de Montaigne,1877,37870,http://www.gutenberg.org/ebooks/3588
+train,130,40534,Talks about Flowers by M. D. Wellcome,1881,108764,http://www.gutenberg.org/ebooks/40534
+train,131,30222,The Strand Magazine Volume V Issue 27 March 1893 by Various,1893,102638,http://www.gutenberg.org/ebooks/30222
+train,132,33631,The Story of a Strange Career by Anonymous,1902,135257,http://www.gutenberg.org/ebooks/33631
+train,133,36251,The Corner House Girls on a Tour by Grace Brooks Hill,1917,113628,http://www.gutenberg.org/ebooks/36251
+train,134,55570,Postal Riders and Raiders by W. H. Gantz,1912,382035,http://www.gutenberg.org/ebooks/55570
+train,135,44680,Jungle and Stream by George Manville Fenn,1898,222563,http://www.gutenberg.org/ebooks/44680
+train,136,2493,Adventures of Paddy the Beaver by Thornton W.Burgess,1917,33710,http://www.gutenberg.org/ebooks/2493
+train,137,42811,Japanese Colour-Prints and Their Designers by Frederick Gookin,1913,37575,http://www.gutenberg.org/ebooks/42811
+train,138,34104,Four Phases of Love by Paul Heyse,1857,87468,http://www.gutenberg.org/ebooks/34104
+train,139,29713,The Balladists by John Geddie,1896,85770,http://www.gutenberg.org/ebooks/29713
+train,140,57392,Picket or Pettigrew by W. R. Bond,1888,64170,http://www.gutenberg.org/ebooks/57392
+train,141,55258,Tom Terror the Outlaw by James Jackson,1882,36782,http://www.gutenberg.org/ebooks/55258
+train,142,42737,The Cape Peninsula by Rn Juta,1910,63769,http://www.gutenberg.org/ebooks/42737
+train,143,45193,Harper's Young People March 22 1881 by Various,1881,39097,http://www.gutenberg.org/ebooks/45193
+train,144,52442,History of the Expedition Under the Command of Captains,1656,476958,http://www.gutenberg.org/ebooks/52442
+train,145,43107,The Wood-Pigeons and Mary by Mrs. Molesworth,1901,72719,http://www.gutenberg.org/ebooks/43107
+train,146,44116,A History of the Ninth Regiment Illinois Volunteer Infantry,1864,95902,http://www.gutenberg.org/ebooks/44116
+train,147,2831,A Bundle of Ballads by Various,1719,116832,http://www.gutenberg.org/ebooks/2831
+train,148,7886,Steam Steel and Electricity by James W. Steele,1895,112481,http://www.gutenberg.org/ebooks/7886
+train,149,48834,The Great Diamond Hoax by Asbury Harpending,1913,123616,http://www.gutenberg.org/ebooks/48834
+train,150,58074,Travels into Bokhara Volume 1 of 3 by Alexander Burnes,1834,185205,http://www.gutenberg.org/ebooks/58074
+train,151,41091,The Price of Power by William Le Queux,1913,175773,http://www.gutenberg.org/ebooks/41091
+train,152,4039,Volpone by Ben Jonson,1606,157940,http://www.gutenberg.org/ebooks/4039
+train,153,56787,7 to 12 by Anna Katharine Green,1887,45293,http://www.gutenberg.org/ebooks/56787
+train,154,44151,Perkins of Portland by Ellis Parker Butler,1906,50382,http://www.gutenberg.org/ebooks/44151
+train,155,10267,The Outdoor Chums by Captain Quincy Allen,1911,85531,http://www.gutenberg.org/ebooks/10267
+train,156,1076,The Wallet of Kai Lung by Ernest Bramah,1900,167875,http://www.gutenberg.org/ebooks/1076
+train,157,50611,The Pillar of Fire by Joseph Holt Ingraham,1881,345313,http://www.gutenberg.org/ebooks/50611
+train,158,41290,Arbuthnotiana: The Story of the St. Alb-ns Ghost (1712),1712,46325,http://www.gutenberg.org/ebooks/41290
+train,159,29266,Thurston of Orchard Valley by Harold Bindloss,1910,202820,http://www.gutenberg.org/ebooks/29266
+train,160,45686,Blackwood's Edinburgh Magazine Vol. 68 No 422 December 1850,1850,224273,http://www.gutenberg.org/ebooks/45686
+train,161,30455,Essays in English Literature 1780-1860 by George Saintsbury,1890,254259,http://www.gutenberg.org/ebooks/30455
+train,162,2665,The Professor at the Breakfast Table by Oliver Wendell Holmes Sr.,1884,194679,http://www.gutenberg.org/ebooks/2665
+train,163,58206,From Ocean to Ocean by Jerome J. Murif,1897,106337,http://www.gutenberg.org/ebooks/58206
+train,164,1240,The Playboy of the Western World by J. M. Synge,1907,46446,http://www.gutenberg.org/ebooks/1240
+train,165,4088,Sir Walter Scott and the Border Minstrelsy by Andrew Lang,1910,103062,http://www.gutenberg.org/ebooks/4088
+train,166,5163,Guy Garrick by Arthur B. Reeve,1914,131461,http://www.gutenberg.org/ebooks/5163
+train,167,57153,Enchanted India by Prince Bojidar Karageorgevitch,1899,128262,http://www.gutenberg.org/ebooks/57153
+train,168,52586,Clash of Arms by John Bloundelle-Burton,1905,185519,http://www.gutenberg.org/ebooks/52586
+train,169,9848,A Select Collection of Old English Plays Vol. 6 by Robert Dodsley,1744,265557,http://www.gutenberg.org/ebooks/9848
+train,170,50705,The de Bercy Affair by Gordon Holmes,1910,161279,http://www.gutenberg.org/ebooks/50705
+train,171,4404,The Shaving of Shagpat Vol. 4 by George Meredith,1856,59034,http://www.gutenberg.org/ebooks/4404
+train,172,52551,The Art of Preserving All Kinds of Animal and Vegetable Substances,1811,57324,http://www.gutenberg.org/ebooks/52551
+train,173,37396,The Strange Story Book by Mrs. Andrew Lang,1913,196483,http://www.gutenberg.org/ebooks/37396
+train,174,41961,The Old Showmen and the Old London Fairs by Thomas Frost,1875,193669,http://www.gutenberg.org/ebooks/41961
+train,175,6563,The Blunderer by Molire,1655,52723,http://www.gutenberg.org/ebooks/6563
+train,176,33818,Pictures of German Life in the XVIIIth and XIXth Centuries,1863,223495,http://www.gutenberg.org/ebooks/33818
+train,177,39944,Caper-Sauce by Fanny Fern,1872,157341,http://www.gutenberg.org/ebooks/39944
+train,178,45503,Roster and Statistical Record of Company D of the Eleventh,1890,126101,http://www.gutenberg.org/ebooks/45503
+train,179,1049,Vanished Arizona by Martha Summerhayes,1908,141212,http://www.gutenberg.org/ebooks/1049
+train,180,43446,White Heather (Volume III of 3) by William Black,1885,120159,http://www.gutenberg.org/ebooks/43446
+train,181,35990,The Story of Lewis Carroll by Isa Bowman,1899,39864,http://www.gutenberg.org/ebooks/35990
+train,182,50364,The Roman Wall by Rev. John Collingwood Bruce,1851,328683,http://www.gutenberg.org/ebooks/50364
+train,183,48317,Blackwood's Edinburgh Magazine Volume 67,1850,202755,http://www.gutenberg.org/ebooks/48317
+train,184,41220,Military Career of Napoleon the Great by Montgomery B. Gibbs,1895,338138,http://www.gutenberg.org/ebooks/41220
+train,185,29456,The Comic Latin Grammar by Percival Leigh,1840,87745,http://www.gutenberg.org/ebooks/29456
+train,186,36,The War of the Worlds by H. G. Wells,1898,120212,http://www.gutenberg.org/ebooks/36
+train,187,41152,Historic Highways of America (Vol. 4) by Arthur Butler Hulbert,1903,81237,http://www.gutenberg.org/ebooks/41152
+train,188,7254,Equinoctial Regions of America Volume 3 by Alexander von Humboldt,1908,428488,http://www.gutenberg.org/ebooks/7254
+train,189,11103,The Atlantic Monthly Vol. 6 No. 37 November 1860 by Various,1860,182991,http://www.gutenberg.org/ebooks/11103
+train,190,3698,The Task and Other Poems by William Cowper,1785,98415,http://www.gutenberg.org/ebooks/3698
+train,191,27115,The Cattle-Baron's Daughter by Harold Bindloss,1906,203236,http://www.gutenberg.org/ebooks/27115
+train,192,46,A Christmas Carol A Ghost Story of Christmas by Charles Dickens,1843,58394,http://www.gutenberg.org/ebooks/46
+train,193,34994,Morning and Evening Prayers for All Days of the Week by John Habermann,1918,67728,http://www.gutenberg.org/ebooks/34994
+train,194,52882,The poems of Heine; Complete by Heinrich Heine,1826,498884,http://www.gutenberg.org/ebooks/52882
+train,195,45339,The Practical Ostrich Feather Dyer by Alexander Paul,1888,103159,http://www.gutenberg.org/ebooks/45339
+train,196,50091,Silas Strong Emperor of the Woods by Irving Bacheller,1906,127305,http://www.gutenberg.org/ebooks/50091
+train,197,9079,The Man Shakespeare and His Tragic Life Story by Frank Harris,1909,251991,http://www.gutenberg.org/ebooks/9079
+train,198,36969,The Women of the Confederacy by J. L. Underwood,1906,228934,http://www.gutenberg.org/ebooks/36969
+train,199,34166,Capricious Caroline by E. Maria Albanesi,1905,171259,http://www.gutenberg.org/ebooks/34166
+train,200,25838,Fair Margaret by Francis Marion Crawford,1906,194992,http://www.gutenberg.org/ebooks/25838
+train,201,42941,Rambles on the Riviera by Francis Miltoun,1906,203190,http://www.gutenberg.org/ebooks/42941
+train,202,34740,Wayside and Woodland Trees by Edward Step,1903,114611,http://www.gutenberg.org/ebooks/34740
+train,203,37119,Sea-Weeds Shells and Fossils by Peter Gray and B. B. Woodward,1886,87343,http://www.gutenberg.org/ebooks/37119
+train,204,53130,A Guide-Book of Florida and the South for Tourists,1869,84198,http://www.gutenberg.org/ebooks/53130
+train,205,7971,The Fugitive by Rabindranath Tagore,1916,41425,http://www.gutenberg.org/ebooks/7971
+train,206,54464,John Herring Vol. 2 of 3 by Sabine Baring-Gould,1883,133553,http://www.gutenberg.org/ebooks/54464
+train,207,4210,Our War with Spain for Cuba's Freedom by Trumbull White,1898,432598,http://www.gutenberg.org/ebooks/4210
+train,208,54226,Servetus and Calvin by Robert Willis,1877,379671,http://www.gutenberg.org/ebooks/54226
+train,209,33564,John Bull Junior by Max O'Rell,1888,84673,http://www.gutenberg.org/ebooks/33564
+train,210,33794,Pictures of German Life in the XVth XVIth and XVIIth,1862,217751,http://www.gutenberg.org/ebooks/33794
+train,211,5986,Clara Hopgood by Mark Rutherford,1907,103913,http://www.gutenberg.org/ebooks/5986
+train,212,448,The Psychology of Revolution by Gustave le Bon,1913,198701,http://www.gutenberg.org/ebooks/448
+train,213,54291,Conscience and Sin by S. Baring-Gould,1890,68683,http://www.gutenberg.org/ebooks/54291
+train,214,8675,Welsh Fairy-Tales And Other Stories by Anonymous,1802,36141,http://www.gutenberg.org/ebooks/8675
+train,215,54136,Ocean Steamships by F. E. Chadwick John H. Gould,1891,231668,http://www.gutenberg.org/ebooks/54136
+train,216,56721,On Mr. Spencer's Data of Ethics by Malcolm Guthrie,1884,81746,http://www.gutenberg.org/ebooks/56721
+train,217,56762,Wild Life in New Zealand. Part 1 Mammalia by George M. Thomson,1906,91476,http://www.gutenberg.org/ebooks/56762
+train,218,6664,The Story of a Child by Pierre Loti,1901,108130,http://www.gutenberg.org/ebooks/6664
+train,219,23634,Italian Popular Tales by Thomas Frederick Crane,1885,341530,http://www.gutenberg.org/ebooks/23634
+train,220,38752,Story of a Doctor's Telephone--Told by His Wife by Ellen M. Firebaugh,1912,102865,http://www.gutenberg.org/ebooks/38752
+train,221,54862,Humphry Davy Poet and Philosopher by Thomas Edward Thorpe,1896,189409,http://www.gutenberg.org/ebooks/54862
+train,222,32596,The Revolt of the Angels by Anatole France,1914,160970,http://www.gutenberg.org/ebooks/32596
+train,223,45181,Heraldry for Craftsmen & Designers by William Henry St. John Hope,1913,163526,http://www.gutenberg.org/ebooks/45181
+train,224,16094,For Woman's Love by Mrs. E. D. E. N. Southworth,1890,282664,http://www.gutenberg.org/ebooks/16094
+train,225,33155,Medicina Flagellata by Anonymous,1721,70355,http://www.gutenberg.org/ebooks/33155
+train,226,38462,Narrative of the Circumnavigation of the Globe by the Austrian,1862,396310,http://www.gutenberg.org/ebooks/38462
+train,227,52240,The Inner Flame by Clara Louise Burnham,1912,194164,http://www.gutenberg.org/ebooks/52240
+train,228,30357,Select Poems of Thomas Gray by Thomas Gray,1883,106938,http://www.gutenberg.org/ebooks/30357
+train,229,40710,A Summer's Outing by Carter H. Harrison,1891,138465,http://www.gutenberg.org/ebooks/40710
+train,230,28524,Nobody by Susan Warner,1882,315774,http://www.gutenberg.org/ebooks/28524
+train,231,27718,Parables from Flowers by Gertrude P. Dyer,1890,45083,http://www.gutenberg.org/ebooks/27718
+train,232,40522,Yorkshire Family Romance by Frederick Ross,1891,111136,http://www.gutenberg.org/ebooks/40522
+train,233,40198,Practical Lithography by Alfred Seymour,1903,69122,http://www.gutenberg.org/ebooks/40198
+train,234,9983,Wylder's Hand by J. Sheridan Le Fanu,1864,362395,http://www.gutenberg.org/ebooks/9983
+train,235,54951,The History of the Lives and Bloody Exploits of the Most Noted,1836,190737,http://www.gutenberg.org/ebooks/54951
+train,236,57764,Crimes of Preachers by M. E. Billings,1914,370552,http://www.gutenberg.org/ebooks/57764
+train,237,35360,Joseph Smith the Prophet-Teacher by B. H. Roberts,1908,35675,http://www.gutenberg.org/ebooks/35360
+train,238,35539,Is The Bible Worth Reading And Other Essays by Lemuel K. Washburn,1911,105132,http://www.gutenberg.org/ebooks/35539
+train,239,39749,Principles of Decorative Design by Christopher Dresser,1873,156751,http://www.gutenberg.org/ebooks/39749
+train,240,6881,Notebook of an English Opium-Eater by Thomas de Quincey,1854,180492,http://www.gutenberg.org/ebooks/6881
+train,241,47505,Louis Pasteur by Ren Vallery-Radot,1886,175559,http://www.gutenberg.org/ebooks/47505
+train,242,1279,Poems and Songs of Robert Burns by Robert Burns,1905,412961,http://www.gutenberg.org/ebooks/1279
+train,243,42019,Motor Boat Boys' River Chase by Louis Arundel,1914,96195,http://www.gutenberg.org/ebooks/42019
+train,244,31837,Little Wolf by M. A. Cornelius,1872,150602,http://www.gutenberg.org/ebooks/31837
+train,245,45806,Faust by J. Barbier M. Carr and Charles Gounod,1859,83062,http://www.gutenberg.org/ebooks/45806
+train,246,7077,We Can't Have Everything by Rupert Hughes,1917,371868,http://www.gutenberg.org/ebooks/7077
+train,247,119,A Tramp Abroad by Mark Twain,1880,322353,http://www.gutenberg.org/ebooks/119
+train,248,24992,Punch or the London Charivari Vol. 147 July 22 1914 by Various,1914,35452,http://www.gutenberg.org/ebooks/24992
+train,249,55631,History of Chemistry Volume 2 of 2 by Edward Thorpe,1910,124367,http://www.gutenberg.org/ebooks/55631
+train,250,52944,Prisons & Prisoners by Constance Lytton,1914,201031,http://www.gutenberg.org/ebooks/52944
+train,251,48691,Forty Years at El Paso by William Wallace Mills,1901,100939,http://www.gutenberg.org/ebooks/48691
+train,252,10675,Pebbles on the Shore by Alpha of the Plough,1916,115726,http://www.gutenberg.org/ebooks/10675
+train,253,38781,A Russian Gentleman by Sergei Timofeevich Aksakov,1900,167241,http://www.gutenberg.org/ebooks/38781
+train,254,36869,The Real Man by Francis Lynde,1915,179980,http://www.gutenberg.org/ebooks/36869
+train,255,10734,A Collection of Old English Plays Vol. 3 by Various,1889,222366,http://www.gutenberg.org/ebooks/10734
+train,256,10360,Kitty's Class Day And Other Stories by Louisa M. Alcott,1882,149899,http://www.gutenberg.org/ebooks/10360
+train,257,5839,Sketches New and Old Part 4 by Mark Twain,1882,31573,http://www.gutenberg.org/ebooks/5839
+train,258,48016,An Elementary Text-book of the Microscope by John William Griffith,1864,164790,http://www.gutenberg.org/ebooks/48016
+train,259,46850,The Motor Boys on the Wing by Clarence Young,1912,98156,http://www.gutenberg.org/ebooks/46850
+train,260,40514,Minority Report of the Committee on Railways in Relation to,1873,36013,http://www.gutenberg.org/ebooks/40514
+train,261,49918,The Land of Promise by W. Somerset Maugham,1917,72101,http://www.gutenberg.org/ebooks/49918
+train,262,43252,Tessa Our Little Italian Cousin by Mary Hazelton Wade,1908,46800,http://www.gutenberg.org/ebooks/43252
+train,263,46685,A Ride on Horseback to Florence Through France and Switzerland,1842,178879,http://www.gutenberg.org/ebooks/46685
+train,264,3908,The Confessions of Jean Jacques Rousseau Vol. 8,1903,46076,http://www.gutenberg.org/ebooks/3908
+train,265,45138,Bubbles from the Brunnens of Nassau by Francis Bond Head,1834,177079,http://www.gutenberg.org/ebooks/45138
+train,266,35628,A Philosophical Dictionary Volume 8 (of 10),1901,165300,http://www.gutenberg.org/ebooks/35628
+train,267,5399,An Essay On The American Contribution And The Democratic Idea,1918,38052,http://www.gutenberg.org/ebooks/5399
+train,268,55564,Lustra of Ezra Pound by Ezra Pound,1916,42809,http://www.gutenberg.org/ebooks/55564
+train,269,31416,The Immortal Moment by May Sinclair,1908,92473,http://www.gutenberg.org/ebooks/31416
+train,270,52292,Report of the Committee of Fifteen by W. T. Harris,1895,106000,http://www.gutenberg.org/ebooks/52292
+train,271,43580,Horses Past and Present by Walter Gilbey,1900,46437,http://www.gutenberg.org/ebooks/43580
+train,272,36817,Rome by Mildred Anna Rosalie Tuker and Hope Malleson,1905,188181,http://www.gutenberg.org/ebooks/36817
+train,273,57695,The Savage South Seas by Ernest Way Elkington,1907,121054,http://www.gutenberg.org/ebooks/57695
+train,274,27086,The Dodge Club by James De Mille,1872,207785,http://www.gutenberg.org/ebooks/27086
+train,275,55703,In Our Convent Days by Agnes Repplier,1905,79710,http://www.gutenberg.org/ebooks/55703
+train,276,46798,The Pioneer Boys of the Yellowstone by Harrison Adams,1915,139778,http://www.gutenberg.org/ebooks/46798
+train,277,30490,The Fifth of November by Charles S. Bentley and F. Kimball Scribner,1898,133133,http://www.gutenberg.org/ebooks/30490
+train,278,4511,The Life of the Bee by Maurice Maeterlinck,1901,123503,http://www.gutenberg.org/ebooks/4511
+train,279,50087,The Turning of Griggsby by Irving Bacheller,1913,47054,http://www.gutenberg.org/ebooks/50087
+train,280,9975,Paris War Days by Charles Inman Barnard,1914,95502,http://www.gutenberg.org/ebooks/9975
+train,281,47119,Fragments of Earth Lore by James Geikie,1893,352822,http://www.gutenberg.org/ebooks/47119
+train,282,53300,Nature's Teachings by J. G. Wood,1877,397244,http://www.gutenberg.org/ebooks/53300
+train,283,46309,A Journal of the Reign of Queen Victoria from 1837 to 1852,1885,360298,http://www.gutenberg.org/ebooks/46309
+train,284,45492,Bats in the Wall by P. T. Raymond,1892,108258,http://www.gutenberg.org/ebooks/45492
+train,285,39631,The Runaways by Nat Gould,1903,99901,http://www.gutenberg.org/ebooks/39631
+train,286,30608,Christology of the Old Testament: And a Commentary on the,1861,470853,http://www.gutenberg.org/ebooks/30608
+train,287,42469,Convenient Houses by Louis Henry Gibson,1889,191393,http://www.gutenberg.org/ebooks/42469
+train,288,39744,Arne: Early Tales and Sketches by Bjornstjerne Bjornson,1882,111460,http://www.gutenberg.org/ebooks/39744
+train,289,57863,The Praise of Shakespeare by Various,1849,202619,http://www.gutenberg.org/ebooks/57863
+train,290,56358,The Alps by Arnold Henry Moore Lunn,1914,133659,http://www.gutenberg.org/ebooks/56358
+train,291,7005,The Antiquary Complete Illustrated by Sir Walter Scott,1816,385503,http://www.gutenberg.org/ebooks/7005
+train,292,37311,John Woolman's Journal by John Woolman,1774,189102,http://www.gutenberg.org/ebooks/37311
+train,293,30022,Graham of Claverhouse by Ian Maclaren,1907,137973,http://www.gutenberg.org/ebooks/30022
+train,294,32811,Holiday House by Catherine Sinclair,1839,152208,http://www.gutenberg.org/ebooks/32811
+train,295,53242,The American Missionary Vol. 32 No. 7 July 1878 by Various,1878,81563,http://www.gutenberg.org/ebooks/53242
+train,296,10887,Babylonian and Assyrian Literature by Anonymous,1901,251071,http://www.gutenberg.org/ebooks/10887
+train,297,46984,The Gtakaml by rya Sra,1895,293733,http://www.gutenberg.org/ebooks/46984
+train,298,53824,Heart Songs by Jean Blewett,1897,109341,http://www.gutenberg.org/ebooks/53824
+train,299,25062,A Study of Recent Earthquakes by Charles Davison,1905,224118,http://www.gutenberg.org/ebooks/25062
+train,300,54915,The Bears of Blue River by Charles Major,1908,88993,http://www.gutenberg.org/ebooks/54915
+train,301,53963,Graham's Magazine Vol. XXXIV No. 6 June 1849 by Various,1849,136055,http://www.gutenberg.org/ebooks/53963
+train,302,32883,Fresh Light from the Ancient Monuments by Archibald Henry Sayce,1884,113233,http://www.gutenberg.org/ebooks/32883
+train,303,49577,Beleaguered in Pekin by Robert Coltman,1901,110247,http://www.gutenberg.org/ebooks/49577
+train,304,47705,A Sister of the Red Cross by Mrs. L. T. Meade,1901,157679,http://www.gutenberg.org/ebooks/47705
+train,305,34271,Is Polite Society Polite? by Julia Ward Howe,1895,92315,http://www.gutenberg.org/ebooks/34271
+train,306,9888,The Spread Eagle and Other Stories by Gouverneur Morris,1910,142700,http://www.gutenberg.org/ebooks/9888
+train,307,51723,Harper's Young People January 3 1882 by Various,1881,33553,http://www.gutenberg.org/ebooks/51723
+train,308,31946,Lippincott's Magazine of Popular Literature and Science,1877,171389,http://www.gutenberg.org/ebooks/31946
+train,309,40508,True Stories of Girl Heroines by Evelyn Everett-Green,1901,162963,http://www.gutenberg.org/ebooks/40508
+train,310,42951,A New Century of Inventions by James White,1822,234017,http://www.gutenberg.org/ebooks/42951
+train,311,5619,Essays on Mankind and Political Arithmetic by William Petty,1685,95251,http://www.gutenberg.org/ebooks/5619
+train,312,46815,William Oughtred by Florian Cajori,1916,82409,http://www.gutenberg.org/ebooks/46815
+train,313,57891,The History Teacher's Magazine Vol. 1 No. 5 January 1910 by Various,1910,78857,http://www.gutenberg.org/ebooks/57891
+train,314,33922,True Detective Stories by Cleveland Moffett,1897,76917,http://www.gutenberg.org/ebooks/33922
+train,315,4719,Wacousta: A Tale of the Pontiac Conspiracy Vol. 1 by John Richardson,1852,109039,http://www.gutenberg.org/ebooks/4719
+train,316,3323,The Ward of King Canute by Ottilie A. Liljencrantz,1903,175221,http://www.gutenberg.org/ebooks/3323
+train,317,38288,Our National Defense: by George Hebard Maxwell,1916,163879,http://www.gutenberg.org/ebooks/38288
+train,318,38526,Hertzian Wave Wireless Telegraphy by John Ambrose Fleming,1903,113552,http://www.gutenberg.org/ebooks/38526
+train,319,31243,Twentieth Century Inventions by George Sutherland,1901,191122,http://www.gutenberg.org/ebooks/31243
+train,320,7447,The Rising of the Court by Henry Lawson,1910,61140,http://www.gutenberg.org/ebooks/7447
+train,321,58702,The Cricket of Abel Hirst and Shrewsbury by Various,1903,131929,http://www.gutenberg.org/ebooks/58702
+train,322,3596,Essays Vol. 16 of 19 by Michel de Montaigne,1877,45383,http://www.gutenberg.org/ebooks/3596
+train,323,913,A Hero of Our Time by M. Y. Lermontov,1916,121505,http://www.gutenberg.org/ebooks/913
+train,324,29207,Cleo The Magnificent by Louis Zangwill,1899,162581,http://www.gutenberg.org/ebooks/29207
+train,325,42784,Notes and Queries Number 169 January 22 1853 by Various,1662,65642,http://www.gutenberg.org/ebooks/42784
+train,326,142,The $30000 Bequest and Other Stories by Mark Twain,1902,189536,http://www.gutenberg.org/ebooks/142
+train,327,33095,The Spanish Pioneers by Charles F. Lummis,1914,144495,http://www.gutenberg.org/ebooks/33095
+train,328,51864,Tales Traditions and Romance of Border and Revolutionary Times,1864,267443,http://www.gutenberg.org/ebooks/51864
+train,329,36090,From the Easy Chair series 3 by George William Curtis,1894,85179,http://www.gutenberg.org/ebooks/36090
+train,330,10511,A Rogue by Compulsion by Victor Bridges,1915,210904,http://www.gutenberg.org/ebooks/10511
+train,331,44091,Green Fire by Fiona Macleod,1896,102520,http://www.gutenberg.org/ebooks/44091
+train,332,36084,Cities of the Dawn by J. Ewing Ritchie,1897,130819,http://www.gutenberg.org/ebooks/36084
+train,333,25163,At Good Old Siwash by George Fitch,1911,156983,http://www.gutenberg.org/ebooks/25163
+train,334,46960,Beasts & Men by Jean de Bosschre,1918,87002,http://www.gutenberg.org/ebooks/46960
+train,335,32668,Black Diamonds by M??,1896,260437,http://www.gutenberg.org/ebooks/32668
+train,336,27126,'All's Well!' by John Oxenham,1916,42202,http://www.gutenberg.org/ebooks/27126
+train,337,1481,A Daughter of Eve by Honore de Balzac,1895,89522,http://www.gutenberg.org/ebooks/1481
+train,338,52589,The Influence of Sea Power upon the French Revolution and,1803,391954,http://www.gutenberg.org/ebooks/52589
+train,339,6846,My Lady of the North by Randall Parrish,1904,194568,http://www.gutenberg.org/ebooks/6846
+train,340,48283,Forest Rock and Stream by Nathaniel Parker Willis and Others,1885,61670,http://www.gutenberg.org/ebooks/48283
+train,341,10670,With Zola in England by Ernest Alfred Vizetelly,1899,92515,http://www.gutenberg.org/ebooks/10670
+train,342,36151,Franklin's Autobiography by Benjamin Franklin,1910,157956,http://www.gutenberg.org/ebooks/36151
+train,343,51595,Stirring Incidents In The Life of a British Soldier by Thomas Faughnan,1881,192120,http://www.gutenberg.org/ebooks/51595
+train,344,56935,First Love Volume 3 of 3 by Margracia Loudon,1830,132727,http://www.gutenberg.org/ebooks/56935
+train,345,35342,Romance of a Poor Young Man by Pierrepont Edwards and Lester Wallace,1859,58018,http://www.gutenberg.org/ebooks/35342
+train,346,37748,How to Collect a Doctor Bill by Frank P. Davis,1913,65207,http://www.gutenberg.org/ebooks/37748
+train,347,52913,An Anglo-American Alliance by Gregory Casparian,1906,54458,http://www.gutenberg.org/ebooks/52913
+train,348,24582,Field and Forest by Oliver Optic,1870,102692,http://www.gutenberg.org/ebooks/24582
+train,349,36078,Literary Byways by William Andrews,1898,121903,http://www.gutenberg.org/ebooks/36078
+train,350,44591,Knickerbocker or The New-York Monthly Magazine December 1843,1843,122461,http://www.gutenberg.org/ebooks/44591
+train,351,58635,Cavalry by Friedrich von Bernhardi,1914,149335,http://www.gutenberg.org/ebooks/58635
+train,352,48985,The English Flower Garden by Henry Arthur Bright,1881,48926,http://www.gutenberg.org/ebooks/48985
+train,353,3398,First Visit to New England and Others by William Dean Howells,1900,56631,http://www.gutenberg.org/ebooks/3398
+train,354,41043,The Old First Massachusetts Coast Artillery in War and Peace,1917,136863,http://www.gutenberg.org/ebooks/41043
+train,355,45523,Famous Authors (Men) by Edward Francis Harkins,1901,97225,http://www.gutenberg.org/ebooks/45523
+train,356,43287,Father Thrift and His Animal Friends by Joseph Charles Sindelar,1918,29086,http://www.gutenberg.org/ebooks/43287
+train,357,39079,Noble Deeds of American Women by Jesse Clement,1857,227057,http://www.gutenberg.org/ebooks/39079
+train,358,35359,Jimmie Moore of Bucktown by Melvin Earnest Trotter,1904,61478,http://www.gutenberg.org/ebooks/35359
+train,359,6908,The Air Ship Boys by H. L. Sayler,1909,107361,http://www.gutenberg.org/ebooks/6908
+train,360,25415,Charlie Scott by Unknown,1867,37168,http://www.gutenberg.org/ebooks/25415
+train,361,32981,Trevethlan: Volume 1 by William Davy Watson,1848,87650,http://www.gutenberg.org/ebooks/32981
+train,362,52060,The Sorceress Complete by Margaret Oliphant,1893,291391,http://www.gutenberg.org/ebooks/52060
+train,363,30160,Christ Christianity and the Bible by I. M. Haldeman,1912,77746,http://www.gutenberg.org/ebooks/30160
+train,364,5948,The Bobbsey Twins on a Houseboat by Laura Lee Hope,1915,80585,http://www.gutenberg.org/ebooks/5948
+train,365,31485,Blue Goose by Frank Lewis Nason,1903,131100,http://www.gutenberg.org/ebooks/31485
+train,366,57149,The Camp Fire Girls at Driftwood Heights by Margaret Love Sanderson,1918,115303,http://www.gutenberg.org/ebooks/57149
+train,367,8602,The Uninhabited House by Mrs. J. H. Riddell,1875,102527,http://www.gutenberg.org/ebooks/8602
+train,368,38969,Ralph the Train Dispatcher by Allen Chapman,1911,116689,http://www.gutenberg.org/ebooks/38969
+train,369,28180,Hanover; Or The Persecution of the Lowly by David Bryant Fulton,1901,104818,http://www.gutenberg.org/ebooks/28180
+train,370,9847,Bacon is Shake-Speare by Sir Edwin Durning-Lawrence,1656,132047,http://www.gutenberg.org/ebooks/9847
+train,371,47434,Infatuation by Lloyd Osbourne,1909,152154,http://www.gutenberg.org/ebooks/47434
+train,372,34383,John the Baptist: A Play by Hermann Sudermann,1909,68285,http://www.gutenberg.org/ebooks/34383
+train,373,17159,Women of Modern France by Hugo P. Thieme,1907,256182,http://www.gutenberg.org/ebooks/17159
+train,374,32393,Toby Tyler by James Otis,1909,94214,http://www.gutenberg.org/ebooks/32393
+train,375,9989,Bees in Amber by John Oxenham,1913,46587,http://www.gutenberg.org/ebooks/9989
+train,376,38200,Not Used,1901,148151,http://www.gutenberg.org/ebooks/38200
+train,377,56360,How The Nations Waged War by John McFarland Kennedy,1914,93401,http://www.gutenberg.org/ebooks/56360
+train,378,37167,Woodcraft by Alan Douglas,1913,92482,http://www.gutenberg.org/ebooks/37167
+train,379,54073,Frank Reade Jr.'s Submarine Boat by Luis Philip Senarens,1902,71916,http://www.gutenberg.org/ebooks/54073
+train,380,42109,The Dull Miss Archinard by Anne Douglas Sedgwick,1898,136920,http://www.gutenberg.org/ebooks/42109
+train,381,2578,Origins of Contemporary France Vol. 2 of 6 by Hippolyte A. Taine,1876,374633,http://www.gutenberg.org/ebooks/2578
+train,382,27944,The Home Medical Library Volume II (of VI) by Kenelm Winslow,1907,141650,http://www.gutenberg.org/ebooks/27944
+train,383,5421,The Metropolis by Upton Sinclair,1908,188811,http://www.gutenberg.org/ebooks/5421
+train,384,57577,Admiral's Light by Henry Milner Rideout,1907,73233,http://www.gutenberg.org/ebooks/57577
+train,385,46067,How To Ski and How Not To by Vivian Caulfeild,1914,119821,http://www.gutenberg.org/ebooks/46067
+train,386,26340,Of Natural and Supernatural Things by Basilius Valentinus,1671,64779,http://www.gutenberg.org/ebooks/26340
+train,387,44605,Man and His Migrations by R. G. (Robert Gordon) Latham,1851,170193,http://www.gutenberg.org/ebooks/44605
+train,388,175,The Phantom of the Opera by Gaston Leroux,1911,176654,http://www.gutenberg.org/ebooks/175
+train,389,13289,The Certainty of a Future Life in Mars by L. P. Gratacap,1903,115722,http://www.gutenberg.org/ebooks/13289
+train,390,2423,Anecdotes of the late Samuel Johnson LL.D. by Hesther Lynch Piozzi,1901,103990,http://www.gutenberg.org/ebooks/2423
+train,391,28244,The Gay Rebellion by Robert W. Chambers,1911,104343,http://www.gutenberg.org/ebooks/28244
+train,392,48393,Anecdotes of the Great War by Carleton Britton Case,1916,91623,http://www.gutenberg.org/ebooks/48393
+train,393,57917,The Boy's Hakluyt by Edwin M. Bacon,1909,265887,http://www.gutenberg.org/ebooks/57917
+train,394,51388,Redemption by Edward Hoare,1878,82262,http://www.gutenberg.org/ebooks/51388
+train,395,31594,The Song of Lancaster Kentucky by Eugenia Dunlap Potts,1876,55242,http://www.gutenberg.org/ebooks/31594
+train,396,47292,Rivers of Great Britain; Rivers of the South and West Coasts by Various,1897,343449,http://www.gutenberg.org/ebooks/47292
+train,397,39040,Manners and Rules of Good Society by Anonymous,1918,167542,http://www.gutenberg.org/ebooks/39040
+train,398,53088,Landseer's Dogs and Their Stories by Sarah Tytler,1877,90329,http://www.gutenberg.org/ebooks/53088
+train,399,46911,Wonders of the Yellowstone by James Richardson,1886,117858,http://www.gutenberg.org/ebooks/46911
+train,400,40062,Blackwood's Edinburgh Magazine--Volume 62 No. 386,1847,203821,http://www.gutenberg.org/ebooks/40062
+train,401,39960,The Works of Sir Thomas Browne (Volume 1 of 3) by Thomas Browne,1904,311055,http://www.gutenberg.org/ebooks/39960
+train,402,33286,From Bull Run to Appomattox by Luther W Hopkins,1908,91602,http://www.gutenberg.org/ebooks/33286
+train,403,38818,Miss Ellis's Mission by Mary P. Wells Smith,1886,118079,http://www.gutenberg.org/ebooks/38818
+train,404,36350,The American Missionary -- Volume 39 No. 10 October 1885 by Various,1885,59046,http://www.gutenberg.org/ebooks/36350
+train,405,49137,Cassell's Book of In-door Amusements Card Games,1881,312449,http://www.gutenberg.org/ebooks/49137
+train,406,9412,A Woman Tenderfoot by Grace Gallatin Seton-Thompson,1900,66678,http://www.gutenberg.org/ebooks/9412
+train,407,2909,The Eldest Son by John Galsworthy,1912,42313,http://www.gutenberg.org/ebooks/2909
+train,408,1807,The Lost House by Richard Harding Davis,1915,37280,http://www.gutenberg.org/ebooks/1807
+train,409,33643,In the Day of Adversity by John Bloundelle-Burton,1895,199714,http://www.gutenberg.org/ebooks/33643
+train,410,1157,Damaged Goods The Great Play Les Avaries of Eugene Brieux,1913,64994,http://www.gutenberg.org/ebooks/1157
+train,411,9750,Night and Morning Book I by Edward Bulwer Lytton,1845,86845,http://www.gutenberg.org/ebooks/9750
+train,412,54544,The Silent Battle by George Gibbs,1913,239974,http://www.gutenberg.org/ebooks/54544
+train,413,27963,History of Education by Levi Seeley,1904,260059,http://www.gutenberg.org/ebooks/27963
+train,414,5728,Stories by Foreign Authors: Italian by Various,1898,66245,http://www.gutenberg.org/ebooks/5728
+train,415,42535,The Tiger-Slayer by Gustave Aimard,1860,196406,http://www.gutenberg.org/ebooks/42535
+train,416,35859,Aunt Jane's Nieces on the Ranch by Edith van Dyne,1913,92254,http://www.gutenberg.org/ebooks/35859
+train,417,44264,The Eve of All-Hallows Vol. 3 of 3 by Matthew Weld Hartstonge,1825,81118,http://www.gutenberg.org/ebooks/44264
+train,418,33420,The Expositor's Bible: The Book of Exodus by G. A. Chadwick,1890,291132,http://www.gutenberg.org/ebooks/33420
+train,419,48162,The Pennycomequicks Vol. 2 of 3 by S. Baring-Gould,1889,101077,http://www.gutenberg.org/ebooks/48162
+train,420,29111,What the Blackbird said,1881,34235,http://www.gutenberg.org/ebooks/29111
+train,421,50122,The Glorious Return by Crona Temple,1689,57721,http://www.gutenberg.org/ebooks/50122
+train,422,3178,The Gilded Age Complete by Mark Twain and Charles Dudley Warner,1873,323129,http://www.gutenberg.org/ebooks/3178
+train,423,30982,An Introduction to Shakespeare by N. MacCraken,1913,157019,http://www.gutenberg.org/ebooks/30982
+train,424,25499,The Great White Queen by William Le Queux,1896,183661,http://www.gutenberg.org/ebooks/25499
+train,425,10961,Lawn Tennis for Ladies by Mrs. Lambert Chambers,1910,47601,http://www.gutenberg.org/ebooks/10961
+train,426,42204,Our Little Turkish Cousin by Mary Hazelton Wade,1908,38703,http://www.gutenberg.org/ebooks/42204
+train,427,37371,The Triumph of Music by Madison Julius Cawein,1888,52010,http://www.gutenberg.org/ebooks/37371
+train,428,8572,Cord and Creese by James de Mille,1869,333869,http://www.gutenberg.org/ebooks/8572
+train,429,42266,Antiquities of the Mesa Verde National Park: Cliff Palace,1909,89550,http://www.gutenberg.org/ebooks/42266
+train,430,6675,The Loss of the S. S. Titanic by Lawrence Beesley,1918,95092,http://www.gutenberg.org/ebooks/6675
+train,431,40907,A Dash .. .. .. For a Throne by Arthur W. Marchmont,1899,183731,http://www.gutenberg.org/ebooks/40907
+train,432,58050,The American Missionary Volume 36 No. 8 August 1882 by Various,1882,73360,http://www.gutenberg.org/ebooks/58050
+train,433,46522,The Alden Catalogue of Choice Books May 30 1889 by John B. Alden,1889,91465,http://www.gutenberg.org/ebooks/46522
+train,434,54938,The Philosophy of the Practical: Economic and Ethic by Benedetto Croce,1907,303847,http://www.gutenberg.org/ebooks/54938
+train,435,30074,Jessica the Heiress by Evelyn Raymond,1904,112746,http://www.gutenberg.org/ebooks/30074
+train,436,55303,Winona A Dakota Legend by Eli L. Huggins,1890,72372,http://www.gutenberg.org/ebooks/55303
+train,437,31511,History of Witchcraft in England from 1558 to 1718,1911,367489,http://www.gutenberg.org/ebooks/31511
+train,438,45794,A Select Collection of Old English Plays; Originally Published,1744,290661,http://www.gutenberg.org/ebooks/45794
+train,439,51038,Of Ghostes and Spirites Walking by Night by Lewes Laveterus,1596,185218,http://www.gutenberg.org/ebooks/51038
+train,440,19391,A Truthful Woman in Southern California by Kate Sanborn,1893,77185,http://www.gutenberg.org/ebooks/19391
+train,441,24901,The American Type of Isthmian Canal by John Fairfield Dryden,1915,44121,http://www.gutenberg.org/ebooks/24901
+train,442,55903,Critical Historical and Miscellaneous Essays Vol. 3 of 6,1860,322363,http://www.gutenberg.org/ebooks/55903
+train,443,29335,A Gold Hunter's Experience by Chalkley J. Hambleton,1898,33957,http://www.gutenberg.org/ebooks/29335
+train,444,43878,The Grim House by Mrs. Molesworth,1906,118015,http://www.gutenberg.org/ebooks/43878
+train,445,36998,Every Man for Himself by Norman Duncan,1908,143514,http://www.gutenberg.org/ebooks/36998
+train,446,2459,Trent's Trust and Other Stories by Bret Harte,1903,161798,http://www.gutenberg.org/ebooks/2459
+train,447,28017,Otherwise Phyllis by Meredith Nicholson,1913,268199,http://www.gutenberg.org/ebooks/28017
+train,448,4019,The Lure of the Labrador Wild by Dillon Wallace,1905,159511,http://www.gutenberg.org/ebooks/4019
+train,449,8590,Auld Licht Idyls by J. M. Barrie,1888,86568,http://www.gutenberg.org/ebooks/8590
+train,450,19630,Maha-bharata by Anonymous,1834,123370,http://www.gutenberg.org/ebooks/19630
+train,451,41574,A Man's Man by Ian Hay,1910,173844,http://www.gutenberg.org/ebooks/41574
+train,452,32840,One Of Them by Charles James Lever,1902,441352,http://www.gutenberg.org/ebooks/32840
+train,453,8996,Practical Suggestions for Mother and Housewife by Marion M. Miller,1910,93963,http://www.gutenberg.org/ebooks/8996
+train,454,45932,The Gasoline Motor by Harold Whiting Slauson,1913,66049,http://www.gutenberg.org/ebooks/45932
+train,455,4362,Memoirs of P. H. Sheridan Complete by General Philip Henry Sheridan,1888,441082,http://www.gutenberg.org/ebooks/4362
+train,456,7152,Cecilia Volume 3 of 3 by Frances (Fanny) Burney,1782,230925,http://www.gutenberg.org/ebooks/7152
+train,457,47438,Elementary Instruction in The Art of Illuminating and,1863,60789,http://www.gutenberg.org/ebooks/47438
+train,458,49128,Curiosities of Street Literature by Various,1871,462849,http://www.gutenberg.org/ebooks/49128
+train,459,718,Tono Bungay by H. G. Wells,1909,272417,http://www.gutenberg.org/ebooks/718
+train,460,42940,The Battleship Boys in Foreign Service by Frank Gee Patchin,1911,78452,http://www.gutenberg.org/ebooks/42940
+train,461,50434,The Story of Wellington by Harold F. B. Wheeler,1912,200527,http://www.gutenberg.org/ebooks/50434
+train,462,6205,When Valmond Came to Pontiac Complete by Gilbert Parker,1895,103393,http://www.gutenberg.org/ebooks/6205
+train,463,30228,Officer 666 by Barton W. Currie and Augustin McHugh,1912,148753,http://www.gutenberg.org/ebooks/30228
+train,464,4306,Veranilda by George Gissing,1904,236716,http://www.gutenberg.org/ebooks/4306
+train,465,2769,Cleopatra by H. Rider Haggard,1889,201594,http://www.gutenberg.org/ebooks/2769
+train,466,28663,The Ranger by Edward S. Ellis,1911,67598,http://www.gutenberg.org/ebooks/28663
+train,467,46243,Divine Authority by Orson Pratt,1848,29142,http://www.gutenberg.org/ebooks/46243
+train,468,4283,Brazilian Sketches by T. B. Ray,1912,65917,http://www.gutenberg.org/ebooks/4283
+train,469,40243,The Hittites by A. H. Sayce,1886,91184,http://www.gutenberg.org/ebooks/40243
+train,470,3308,The Bontoc Igorot by Albert Ernest Jenks,1905,240781,http://www.gutenberg.org/ebooks/3308
+train,471,5053,Creditors; Pariah by August Strindberg,1912,49463,http://www.gutenberg.org/ebooks/5053
+train,472,56145,Tribal Custom in Anglo-Saxon Law by Frederic Seebohm,1902,438556,http://www.gutenberg.org/ebooks/56145
+train,473,18824,Fairies and Folk of Ireland by William Henry Frost,1900,125054,http://www.gutenberg.org/ebooks/18824
+train,474,10359,Aunt Jane's Nieces at Millville by Edith Van Dyne,1908,102767,http://www.gutenberg.org/ebooks/10359
+train,475,2309,The Freelands by John Galsworthy,1915,196613,http://www.gutenberg.org/ebooks/2309
+train,476,46156,The Maid of Sker by Richard Doddridge Blackmore,1895,394541,http://www.gutenberg.org/ebooks/46156
+train,477,57877,A history of postal agitation from fifty years ago,1900,250140,http://www.gutenberg.org/ebooks/57877
+train,478,56536,A Life of Walt Whitman by Henry Bryan Binns,1905,437459,http://www.gutenberg.org/ebooks/56536
+train,479,48290,Old Wonder-Eyes by L. K. Lippincott and Grace Greenwood,1858,40985,http://www.gutenberg.org/ebooks/48290
+train,480,25088,Famous Sea Fights by John Richard Hale,1625,281416,http://www.gutenberg.org/ebooks/25088
+train,481,29080,Plain Words for Christ by Reginald G. Dutton,1880,92691,http://www.gutenberg.org/ebooks/29080
+train,482,56510,Slicko the Jumping Squirrel by Richard Barnum,1915,49393,http://www.gutenberg.org/ebooks/56510
+train,483,40331,A Rich Man's Relatives (Vol. 1 of 3) by Robert Cleland,1883,103512,http://www.gutenberg.org/ebooks/40331
+train,484,2360,The Riddle of the Sands by Erskine Childers,1902,225850,http://www.gutenberg.org/ebooks/2360
+train,485,25908,Washington Irving by Henry W. Boynton,1901,43112,http://www.gutenberg.org/ebooks/25908
+train,486,50137,Narrative of the Battle of Cowan's Ford February 1st 1781,1891,34225,http://www.gutenberg.org/ebooks/50137
+train,487,49150,Chambers's Edinburgh Journal No.308 by Various,1849,48015,http://www.gutenberg.org/ebooks/49150
+train,488,38710,Istar of Babylon by Margaret Horton Potter,1902,318916,http://www.gutenberg.org/ebooks/38710
+train,489,26952,Eric by Mrs. S. B. C. Samuels,1870,56674,http://www.gutenberg.org/ebooks/26952
+train,490,2642,Back Home by Eugene Wood,1905,115440,http://www.gutenberg.org/ebooks/2642
+train,491,48372,A Canadian Farm Mystery by Bessie Marchant,1917,174394,http://www.gutenberg.org/ebooks/48372
+train,492,52801,The Factors of Organic Evolution by Herbert Spencer,1886,63743,http://www.gutenberg.org/ebooks/52801
+train,493,3048,The Little Duke by Charlotte M. Yonge,1905,82564,http://www.gutenberg.org/ebooks/3048
+train,494,25989,A Beautiful Alien by Julia Magruder,1899,79128,http://www.gutenberg.org/ebooks/25989
+train,495,6786,The Piccolomini by Frederich Schiller,1902,72634,http://www.gutenberg.org/ebooks/6786
+train,496,31673,The Rose of Paradise by Howard Pyle,1887,71053,http://www.gutenberg.org/ebooks/31673
+train,497,31086,And they thought we wouldn't fight by Floyd Gibbons,1918,252899,http://www.gutenberg.org/ebooks/31086
+train,498,40800,An Imperial Marriage by Arthur W. Marchmont,1909,180006,http://www.gutenberg.org/ebooks/40800
+train,499,37962,Plays: Lady Frederick The Explorer A Man of Honor,1912,187466,http://www.gutenberg.org/ebooks/37962
+train,500,47221,Quintus Claudius Volume 1 of 2 by Ernst Eckstein,1882,225380,http://www.gutenberg.org/ebooks/47221
+train,501,3974,The Ink-Stain Vol. 3 by Rene Bazin,1910,47908,http://www.gutenberg.org/ebooks/3974
+train,502,749,Barlaam and Ioasaph by St. John of Damascus,1914,164463,http://www.gutenberg.org/ebooks/749
+train,503,8888,The Wept of Wish-Ton-Wish by James Fenimore Cooper,1829,297114,http://www.gutenberg.org/ebooks/8888
+train,504,13884,The History of Sir Charles Grandison Volume 4 (of 7) Samuel Richardson,1820,220627,http://www.gutenberg.org/ebooks/13884
+train,505,38309,A Texas Cow Boy by Chas. A. Siringo,1885,116544,http://www.gutenberg.org/ebooks/38309
+train,506,38617,The River Motor Boat Boys on the Mississippi by Harry Gordon,1913,98307,http://www.gutenberg.org/ebooks/38617
+train,507,36597,Three in Norway by James Arthur Lees and Walter J. Clutterbuck,1882,159395,http://www.gutenberg.org/ebooks/36597
+train,508,47599,Illustrations of Exotic Entomology Volume 1 by Dru Drury,1794,217347,http://www.gutenberg.org/ebooks/47599
+train,509,37758,Atlantic Classics by Various,1916,138224,http://www.gutenberg.org/ebooks/37758
+train,510,25571,The Little Manx Nation by Hall Caine,1891,67126,http://www.gutenberg.org/ebooks/25571
+train,511,32928,Haviland's Chum by Bertram Mitford,1903,117560,http://www.gutenberg.org/ebooks/32928
+val,0,1925,Droll Stories Vol. 1 by Honore de Balzac,1837,113206,http://www.gutenberg.org/ebooks/1925
+val,1,50355,Titan of Chasms by C. A. Higgins John Wesley Powll,1899,30987,http://www.gutenberg.org/ebooks/50355
+val,2,58093,Round the Sofa Vol. 2 by Elizabeth C. Gaskell,1859,150754,http://www.gutenberg.org/ebooks/58093
+val,3,35816,The Philippine Agricultural Review by Various,1915,66055,http://www.gutenberg.org/ebooks/35816
+val,4,49091,The Man of Galilee by Atticus G. Haygood,1889,68248,http://www.gutenberg.org/ebooks/49091
+val,5,11155,The Atlantic Monthly Vol. 7 No. 42 April 1861 by Various,1861,182122,http://www.gutenberg.org/ebooks/11155
+val,6,55658,The Horse In History by Basil Tozer,1908,179990,http://www.gutenberg.org/ebooks/55658
+val,7,38214,Letters of Lord Acton by Lord Acton,1898,227847,http://www.gutenberg.org/ebooks/38214
+val,8,42142,A Young Inventor's Pluck by Arthur M. Winfield,1901,85848,http://www.gutenberg.org/ebooks/42142
+val,9,53682,Gallipoli by John Masefield,1916,92240,http://www.gutenberg.org/ebooks/53682
+val,10,24360,The Life of Napoleon Bonaparte Vol. I by William Milligan Sloane,1910,321451,http://www.gutenberg.org/ebooks/24360
+val,11,43423,Old Mole by Gilbert Cannan,1914,174739,http://www.gutenberg.org/ebooks/43423
+val,12,5195,Cape Cod Stories by Joseph C. Lincoln,1907,111703,http://www.gutenberg.org/ebooks/5195
+val,13,48461,Husks by Marion Harland,1863,142957,http://www.gutenberg.org/ebooks/48461
+val,14,48677,A Year with the Birds by W. Warde Fowler,1891,127311,http://www.gutenberg.org/ebooks/48677
+val,15,6404,More Pages from a Journal by Mark Rutherford,1910,136511,http://www.gutenberg.org/ebooks/6404
+test,0,37328,Medical Life in the Navy by Gordon Stables,1868,54096,http://www.gutenberg.org/ebooks/37328
+test,1,55339,The Lawton Girl by Harold Frederic,1890,238923,http://www.gutenberg.org/ebooks/55339
+test,2,5962,Oh Money! Money! by Eleanor Hodgman Porter,1918,168172,http://www.gutenberg.org/ebooks/5962
+test,3,26493,The Life of Gordon Volume II by Demetrius Charles Boulger,1896,222830,http://www.gutenberg.org/ebooks/26493
+test,4,35205,Who? by Elizabeth Kent,1912,131458,http://www.gutenberg.org/ebooks/35205
+test,5,48693,Notes on Railroad Accidents by Charles Francis Adams,1879,149108,http://www.gutenberg.org/ebooks/48693
+test,6,25773,On the Portraits of English Authors on Gardening by Samuel Felton,1830,196980,http://www.gutenberg.org/ebooks/25773
+test,7,45881,Secret Inheritance Volume 2 of 3 by Benjamin Leopold Farjeon,1887,76526,http://www.gutenberg.org/ebooks/45881
+test,8,25646,Child's Health Primer For Primary Classes by Jane Andrews,1885,41129,http://www.gutenberg.org/ebooks/25646
+test,9,5770,The Rover Boys in the Jungle by Arthur M. Winfield,1899,90527,http://www.gutenberg.org/ebooks/5770
+test,10,3340,The Wandering Jew Book 2 by Eugene Sue,1844,142134,http://www.gutenberg.org/ebooks/3340
+test,11,47558,Pen Pictures by B. F. Craig,1880,54140,http://www.gutenberg.org/ebooks/47558
+test,12,8559,Scientific American Supplement No. 360 November 25 1882 by Various,1882,95116,http://www.gutenberg.org/ebooks/8559
+test,13,9931,K by Mary Roberts Rinehart,1915,182346,http://www.gutenberg.org/ebooks/9931
+test,14,37702,The Life Of Thomas Paine Vol. II. (of II) by Moncure Daniel Conway,1793,338387,http://www.gutenberg.org/ebooks/37702
+test,15,33756,Village Life in America 1852-1872 by Caroline Cowles Richards,1913,120048,http://www.gutenberg.org/ebooks/33756

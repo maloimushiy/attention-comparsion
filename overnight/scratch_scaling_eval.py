@@ -9,10 +9,7 @@ import time
 from pathlib import Path
 
 import numpy as np
-import torch
-import torch.nn.functional as F
 
-from scratch_lm import load_gpt
 
 RESULT = Path("results/overnight/scaling-heldout")
 ROOTS = {
@@ -118,95 +115,103 @@ def ci(values, group_ids):
     )
 
 
-@torch.inference_mode()
 def evaluate(checkpoint, device):
-    path = RESULT / "protocol.json"
-    protocol = json.loads(path.read_text())
-    if protocol["manifest_sha256"] != split_hashes():
-        raise ValueError("Corpus manifests differ from frozen test suite.")
-    cfg = json.loads((checkpoint.parent / "config.json").read_text())
-    if cfg["sources"] != protocol["manifest_sha256"]:
-        raise ValueError("Checkpoint trained against different manifests")
-    state = torch.load(checkpoint, map_location="cpu", mmap=True)
-    model = load_gpt(state, device)
-    data = load_data()
-    summary, allrows = {}, []
-    t0 = time.monotonic()
-    for name, cases in protocol["cases"].items():
-        ids = data[name.split("_")[0]]
-        scores = {}
-        nlls = {}
-        groups = [c["group"] for c in cases]
-        for label in [str(k) for k in CONTEXTS] + ["10240_replace"]:
-            length = ANCHOR if label.endswith("replace") else int(label)
-            rows = []
-            for j, c in enumerate(cases):
-                end = c["end"]
-                original = np.array(ids[end - length : end], dtype=np.int64)
-                target_ids = ids[end - TARGETS + 1 : end + 1]
-                if (
-                    hashlib.sha256(target_ids.tobytes()).hexdigest()
-                    != c["target_sha256"]
-                ):
-                    raise ValueError("Target tokens differ from frozen protocol")
-                if label.endswith("replace"):
-                    donor = c["donor_end"]
-                    original[:-1024] = ids[donor - length : donor - 1024]
-                x = torch.tensor(original, device=device).unsqueeze(0)
-                y = torch.tensor(np.asarray(target_ids, dtype=np.int64), device=device)
-                with torch.autocast(device.type, dtype=torch.bfloat16):
-                    pred = model(x, last=TARGETS).float()[0]
-                row = dict(
-                    suite=name,
-                    context=label,
-                    case=j,
-                    group=c["group"],
-                    end=end,
-                    nll=F.cross_entropy(pred, y).item(),
-                    correct=int((pred.argmax(-1) == y).sum()),
+    # Reporting and frozen-protocol preparation need only NumPy on a CPU machine.
+    import torch
+    import torch.nn.functional as F
+    from scratch_lm import load_gpt
+
+    device = torch.device(device)
+    with torch.inference_mode():
+        path = RESULT / "protocol.json"
+        protocol = json.loads(path.read_text())
+        if protocol["manifest_sha256"] != split_hashes():
+            raise ValueError("Corpus manifests differ from frozen test suite.")
+        cfg = json.loads((checkpoint.parent / "config.json").read_text())
+        if cfg["sources"] != protocol["manifest_sha256"]:
+            raise ValueError("Checkpoint trained against different manifests")
+        state = torch.load(checkpoint, map_location="cpu", mmap=True)
+        model = load_gpt(state, device)
+        data = load_data()
+        summary, allrows = {}, []
+        t0 = time.monotonic()
+        for name, cases in protocol["cases"].items():
+            ids = data[name.split("_")[0]]
+            scores = {}
+            nlls = {}
+            groups = [c["group"] for c in cases]
+            for label in [str(k) for k in CONTEXTS] + ["10240_replace"]:
+                length = ANCHOR if label.endswith("replace") else int(label)
+                rows = []
+                for j, c in enumerate(cases):
+                    end = c["end"]
+                    original = np.array(ids[end - length : end], dtype=np.int64)
+                    target_ids = ids[end - TARGETS + 1 : end + 1]
+                    if (
+                        hashlib.sha256(target_ids.tobytes()).hexdigest()
+                        != c["target_sha256"]
+                    ):
+                        raise ValueError("Target tokens differ from frozen protocol")
+                    if label.endswith("replace"):
+                        donor = c["donor_end"]
+                        original[:-1024] = ids[donor - length : donor - 1024]
+                    x = torch.tensor(original, device=device).unsqueeze(0)
+                    y = torch.tensor(
+                        np.asarray(target_ids, dtype=np.int64), device=device
+                    )
+                    with torch.autocast(device.type, dtype=torch.bfloat16):
+                        pred = model(x, last=TARGETS).float()[0]
+                    row = dict(
+                        suite=name,
+                        context=label,
+                        case=j,
+                        group=c["group"],
+                        end=end,
+                        nll=F.cross_entropy(pred, y).item(),
+                        correct=int((pred.argmax(-1) == y).sum()),
+                    )
+                    rows.append(row)
+                allrows.extend(rows)
+                nlls[label] = np.array([r["nll"] for r in rows])
+                nll = float(nlls[label].mean())
+                scores[label] = dict(
+                    nll=nll,
+                    ppl=math.exp(nll),
+                    targets=len(rows) * TARGETS,
+                    accuracy=sum(r["correct"] for r in rows) / (len(rows) * TARGETS),
                 )
-                rows.append(row)
-            allrows.extend(rows)
-            nlls[label] = np.array([r["nll"] for r in rows])
-            nll = float(nlls[label].mean())
-            scores[label] = dict(
-                nll=nll,
-                ppl=math.exp(nll),
-                targets=len(rows) * TARGETS,
-                accuracy=sum(r["correct"] for r in rows) / (len(rows) * TARGETS),
+            summary[name] = dict(
+                scores=scores,
+                long_minus_short_nll=ci(nlls["10240"] - nlls["1024"], groups),
+                replaced_minus_original_nll=ci(
+                    nlls["10240_replace"] - nlls["10240"], groups
+                ),
             )
-        summary[name] = dict(
-            scores=scores,
-            long_minus_short_nll=ci(nlls["10240"] - nlls["1024"], groups),
-            replaced_minus_original_nll=ci(
-                nlls["10240_replace"] - nlls["10240"], groups
-            ),
+            print(name, scores["1024"], scores["10240"], flush=True)
+        folder = RESULT / checkpoint.parent.name
+        folder.mkdir(parents=True, exist_ok=True)
+        with (folder / (checkpoint.stem + "-windows.csv")).open("w") as out:
+            writer = csv.DictWriter(out, fieldnames=allrows[0], lineterminator="\n")
+            writer.writeheader()
+            writer.writerows(allrows)
+        with checkpoint.open("rb") as stream:
+            ckhash = hashlib.file_digest(stream, "sha256").hexdigest()
+        result = dict(
+            run=checkpoint.parent.name,
+            checkpoint=str(checkpoint),
+            checkpoint_sha256=ckhash,
+            protocol_sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
+            step=state["step"],
+            parameters=state["params"],
+            predictions=state["predictions"],
+            suites=summary,
+            seconds=time.monotonic() - t0,
+            gpu=torch.cuda.get_device_name(),
+            torch=str(torch.__version__),
         )
-        print(name, scores["1024"], scores["10240"], flush=True)
-    folder = RESULT / checkpoint.parent.name
-    folder.mkdir(parents=True, exist_ok=True)
-    with (folder / (checkpoint.stem + "-windows.csv")).open("w") as out:
-        writer = csv.DictWriter(out, fieldnames=allrows[0])
-        writer.writeheader()
-        writer.writerows(allrows)
-    with checkpoint.open("rb") as stream:
-        ckhash = hashlib.file_digest(stream, "sha256").hexdigest()
-    result = dict(
-        run=checkpoint.parent.name,
-        checkpoint=str(checkpoint),
-        checkpoint_sha256=ckhash,
-        protocol_sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
-        step=state["step"],
-        parameters=state["params"],
-        predictions=state["predictions"],
-        suites=summary,
-        seconds=time.monotonic() - t0,
-        gpu=torch.cuda.get_device_name(),
-        torch=str(torch.__version__),
-    )
-    (folder / (checkpoint.stem + ".json")).write_text(
-        json.dumps(result, indent=2) + "\n"
-    )
+        (folder / (checkpoint.stem + ".json")).write_text(
+            json.dumps(result, indent=2) + "\n"
+        )
 
 
 def main():
@@ -218,7 +223,7 @@ def main():
     if args.prepare:
         prepare()
     else:
-        evaluate(args.checkpoint, torch.device("cuda"))
+        evaluate(args.checkpoint, "cuda")
 
 
 if __name__ == "__main__":

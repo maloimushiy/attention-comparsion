@@ -1,0 +1,12 @@
+{
+  "step": 3200,
+  "mode": "full",
+  "scale": "300m",
+  "predictions": 32768000,
+  "optimizer_parameter_slots": 243,
+  "bytes": 3677131505,
+  "public_checkpoint": "step-003200.pt",
+  "all_model_tensors_equal": true,
+  "adam_first_and_second_moments": true,
+  "path": "runs/overnight-scaling/full-300m-s723/transfer-003200.pt"
+}

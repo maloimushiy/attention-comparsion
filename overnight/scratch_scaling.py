@@ -152,6 +152,18 @@ def smoke(model, optimizer, args, folder):
     )
 
 
+def publish(folder, payload, row, final_step):
+    """Complete any missing derivatives of the atomically saved recovery checkpoint."""
+    step = payload["step"]
+    stem = f"step-{step:06d}"
+    snapshot = folder / (stem + ".pt")
+    metrics = folder / "metrics" / (stem + ".json")
+    if (step in MILESTONES or step == final_step) and not snapshot.exists():
+        save(snapshot, payload)
+    if not metrics.exists():
+        write_json(metrics, row)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("mode", choices=("full", "hybrid"))
@@ -233,14 +245,28 @@ def main():
     last = folder / "last.pt"
     step0 = 0
     elapsed = 0.0
+    metrics = folder / "metrics"
+    metrics.mkdir(exist_ok=True)
     if last.exists():
         saved = torch.load(last, map_location="cpu", mmap=True)
         model.load_state_dict(saved["model"])
         optimizer.load_state_dict(saved["optimizer"])
         step0, elapsed = saved["step"], saved["seconds"]
+        row = saved.pop("metric_row", None)
+        del saved["optimizer"]
+        if row is None:
+            # Early checkpoints in this series predate the embedded recovery metrics.
+            row = dict(
+                step=step0,
+                tokens=saved["predictions"],
+                mode=saved["mode"],
+                scale=saved["scale"],
+                params=saved["params"],
+                seconds=elapsed,
+                validation=saved["validation"],
+            )
+        publish(folder, saved, row, args.steps)
         del saved
-    metrics = folder / "metrics"
-    metrics.mkdir(exist_ok=True)
     if step0 == 0:
         write_json(
             metrics / "step-000000.json",
@@ -298,11 +324,10 @@ def main():
             predictions=step * TOKENS_PER_STEP,
             validation=scores,
         )
-        stamp = f"step-{step:06d}"
-        if milestone and not (folder / (stamp + ".pt")).exists():
-            save(folder / (stamp + ".pt"), payload)
-        save(last, {**payload, "optimizer": optimizer.state_dict()})
-        write_json(metrics / (stamp + ".json"), row)
+        # Write the optimizer and weights together before exposing derived files.
+        # A retry can reconstruct a missing snapshot or JSON from this single state.
+        save(last, {**payload, "optimizer": optimizer.state_dict(), "metric_row": row})
+        publish(folder, payload, row, args.steps)
         print(json.dumps(row), flush=True)
 
 

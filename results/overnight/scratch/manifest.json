@@ -1,0 +1,26 @@
+{
+  "revision": "f54c09fd23315a6f9c86f9dc80f725de7d8f9c64",
+  "files": {
+    "train-00000-of-00004-2d5a1467fff1081b.parquet": "77cf780cebe52b6e83e3a2ac84bc56d8059363113e41d17a023f1d8b2ed0fc0b",
+    "validation-00000-of-00001-869c898b519ad725.parquet": "33406a6206554cfc279c29c11f4df51528af487aa1a602b075566fc83c49dcab"
+  },
+  "splits": {
+    "train": {
+      "documents": 508076,
+      "tokens": 116827640,
+      "sha256": "560603ef7c51cc874881d9e033e21ec6ab2a83e343ef88d1a45142775a9c2d6e"
+    },
+    "val": {
+      "documents": 11019,
+      "tokens": 2457829,
+      "sha256": "949031e09d99006fb508ebf8b0f557c6946a9729b8829345373026f814cdecb0"
+    },
+    "test": {
+      "documents": 10971,
+      "tokens": 2428820,
+      "sha256": "7e0919f32deeaf39f8426f5ada2322ff6544ac930b6a472e91fb1789fe6b9560"
+    }
+  },
+  "vocab": 4096,
+  "tokenizer_sha256": "1bd3b758f6a12368ce60c7322ab07ce277402a429a2c254d853224fd4ee66e2b"
+}

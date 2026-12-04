@@ -1,0 +1,23 @@
+# Larger GPTs trained from scratch
+
+Run a matched pair on one available RTX A4000 in Beleriand. Experiment A uses causal SDPA. Experiment B uses two heads of causal sliding-window attention (64 tokens) and six heads of normalized positive linear attention per block. The local heads can model syntax while the global state summarizes earlier context. Measure validation perplexity and held-out continuation likelihoods. Both models have 8 decoder blocks of width 512, eight 64-dimensional heads, a 4× GELU MLP, rotary position encoding, tied token embeddings and the same initialization, minibatches, optimizer and token budget.
+
+Use the first official TinyStories Parquet training shard and its official validation shard. Train a 4096-entry byte-level BPE tokenizer on a training-only prefix. Deduplicate normalized stories before tokenization and exclude held-out story hashes from training. Split the official validation shard deterministically by story hash into validation and test. Concatenate stories separated by EOS. Record split hashes and sizes. TinyStories is English synthetic fiction produced by GPT-3.5/4. [Dataset](https://huggingface.co/datasets/roneneldan/TinyStories/tree/f54c09fd23315a6f9c86f9dc80f725de7d8f9c64/data) [Authors’ paper](https://arxiv.org/abs/2305.07759)
+
+Train at mixed lengths including 1024, 2048 and 10240 with equal target-token count. Select by validation likelihood only. On the test split, compare the same final 128 targets with contexts of 128, 512, 1024, 2048, 4096, 8192 and 10240 BPE tokens. Replace all but the last 1024 input tokens with text from another test passage as a paired negative control. A 10240-token input combines many short stories, so examine a separate synthetic long-distance passkey as well. Report inference speed and peak allocated memory as measured on 10240-token inputs. [Linear attention](https://proceedings.mlr.press/v119/katharopoulos20a.html) [RoPE](https://arxiv.org/abs/2104.09864)
+
+## Additional held-out evaluation
+
+Score the same targets in Alice’s Adventures in Wonderland, Peter Pan and The Wonderful Wizard of Oz at seven input contexts, then replace the distant prefix as a control. Pin each GITenberg commit and remove Gutenberg headers/footers. No book enters tokenizer fitting, training or checkpoint selection.
+
+## Kernel ablation
+
+Compare the existing PyTorch hybrid forward against a Triton inference kernel for the local 64-token sliding window and against a combination with the existing fused sharp feature map. The local kernel assigns 32 queries to one program and reads a single 128-key tile. Fix the checkpoint and test cases. Validate against float32 attention, measure end-to-end throughput and held-out NLL before choosing a backend.
+
+## Final scaling series
+
+The final user-selected experiment keeps two sizes and two attention architectures. The matched TinyStories 27M pilots are complete. A secondary TinyStories 27M dense trajectory was paused with a resumable checkpoint at 4000 steps when compute was reassigned. Secondary size/retrieval queues were cancelled before training.
+
+Train full and hybrid decoders of 27,300,864 and 306,407,424 parameters (512 × 8 and 1024 × 24 layers) from scratch on the shared FineWeb-Edu and PG-19 corpus. Both use the same train-only BPE4096. Fixed data seed 19073, model seed 723, identical context and source schedule. Each optimizer step predicts 10,240 token IDs. Every 32nd step uses a contiguous 10,240-token segment entirely within one PG-19 book. Other steps use 1024/2048 tokens, with every fifth step in PG-19 and the rest in FineWeb-Edu. Primary matched budget: 6400 steps or 65,536,000 predictions. Save immutable checkpoints at 100, 200, 400, 800, 1600, 3200 and 6400 steps. Match validation targets at all milestones. Freeze three test suites (packed FineWeb, continuous long FineWeb documents, continuous PG-19 test books), scoring identical target tokens at contexts 128…10240. Compare a counterfactual input with replaced distant prefix and preserve the last 1024 tokens. Include cluster-bootstrap intervals so the repeated windows from one document stay together. [PG-19 source and book splits](https://github.com/google-deepmind/pg19)
+
+The user subsequently requested DSA at both sizes. Branch each sparse model from a dense checkpoint and evaluate on the same frozen windows. Preserve both weights and per-parameter Adam moments for an optimizer-continuous handoff. For the 306M trajectory, atomically pin Adam+weights at step 3200 and retain fallback checkpoints at steps 4800 and 5600. Compare with the corresponding dense continuation from the same state when available. Any shorter sparse phase or numerically different replay is recorded with its run.
