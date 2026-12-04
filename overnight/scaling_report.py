@@ -78,6 +78,8 @@ def figure(rows):
 
 def benchmark_table():
     out = []
+    changes = []
+    previous = {}
     overlap = json.loads((ROOT/"benchmarks/overlap.json").read_text())["flagged"]
     for mode,scale in MODELS:
         for phase in ("pretrain","sft"):
@@ -94,14 +96,26 @@ def benchmark_table():
                     assert (letter["idx"],letter["task"],letter["gold"]) == (ans["idx"],ans["task"],ans["gold"])
                     if ans["task"] == task:
                         metrics.append([letter["correct"],ans["norm"]["correct"],ans["pmi"]["correct"],
-                                        (task,ans["idx"]) not in contaminated])
+                                        (task,ans["idx"]) not in contaminated, 1/len(ans["norm"]["scores"])])
                 m = np.array(metrics)
                 clean = m[m[:,3]==1]
+                if phase=="pretrain":
+                    previous[(mode,scale,task)] = m[:,:3].copy()
+                else:
+                    diff = m[:,:3]-previous[(mode,scale,task)]
+                    rng = np.random.default_rng(20261204)
+                    sampled = rng.integers(len(m),size=(2000,len(m)))
+                    intervals = np.quantile(diff[sampled].mean(axis=1),[.025,.975],axis=0)
+                    for i, method in enumerate(("letter","length_norm","pmi")):
+                        changes.append(dict(mode=mode,scale=scale,task=task,method=method,
+                                        n=len(m),diff_pp=100*diff[:,i].mean(),
+                                        paired_lo_pp=100*intervals[0,i],paired_hi_pp=100*intervals[1,i]))
                 out.append(dict(mode=mode,scale=scale,phase=phase,task=task,n=len(m),
-                                letter_hits=m[:,0].sum(),length_norm_hits=m[:,1].sum(),pmi_hits=m[:,2].sum(),
-                                clean_n=len(clean),clean_letter_hits=clean[:,0].sum(),
-                                clean_norm_hits=clean[:,1].sum(),clean_pmi_hits=clean[:,2].sum()))
+                                letter_hits=int(m[:,0].sum()),length_norm_hits=int(m[:,1].sum()),pmi_hits=int(m[:,2].sum()),
+                                chance_accuracy=m[:,4].mean(),clean_n=len(clean),clean_letter_hits=int(clean[:,0].sum()),
+                                clean_norm_hits=int(clean[:,1].sum()),clean_pmi_hits=int(clean[:,2].sum())))
     write_csv("ten-benchmarks.csv",out)
+    write_csv("ten-benchmarks-sft-change.csv",changes)
 
 
 def performance():
