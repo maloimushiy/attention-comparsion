@@ -1,0 +1,50 @@
+{
+  "nll": {
+    "dolly": 2.7644525528695154,
+    "tools": 0.7905492533005535
+  },
+  "metrics": {
+    "tools": {
+      "truncated": 0.296875,
+      "valid": 0.5260416666666666,
+      "offered": 0.015625,
+      "schema": 0.010416666666666666,
+      "name": 0.010416666666666666,
+      "arguments": 0.052083333333333336,
+      "exact": 0.005208333333333333
+    },
+    "dolly": {
+      "truncated": 0.296875,
+      "word_f1": 0.14903678451743665
+    }
+  },
+  "examples": {
+    "tools": 192,
+    "dolly": 192
+  },
+  "decoder": "reference",
+  "decode_cap": 192,
+  "base_sha256": "bd226b5e7d2be04f09da9f82f9c93e9d5633d3ff334759d9ecf1a13eb0fe4671",
+  "oracle_arguments": {
+    "arguments": 0.046875,
+    "schema": 0.14583333333333334,
+    "exact": 0.046875,
+    "truncated": 0.20833333333333334
+  },
+  "cache_heldout_check": {
+    "examples": 16,
+    "identical": 7,
+    "tools_exact_reference": 0.0,
+    "tools_exact_cached": 0.0,
+    "dolly_word_f1_reference": 0.08653726897949202,
+    "dolly_word_f1_cached": 0.10038390540990971
+  },
+  "ifeval": {
+    "prompts": 32,
+    "constraints": 51,
+    "cap": 512,
+    "strict_prompt_correct": 4,
+    "strict_instruction_correct": 11,
+    "truncated": 10
+  }
+}

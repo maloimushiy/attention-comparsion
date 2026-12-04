@@ -1,0 +1,82 @@
+{
+  "nll": {
+    "dolly": 2.79202975941501,
+    "tools": 3.8627495565203978
+  },
+  "metrics": {
+    "tools": {
+      "truncated": 1.0,
+      "valid": 0.0,
+      "offered": 0.0,
+      "schema": 0.0,
+      "name": 0.0,
+      "arguments": 0.0,
+      "exact": 0.0
+    },
+    "dolly": {
+      "truncated": 1.0,
+      "word_f1": 0.05737312511573894
+    }
+  },
+  "examples": {
+    "tools": 192,
+    "dolly": 192
+  },
+  "decoder": "reference",
+  "decode_cap": 192,
+  "base_sha256": "3b1baf00aca5025d8f53d47d15f21b7f945b7e36e4a54670078242dcb5aa5f1c",
+  "score_recipe": {
+    "base_sha256": "3b1baf00aca5025d8f53d47d15f21b7f945b7e36e4a54670078242dcb5aa5f1c",
+    "model_sha256": "3b1baf00aca5025d8f53d47d15f21b7f945b7e36e4a54670078242dcb5aa5f1c",
+    "test_sha256": "0df55152af2a0d4320b792bb70fbbfe084d75b7550ddd1cdbaa487e2842eccb4",
+    "decoder": "reference",
+    "generation_batch": 24,
+    "cap": 192,
+    "oracle": true,
+    "ifeval_ids_sha256": "526f5bb02c5b17c7b3a8ee0b47c7e7216113c66828d4acef23fff690bb8e39a9",
+    "skip_qa": true,
+    "source_sha256": {
+      "scratch_lm.py": "c25292385e1d172d354788ab77c34d8202b7d262072b53b726d1f68e149eaa57",
+      "scratch_sft.py": "b4779a05751b849e2f6f258c1b6bb782391a9d571f3ad02a1801d4757c193c1d",
+      "scratch_sft_cache.py": "296aee5537452367c61ee830ba4ccf57dc1fdc179f8a961b5431073f645f5db4",
+      "scratch_cache.py": "e53dc2c1a532224433adab1595e5fa4c9067961033ab1f0653578a5007321d9c",
+      "scaling_sft_segments.py": "68e6ab790f57d18e21db887aaa63cc3481d538b692e0f90dcfdc903e8469a4c9",
+      "dsa_attention.py": "ae028a9ff3f59f84edf1d9b6802a6d7c0f9833021f63a1ba6ae64958054a3c03",
+      "dsa_grad.py": "e1b9131c13a41c1c65dc36c3e7ecc34c0b70f646815b8f9524141f4c999c0972",
+      "dsa_selector.py": "a7d4a9741ce0edf3459b56a4afc19f43f4ad17755fe53d339e75dd124292b832"
+    },
+    "readout_version": 2
+  },
+  "source_sha256": {
+    "scratch_lm.py": "c25292385e1d172d354788ab77c34d8202b7d262072b53b726d1f68e149eaa57",
+    "scratch_sft.py": "b4779a05751b849e2f6f258c1b6bb782391a9d571f3ad02a1801d4757c193c1d",
+    "scratch_sft_cache.py": "296aee5537452367c61ee830ba4ccf57dc1fdc179f8a961b5431073f645f5db4",
+    "scratch_cache.py": "e53dc2c1a532224433adab1595e5fa4c9067961033ab1f0653578a5007321d9c",
+    "scaling_sft_segments.py": "68e6ab790f57d18e21db887aaa63cc3481d538b692e0f90dcfdc903e8469a4c9",
+    "dsa_attention.py": "ae028a9ff3f59f84edf1d9b6802a6d7c0f9833021f63a1ba6ae64958054a3c03",
+    "dsa_grad.py": "e1b9131c13a41c1c65dc36c3e7ecc34c0b70f646815b8f9524141f4c999c0972",
+    "dsa_selector.py": "a7d4a9741ce0edf3459b56a4afc19f43f4ad17755fe53d339e75dd124292b832"
+  },
+  "oracle_arguments": {
+    "arguments": 0.0,
+    "schema": 0.0,
+    "exact": 0.0,
+    "truncated": 1.0
+  },
+  "cache_heldout_check": {
+    "examples": 16,
+    "identical": 3,
+    "tools_exact_reference": 0.0,
+    "tools_exact_cached": 0.0,
+    "dolly_word_f1_reference": 0.06818354926942026,
+    "dolly_word_f1_cached": 0.08274292473147161
+  },
+  "ifeval": {
+    "prompts": 32,
+    "constraints": 51,
+    "cap": 512,
+    "strict_prompt_correct": 2,
+    "strict_instruction_correct": 7,
+    "truncated": 32
+  }
+}

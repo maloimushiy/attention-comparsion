@@ -1,0 +1,84 @@
+{
+  "steps": 6400,
+  "seed": 19073,
+  "tokens": {
+    "fineweb": 50790400,
+    "pg19": 14745600
+  },
+  "query_counts": {
+    "dolly": 192,
+    "tools": 192,
+    "ifeval": 32
+  },
+  "flagged": {
+    "fineweb": [],
+    "pg19": [],
+    "sft": [
+      [
+        "dolly",
+        "11e4cb9a0cdda229ac38eab61fb41299584e47c576709e9d7c4ea2a1c5557c95"
+      ],
+      [
+        "dolly",
+        "1943370c10c7534f360fb6a5232842940a51a59ce3d97c5441803210b96d09b0"
+      ],
+      [
+        "dolly",
+        "7d02579f2b925b4b2f92beba4cbbb38102bf3ce3d5f270ee0019565e846257f7"
+      ],
+      [
+        "dolly",
+        "a60a80111719e7c90f6fffa269421ff9afa39615086b2689fa901f5fc5040876"
+      ],
+      [
+        "dolly",
+        "b26672041c8ce6a2dc21698e9aca08a623368ebca11ab85ed7bd3b7c78ef1495"
+      ],
+      [
+        "dolly",
+        "ba5300f12a4494c68a7e7c8bc9efba7df4726fec6d70b73b3e43cc1fe21e3021"
+      ],
+      [
+        "dolly",
+        "ce42f05f298afe6499395720a1b98838f857bf734c0673b6702e26006468b48f"
+      ],
+      [
+        "tools",
+        "02159abf48f563b58ee976bd42dd32165148722be876a6ac13e6b48503a3a14d"
+      ],
+      [
+        "tools",
+        "1db2c94ebfad68bbbd4d39fa495e9c484cfe53ae429a670d142be8035446c1cb"
+      ],
+      [
+        "tools",
+        "2772eaa820db8e4046674fde08c7c1e7ec5b93d86479335dc043e845090f3861"
+      ],
+      [
+        "tools",
+        "2a8e1c35a158199a7b8ac58bb7c6ebede797aa812bc8d744eb73c0b50e56ea74"
+      ],
+      [
+        "tools",
+        "ab3cbd7e00e9146c0b7522c3d85c106fc85421043a907b55aeda70b4017387a0"
+      ],
+      [
+        "tools",
+        "ad98f398753c9d48678d30c6a588d2a8cb89260b8ffa382bddea7c0c3f02ad58"
+      ],
+      [
+        "tools",
+        "b10a4dcac74ac127418df9cdf16229d1d89e81404b64f24bf7e8b8bfaf59575f"
+      ],
+      [
+        "tools",
+        "bbfa17e08d00bc29614efbe34641f2de51c82444aeb48f7c1d788afccfc3e25e"
+      ],
+      [
+        "tools",
+        "f7041cf27653c6d32734c92fe69c438eb063cb2f28b8e32e3688e8edd28d19a0"
+      ]
+    ]
+  },
+  "method": "Case-insensitive exact contiguous 13-word prompt span, complete prompt for 5\u201312 words. Compare to each actual 6,400-step train window with document-boundary splitting, plus SFT training questions and answers. Shared text may be a source passage or instruction template and does not establish label exposure."
+}

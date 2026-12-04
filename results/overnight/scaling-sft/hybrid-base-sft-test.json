@@ -1,0 +1,114 @@
+{
+  "nll": {
+    "dolly": 2.6474392427833386,
+    "tools": 0.6674254529475243
+  },
+  "metrics": {
+    "tools": {
+      "truncated": 0.22395833333333334,
+      "valid": 0.5833333333333334,
+      "offered": 0.046875,
+      "schema": 0.015625,
+      "name": 0.041666666666666664,
+      "arguments": 0.057291666666666664,
+      "exact": 0.010416666666666666
+    },
+    "dolly": {
+      "truncated": 0.3697916666666667,
+      "word_f1": 0.13658487281419704
+    }
+  },
+  "examples": {
+    "tools": 192,
+    "dolly": 192
+  },
+  "decoder": "cache",
+  "decode_cap": 192,
+  "base_sha256": "338de8eeec2fe6423e4d5facac34d68bab8feed6aaf8696f4df7c17a90b40d72",
+  "oracle_arguments": {
+    "arguments": 0.078125,
+    "schema": 0.20833333333333334,
+    "exact": 0.078125,
+    "truncated": 0.18229166666666666
+  },
+  "cache_check": {
+    "prefix_lengths": [
+      21,
+      27,
+      106
+    ],
+    "greedy_reference": [
+      [
+        33,
+        1356,
+        279,
+        1356,
+        279,
+        646,
+        259,
+        1356
+      ],
+      [
+        44,
+        69,
+        86,
+        288,
+        77,
+        12,
+        588,
+        1878
+      ],
+      [
+        377,
+        1117,
+        290,
+        443,
+        259,
+        1581,
+        469,
+        1609
+      ]
+    ],
+    "greedy_cached": [
+      [
+        33,
+        1356,
+        279,
+        1356,
+        279,
+        646,
+        259,
+        1356
+      ],
+      [
+        44,
+        69,
+        86,
+        288,
+        77,
+        12,
+        588,
+        1878
+      ],
+      [
+        377,
+        1117,
+        290,
+        443,
+        259,
+        1581,
+        469,
+        1609
+      ]
+    ],
+    "exact_sequences": 3
+  },
+  "ifeval": {
+    "prompts": 32,
+    "constraints": 51,
+    "cap": 512,
+    "strict_prompt_correct": 2,
+    "strict_instruction_correct": 9,
+    "truncated": 18
+  }
+}

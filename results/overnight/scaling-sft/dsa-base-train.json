@@ -1,0 +1,78 @@
+{
+  "base": "runs/overnight-scaling/dsa-base-s723/step-006400.pt",
+  "base_sha256": "bd226b5e7d2be04f09da9f82f9c93e9d5633d3ff334759d9ecf1a13eb0fe4671",
+  "base_step": 6400,
+  "params": 27505680,
+  "history": [
+    {
+      "epoch": 0,
+      "val": {
+        "dolly": 3.032081446707401,
+        "tools": 4.221021552088892
+      }
+    },
+    {
+      "epoch": 1,
+      "val": {
+        "dolly": 2.8211615515789754,
+        "tools": 0.9819376227374623
+      },
+      "train_nll": 2.1781340487281255,
+      "target_tokens": 301838,
+      "seconds": 150.22695635911077
+    },
+    {
+      "epoch": 2,
+      "val": {
+        "dolly": 2.800508199459683,
+        "tools": 0.8239640109830081
+      },
+      "train_nll": 1.630094413228288,
+      "target_tokens": 603676,
+      "seconds": 276.6062330571003
+    },
+    {
+      "epoch": 3,
+      "val": {
+        "dolly": 2.8701420215852913,
+        "tools": 0.7893956217262128
+      },
+      "train_nll": 1.2714600837204064,
+      "target_tokens": 905514,
+      "seconds": 401.8033267708961
+    }
+  ],
+  "fingerprint": {
+    "base": "bd226b5e7d2be04f09da9f82f9c93e9d5633d3ff334759d9ecf1a13eb0fe4671",
+    "epochs": 3,
+    "seed": 427,
+    "train": "ac18debb6009a98623a5903d320af1de427d81edb5ddc5b920486901e6167905",
+    "val": "6f233f5098bbfaf09bf117bf1090997ee0ed3b96706e272d274913f0f88e9675",
+    "tokenizer": "1bd3b758f6a12368ce60c7322ab07ce277402a429a2c254d853224fd4ee66e2b",
+    "microbatch": 2,
+    "checkpoint_from_length": 768
+  },
+  "assistant_loss_check": {
+    "dense": 3.698763370513916,
+    "compact": 3.698763370513916,
+    "identical_logits_weighted": 3.698763608932495,
+    "microbatch_weighted": 3.712275505065918
+  },
+  "updated_parameters": 27300864,
+  "frozen_pretrained_indexer": 204816,
+  "output_sha256": "3159bbb128b5057bbd3193772cbeca45d9944fd6a0e7909cc3ad2a15af3f4e16",
+  "train_examples": 3892,
+  "target_tokens_seen": 905514,
+  "optimizer_steps": 1461,
+  "microbatch": 2,
+  "effective_batch": 8,
+  "checkpoint_from_length": 768,
+  "data_sha256": {
+    "train": "ac18debb6009a98623a5903d320af1de427d81edb5ddc5b920486901e6167905",
+    "val": "6f233f5098bbfaf09bf117bf1090997ee0ed3b96706e272d274913f0f88e9675",
+    "test": "0df55152af2a0d4320b792bb70fbbfe084d75b7550ddd1cdbaa487e2842eccb4"
+  },
+  "tokenizer_sha256": "1bd3b758f6a12368ce60c7322ab07ce277402a429a2c254d853224fd4ee66e2b",
+  "gpu": "NVIDIA RTX A4000",
+  "peak_mib": 786.2080078125
+}

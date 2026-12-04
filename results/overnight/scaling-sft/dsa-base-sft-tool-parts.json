@@ -1,0 +1,18 @@
+{
+  "device": "cpu",
+  "test_nll": 0.7897532990677524,
+  "pieces": {
+    "wrapper": {
+      "tokens": 3456,
+      "mean_nll": 0.0529467133318025
+    },
+    "function_name": {
+      "tokens": 2329,
+      "mean_nll": 1.184349109719229
+    },
+    "argument_object": {
+      "tokens": 7130,
+      "mean_nll": 1.0179987368373635
+    }
+  }
+}

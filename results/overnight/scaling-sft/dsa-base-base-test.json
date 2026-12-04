@@ -1,0 +1,50 @@
+{
+  "nll": {
+    "dolly": 2.979826277960291,
+    "tools": 4.215144866222658
+  },
+  "metrics": {
+    "tools": {
+      "truncated": 1.0,
+      "valid": 0.0,
+      "offered": 0.0,
+      "schema": 0.0,
+      "name": 0.0,
+      "arguments": 0.0,
+      "exact": 0.0
+    },
+    "dolly": {
+      "truncated": 1.0,
+      "word_f1": 0.027586119057003432
+    }
+  },
+  "examples": {
+    "tools": 192,
+    "dolly": 192
+  },
+  "decoder": "reference",
+  "decode_cap": 192,
+  "base_sha256": "bd226b5e7d2be04f09da9f82f9c93e9d5633d3ff334759d9ecf1a13eb0fe4671",
+  "oracle_arguments": {
+    "arguments": 0.0,
+    "schema": 0.0,
+    "exact": 0.0,
+    "truncated": 1.0
+  },
+  "cache_heldout_check": {
+    "examples": 16,
+    "identical": 11,
+    "tools_exact_reference": 0.0,
+    "tools_exact_cached": 0.0,
+    "dolly_word_f1_reference": 0.017590805404456924,
+    "dolly_word_f1_cached": 0.029213608647309396
+  },
+  "ifeval": {
+    "prompts": 32,
+    "constraints": 51,
+    "cap": 512,
+    "strict_prompt_correct": 2,
+    "strict_instruction_correct": 7,
+    "truncated": 32
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "nll": {
+    "dolly": 1.950560833763553,
+    "tools": 0.22636200616491703
+  },
+  "metrics": {
+    "tools": {
+      "truncated": 0.140625,
+      "valid": 0.734375,
+      "offered": 0.7083333333333334,
+      "schema": 0.3125,
+      "name": 0.421875,
+      "arguments": 0.3802083333333333,
+      "exact": 0.22395833333333334
+    },
+    "dolly": {
+      "truncated": 0.19270833333333334,
+      "word_f1": 0.22885924667254628
+    }
+  },
+  "examples": {
+    "tools": 192,
+    "dolly": 192
+  },
+  "decoder": "cache",
+  "decode_cap": 192,
+  "base_sha256": "bdf445d3ceafe4627f179d3939c693ea346db4e055c83d913f8b9b19456a0565",
+  "score_recipe": {
+    "base_sha256": "bdf445d3ceafe4627f179d3939c693ea346db4e055c83d913f8b9b19456a0565",
+    "model_sha256": "f8c5c5678fd1343d8ac994232a59e49780676b00cca68c6206deb7631d5fd8be",
+    "test_sha256": "0df55152af2a0d4320b792bb70fbbfe084d75b7550ddd1cdbaa487e2842eccb4",
+    "decoder": "cache",
+    "generation_batch": 24,
+    "cap": 192,
+    "oracle": true,
+    "ifeval_ids_sha256": "526f5bb02c5b17c7b3a8ee0b47c7e7216113c66828d4acef23fff690bb8e39a9",
+    "skip_qa": true,
+    "source_sha256": {
+      "scratch_lm.py": "c25292385e1d172d354788ab77c34d8202b7d262072b53b726d1f68e149eaa57",
+      "scratch_sft.py": "ff7cd1d9b4c370952b9f0c6b94a134999daf57a8160fb453930fee9ba6754c06",
+      "scratch_sft_cache.py": "296aee5537452367c61ee830ba4ccf57dc1fdc179f8a961b5431073f645f5db4",
+      "scratch_cache.py": "e53dc2c1a532224433adab1595e5fa4c9067961033ab1f0653578a5007321d9c",
+      "scaling_sft_segments.py": "68e6ab790f57d18e21db887aaa63cc3481d538b692e0f90dcfdc903e8469a4c9"
+    },
+    "readout_version": 2
+  },
+  "source_sha256": {
+    "scratch_lm.py": "c25292385e1d172d354788ab77c34d8202b7d262072b53b726d1f68e149eaa57",
+    "scratch_sft.py": "ff7cd1d9b4c370952b9f0c6b94a134999daf57a8160fb453930fee9ba6754c06",
+    "scratch_sft_cache.py": "296aee5537452367c61ee830ba4ccf57dc1fdc179f8a961b5431073f645f5db4",
+    "scratch_cache.py": "e53dc2c1a532224433adab1595e5fa4c9067961033ab1f0653578a5007321d9c",
+    "scaling_sft_segments.py": "68e6ab790f57d18e21db887aaa63cc3481d538b692e0f90dcfdc903e8469a4c9"
+  },
+  "oracle_arguments": {
+    "arguments": 0.3802083333333333,
+    "schema": 0.4895833333333333,
+    "exact": 0.3802083333333333,
+    "truncated": 0.109375
+  },
+  "cache_check": {
+    "prefix_lengths": [
+      21,
+      27,
+      106
+    ],
+    "greedy_reference": [
+      [
+        33,
+        2505,
+        356,
+        3312,
+        851,
+        404,
+        259,
+        396
+      ],
+      [
+        2643,
+        290,
+        259,
+        1240,
+        1011,
+        726,
+        259,
+        1240
+      ],
+      [
+        377,
+        3742,
+        404,
+        1171,
+        619,
+        356,
+        14,
+        299
+      ]
+    ],
+    "greedy_cached": [
+      [
+        33,
+        2505,
+        356,
+        3312,
+        851,
+        404,
+        259,
+        396
+      ],
+      [
+        2643,
+        290,
+        259,
+        1240,
+        1011,
+        726,
+        259,
+        1240
+      ],
+      [
+        377,
+        3742,
+        404,
+        1171,
+        619,
+        356,
+        14,
+        299
+      ]
+    ],
+    "exact_sequences": 3
+  },
+  "ifeval": {
+    "prompts": 32,
+    "constraints": 51,
+    "cap": 512,
+    "strict_prompt_correct": 5,
+    "strict_instruction_correct": 12,
+    "truncated": 5
+  }
+}

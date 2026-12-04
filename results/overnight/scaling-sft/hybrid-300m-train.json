@@ -1,0 +1,85 @@
+{
+  "base": "runs/overnight-scaling/hybrid-300m-s723/step-006400.pt",
+  "base_sha256": "d34053ea99d6054c4391de40cf43763851aed60eb6e2d56f0003dd19439f046b",
+  "base_step": 6400,
+  "params": 306407424,
+  "history": [
+    {
+      "epoch": 0,
+      "val": {
+        "dolly": 2.725315557659002,
+        "tools": 3.551983439417145
+      }
+    },
+    {
+      "epoch": 1,
+      "val": {
+        "dolly": 2.531793074536526,
+        "tools": 0.7274741882164971
+      },
+      "train_nll": 1.8942893207614682,
+      "target_tokens": 301838,
+      "seconds": 407.3008529150393
+    },
+    {
+      "epoch": 2,
+      "val": {
+        "dolly": 2.5432139299513756,
+        "tools": 0.5602416118099145
+      },
+      "train_nll": 1.1544747306502163,
+      "target_tokens": 603676,
+      "seconds": 788.5587676239666
+    },
+    {
+      "epoch": 3,
+      "val": {
+        "dolly": 2.650355618174483,
+        "tools": 0.5281232790544318
+      },
+      "train_nll": 0.644762774236511,
+      "target_tokens": 905514,
+      "seconds": 1184.9270401031245
+    }
+  ],
+  "fingerprint": {
+    "base": "d34053ea99d6054c4391de40cf43763851aed60eb6e2d56f0003dd19439f046b",
+    "epochs": 3,
+    "seed": 427,
+    "train": "ac18debb6009a98623a5903d320af1de427d81edb5ddc5b920486901e6167905",
+    "val": "6f233f5098bbfaf09bf117bf1090997ee0ed3b96706e272d274913f0f88e9675",
+    "tokenizer": "1bd3b758f6a12368ce60c7322ab07ce277402a429a2c254d853224fd4ee66e2b",
+    "microbatch": 2,
+    "checkpoint_from_length": 1024
+  },
+  "assistant_loss_check": {
+    "dense": 2.9248621463775635,
+    "compact": 2.9248621463775635,
+    "identical_logits_weighted": 2.9248623847961426,
+    "microbatch_weighted": 2.924053430557251
+  },
+  "source_sha256": {
+    "scratch_lm.py": "c25292385e1d172d354788ab77c34d8202b7d262072b53b726d1f68e149eaa57",
+    "scratch_sft.py": "b4779a05751b849e2f6f258c1b6bb782391a9d571f3ad02a1801d4757c193c1d",
+    "scratch_sft_cache.py": "296aee5537452367c61ee830ba4ccf57dc1fdc179f8a961b5431073f645f5db4",
+    "scratch_cache.py": "e53dc2c1a532224433adab1595e5fa4c9067961033ab1f0653578a5007321d9c",
+    "scaling_sft_segments.py": "68e6ab790f57d18e21db887aaa63cc3481d538b692e0f90dcfdc903e8469a4c9"
+  },
+  "updated_parameters": 306407424,
+  "frozen_pretrained_indexer": 0,
+  "output_sha256": "095c8160b5ecfe6d54138b8eede24524d96422c82586542b07de44fc167d1a88",
+  "train_examples": 3892,
+  "target_tokens_seen": 905514,
+  "optimizer_steps": 1461,
+  "microbatch": 2,
+  "effective_batch": 8,
+  "checkpoint_from_length": 1024,
+  "data_sha256": {
+    "train": "ac18debb6009a98623a5903d320af1de427d81edb5ddc5b920486901e6167905",
+    "val": "6f233f5098bbfaf09bf117bf1090997ee0ed3b96706e272d274913f0f88e9675",
+    "test": "0df55152af2a0d4320b792bb70fbbfe084d75b7550ddd1cdbaa487e2842eccb4"
+  },
+  "tokenizer_sha256": "1bd3b758f6a12368ce60c7322ab07ce277402a429a2c254d853224fd4ee66e2b",
+  "gpu": "NVIDIA RTX A4000",
+  "peak_mib": 8110.943359375
+}
