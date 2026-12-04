@@ -1,0 +1,18 @@
+{
+  "seed": 59113,
+  "shape": [
+    1,
+    2,
+    127,
+    64
+  ],
+  "selection_width": 64,
+  "causal_and_unique": true,
+  "forward_dq_dk_dv_max_abs": [
+    0.006219387054443359,
+    0.003590106964111328,
+    0.0038843154907226562,
+    0.007777214050292969
+  ],
+  "reference": "PyTorch FP32 gather and autograd"
+}

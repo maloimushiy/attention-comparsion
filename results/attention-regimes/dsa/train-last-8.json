@@ -1,0 +1,116 @@
+{
+  "arm": "last-8",
+  "params": 27505680,
+  "dense_layers": [
+    8
+  ],
+  "extra_predictions": 3276800,
+  "total_predictions": 68812800,
+  "batch_sha256": "4118077ea51365c9b4814a12ffcb2bca7003ec2d0494b2664bcfadd998784e87",
+  "parent_sha256": "bd226b5e7d2be04f09da9f82f9c93e9d5633d3ff334759d9ecf1a13eb0fe4671",
+  "parent_adam_sha256": "8e0f851240614c6acdaad82bc6c0202060f4127070f0d29fb543ff5cdfb00509",
+  "checkpoint": "runs/attention-regimes/dsa/last-8.pt",
+  "checkpoint_sha256": "87a455c8b093038ce91dfec2a125a185b3123d73e8afa4ea9e8ad15375b2a3e0",
+  "training_seconds": 43.6059556719847,
+  "progress": [
+    {
+      "step": 6401,
+      "domain": "fineweb",
+      "context": 1024,
+      "train_nll": 3.014890670776367,
+      "router_ce": 5.5259785652160645,
+      "main_grad_norm": 0.8191478848457336,
+      "router_grad_norm": 0.32481682300567627
+    },
+    {
+      "step": 6432,
+      "domain": "pg19",
+      "context": 10240,
+      "train_nll": 3.0972659587860107,
+      "router_ce": 7.895442008972168,
+      "main_grad_norm": 1.0236589908599854,
+      "router_grad_norm": 2.483098030090332
+    },
+    {
+      "step": 6464,
+      "domain": "pg19",
+      "context": 10240,
+      "train_nll": 3.140310287475586,
+      "router_ce": 7.937597274780273,
+      "main_grad_norm": 0.9219064712524414,
+      "router_grad_norm": 1.786942481994629
+    },
+    {
+      "step": 6496,
+      "domain": "pg19",
+      "context": 10240,
+      "train_nll": 3.194258213043213,
+      "router_ce": 7.941841125488281,
+      "main_grad_norm": 0.9521076679229736,
+      "router_grad_norm": 1.9765616655349731
+    },
+    {
+      "step": 6528,
+      "domain": "pg19",
+      "context": 10240,
+      "train_nll": 3.303612470626831,
+      "router_ce": 8.007688522338867,
+      "main_grad_norm": 1.1995413303375244,
+      "router_grad_norm": 3.535677909851074
+    },
+    {
+      "step": 6560,
+      "domain": "pg19",
+      "context": 10240,
+      "train_nll": 1.5220853090286255,
+      "router_ce": 7.937745094299316,
+      "main_grad_norm": 1.8834031820297241,
+      "router_grad_norm": 4.216315269470215
+    },
+    {
+      "step": 6592,
+      "domain": "pg19",
+      "context": 10240,
+      "train_nll": 3.411773681640625,
+      "router_ce": 8.061433792114258,
+      "main_grad_norm": 1.3498226404190063,
+      "router_grad_norm": 3.594921588897705
+    },
+    {
+      "step": 6624,
+      "domain": "pg19",
+      "context": 10240,
+      "train_nll": 2.8345367908477783,
+      "router_ce": 8.065581321716309,
+      "main_grad_norm": 0.9719655513763428,
+      "router_grad_norm": 4.059342861175537
+    },
+    {
+      "step": 6656,
+      "domain": "pg19",
+      "context": 10240,
+      "train_nll": 3.1380951404571533,
+      "router_ce": 8.07826042175293,
+      "main_grad_norm": 0.9340618848800659,
+      "router_grad_norm": 3.5750489234924316
+    },
+    {
+      "step": 6688,
+      "domain": "pg19",
+      "context": 10240,
+      "train_nll": 3.400005340576172,
+      "router_ce": 8.048317909240723,
+      "main_grad_norm": 1.0710333585739136,
+      "router_grad_norm": 2.8554842472076416
+    },
+    {
+      "step": 6720,
+      "domain": "pg19",
+      "context": 10240,
+      "train_nll": 3.1058034896850586,
+      "router_ce": 7.77774715423584,
+      "main_grad_norm": 1.033937692642212,
+      "router_grad_norm": 2.8665695190429688
+    }
+  ]
+}

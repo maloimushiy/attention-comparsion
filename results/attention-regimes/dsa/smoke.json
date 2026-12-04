@@ -1,0 +1,23 @@
+{
+  "device": "cpu",
+  "dtype": "bfloat16",
+  "shape": [
+    2,
+    96
+  ],
+  "seed": 51997,
+  "rows": [
+    {
+      "arm": "periodic-48",
+      "inference_vs_training_maxabs": 0.0,
+      "causal_prefix_maxabs": 0.0,
+      "router_loss": 3.423736095428467
+    },
+    {
+      "arm": "last-8",
+      "inference_vs_training_maxabs": 0.0,
+      "causal_prefix_maxabs": 0.0,
+      "router_loss": 3.427147150039673
+    }
+  ]
+}

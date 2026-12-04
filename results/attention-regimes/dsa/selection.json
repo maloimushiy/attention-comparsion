@@ -1,0 +1,14 @@
+{
+  "winner": "periodic-48",
+  "objectives": {
+    "native": 3.0740079519649344,
+    "periodic-48": 2.9325428294638796,
+    "last-8": 2.9712763230005903,
+    "dense": 2.815926145762205
+  },
+  "shared_train_sha256": "4118077ea51365c9b4814a12ffcb2bca7003ec2d0494b2664bcfadd998784e87",
+  "dense_layers": [
+    4,
+    8
+  ]
+}
