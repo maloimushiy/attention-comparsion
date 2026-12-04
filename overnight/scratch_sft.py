@@ -12,7 +12,7 @@ import torch
 import torch.nn.functional as F
 from tokenizers import Tokenizer
 
-from scratch_lm import GPT, save
+from scratch_lm import load_gpt, save
 
 DATA = Path("runs/overnight/sft/data")
 OUTPUT = Path("results/overnight/scratch-sft")
@@ -176,8 +176,7 @@ def main():
     OUTPUT.mkdir(exist_ok=True, parents=True)
     tokenizer = Tokenizer.from_file("results/overnight/scratch/tokenizer.json")
     state = torch.load(args.base, map_location="cpu")
-    model = GPT(state["mode"]).cuda()
-    model.load_state_dict(state["model"])
+    model = load_gpt(state, device="cuda")
     splits = {}
     for split in (["train", "val"] if args.phase == "train" else ["test"]):
         splits[split] = [encode(json.loads(s), tokenizer) for s in (DATA / f"{split}.jsonl").read_text().splitlines()]
@@ -185,7 +184,7 @@ def main():
         initial = evaluate(model, splits["val"])
         history = [dict(epoch=0, val=initial)]
         best = sum(initial.values())
-        save(out / "best.pt", dict(model=model.state_dict(), epoch=0, mode=state["mode"]))
+        save(out / "best.pt", dict(model=model.state_dict(), epoch=0, mode=state["mode"], scale=state.get("scale","base")))
         opt = torch.optim.AdamW(model.parameters(), lr=0.00015, weight_decay=0.05, fused=True)
         groups_per_epoch = math.ceil(len(splits["train"]) / 8)
         steps = groups_per_epoch * args.epochs
@@ -210,7 +209,7 @@ def main():
             print(args.name, history[-1], flush=True)
             if sum(val.values()) < best:
                 best = sum(val.values())
-                save(out / "best.pt", dict(model=model.state_dict(), epoch=epoch, mode=state["mode"]))
+                save(out / "best.pt", dict(model=model.state_dict(), epoch=epoch, mode=state["mode"], scale=state.get("scale","base")))
         info = dict(base=str(args.base), base_sha256=digest(args.base), base_step=state["step"], params=sum(x.numel() for x in model.parameters()),
                     history=history, output_sha256=digest(out / "best.pt"))
         (OUTPUT / f"{args.name}-train.json").write_text(json.dumps(info, indent=2)+"\n")

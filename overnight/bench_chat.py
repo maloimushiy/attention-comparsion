@@ -133,8 +133,8 @@ def evaluate(args):
     sys.path.insert(0, str(DATA.resolve()))
     from instruction_following_eval import evaluation_lib as grader
 
-    tok = AutoTokenizer.from_pretrained(BASE, local_files_only=True, padding_side="left")
-    model = AutoModelForCausalLM.from_pretrained(BASE, local_files_only=True, torch_dtype=torch.bfloat16,
+    tok = AutoTokenizer.from_pretrained(args.base, local_files_only=True, padding_side="left")
+    model = AutoModelForCausalLM.from_pretrained(args.base, local_files_only=True, torch_dtype=torch.bfloat16,
                                                 attn_implementation="sdpa").to("cuda").eval()
     if args.adapter:
         from peft import PeftModel
@@ -168,6 +168,7 @@ def evaluate(args):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--base", type=Path, default=BASE)
     p.add_argument("--prepare", action="store_true")
     p.add_argument("--adapter", type=Path)
     p.add_argument("--output", type=Path)

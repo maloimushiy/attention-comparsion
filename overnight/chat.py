@@ -22,11 +22,10 @@ def generate(args):
     tools = tool_schemas(args.tools)
     if args.arch == "scratch":
         from tokenizers import Tokenizer
-        from scratch_lm import GPT
+        from scratch_lm import load_gpt
         checkpoint = torch.load(args.weights, map_location="cpu", weights_only=True)
         tok = Tokenizer.from_file(str(args.tokenizer))
-        model = GPT(checkpoint["mode"]).cuda().eval()
-        model.load_state_dict(checkpoint["model"])
+        model = load_gpt(checkpoint, device="cuda")
         prefix = ("Available functions:\n" + json.dumps(tools, ensure_ascii=False, separators=(",", ":")) +
                   "\n") if tools else ""
         ids = tok.encode(f"{prefix}Question: {args.prompt}\nAnswer:\n").ids

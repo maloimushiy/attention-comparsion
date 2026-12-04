@@ -7,7 +7,7 @@ from pathlib import Path
 import torch
 import torch.nn.functional as F
 
-from scratch_lm import GPT
+from scratch_lm import load_gpt
 
 
 def load(args):
@@ -15,8 +15,7 @@ def load(args):
         from tokenizers import Tokenizer
         tok = Tokenizer.from_file("results/overnight/scratch/tokenizer.json")
         ckpt = torch.load(args.weights, map_location="cpu")
-        model = GPT(ckpt["mode"]).cuda()
-        model.load_state_dict(ckpt["model"])
+        model = load_gpt(ckpt, device="cuda")
         return model.eval(), lambda s: tok.encode(s).ids
     from transformers import AutoModelForCausalLM, AutoTokenizer
     tok = AutoTokenizer.from_pretrained(args.weights, local_files_only=True)
