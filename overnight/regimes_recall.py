@@ -87,7 +87,7 @@ def check():
         )
 
 
-def model_for(mode, seed):
+def model_for(mode, seed, device="cuda"):
     torch.manual_seed(seed)
     model = RecallModel(mode if mode in ARCHIVED else "sharp")
     if mode == "full":
@@ -96,7 +96,7 @@ def model_for(mode, seed):
     elif mode in ("hot8", "product"):
         for block in model.blocks:
             block.sharp_attention = functools.partial(positive_attention, variant=mode)
-    return model.cuda()
+    return model.to(device)
 
 
 def folder_for(mode, seed):
