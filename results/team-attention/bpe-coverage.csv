@@ -8,7 +8,7 @@ team_mla32,300m,258632448,100,6400,False,False,False,False,False,False,False,100
 team_mla64,base,23893504,6400,6400,True,True,True,True,True,True,True,100 400 6400,6400,6400,6400,6400,6400,6400,6400
 team_mla64,300m,260795904,1600,6400,False,False,False,False,False,False,False,100 400 1600,1600,1600,1600,1600,1600,1600,1600
 team_course_gdn,base,29513344,6400,6400,True,True,True,True,True,True,True,100 400 6400,6400,6400,6400,6400,6400,6400,6400
-team_course_gdn,300m,332656896,100,6400,False,False,False,False,False,False,False,100,100,100,,100,100,100,
+team_course_gdn,300m,332656896,100,6400,False,False,False,False,False,False,False,100,100,100,100,100,100,100,100
 team_gdn,base,29513344,6400,6400,True,True,True,True,True,True,True,100 400 6400,6400,6400,6400,6400,6400,6400,6400
 team_gdn,300m,332656896,100,6400,False,False,False,False,False,False,False,100,,,,100,100,100,
 team_gdn2,base,32601664,6400,6400,True,True,True,True,True,True,True,100 400 800 6400,800 6400,800 6400,800 6400,800 6400,800 6400,800 6400,800 6400
