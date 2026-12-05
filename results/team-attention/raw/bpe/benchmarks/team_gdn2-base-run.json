@@ -1,0 +1,10 @@
+{
+  "checkpoint": "runs/overnight-scaling/team_gdn2-base-s723/step-006400.pt",
+  "sha256": "6d26acc3344032583cc6a8f51d047f303d33d39f2baf060f2d39dc89282ad833",
+  "questions_sha256": "69fe2abd454951bee54dfaae567fc809a3e68303869f6e08c82c51e6c43c516f",
+  "n": 1252,
+  "prediction_sha256": {
+    "team_gdn2-base-letter.jsonl": "274944a2364be53e74b18d64b00669a7471eefd0801d7bb55b4e2b38ab3f560f",
+    "team_gdn2-base-answers.jsonl": "86e3e9b4db86d8632b53aee8d2bf103f5dcaffdae67157c16ceff2d9eb500446"
+  }
+}

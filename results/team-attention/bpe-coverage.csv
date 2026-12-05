@@ -1,6 +1,6 @@
 mode,scale,parameters,last_saved_update,target_updates,pretrain_complete,heldout,performance,qa_before,sft_train,sft_tool_eval,qa_after,qa_before_steps,qa_after_steps,sft_train_steps,sft_tool_eval_steps,performance_steps,inference_steps,base_tool_generation_steps,tool_generation_steps
 team_gqa,base,24155136,6400,6400,True,True,True,True,True,True,True,100 400 6400,6400,6400,6400,100 6400,100 6400,6400,6400
-team_gqa,300m,262367232,6400,6400,True,True,True,True,False,False,False,100 400 1600 3200 6400,1600,1600,1600,6400,1600 6400,1600 6400,1600
+team_gqa,300m,262367232,6400,6400,True,True,True,True,True,True,True,100 400 1600 3200 6400,1600 6400,1600 6400,1600 6400,1600 6400,1600 6400,1600 6400,1600 6400
 team_mqa,base,23630848,6400,6400,True,True,True,True,True,True,True,100 400 6400,6400,6400,6400,6400,6400,6400,6400
 team_mqa,300m,259221504,800,6400,False,False,False,False,False,False,False,100 400 800,800,800,800,800,800,800,800
 team_mla32,base,23532800,6400,6400,True,True,True,True,True,True,True,100 400 6400,6400,6400,6400,6400,6400,6400,6400
@@ -8,12 +8,12 @@ team_mla32,300m,258632448,100,6400,False,False,False,False,False,False,False,100
 team_mla64,base,23893504,6400,6400,True,True,True,True,True,True,True,100 400 6400,6400,6400,6400,6400,6400,6400,6400
 team_mla64,300m,260795904,1600,6400,False,False,False,False,False,False,False,100 400 1600,1600,1600,1600,1600,1600,1600,1600
 team_course_gdn,base,29513344,6400,6400,True,True,True,True,True,True,True,100 400 6400,6400,6400,6400,6400,6400,6400,6400
-team_course_gdn,300m,332656896,100,6400,False,False,False,False,False,False,False,100,,,,100,100,100,
+team_course_gdn,300m,332656896,100,6400,False,False,False,False,False,False,False,100,100,100,,100,100,100,
 team_gdn,base,29513344,6400,6400,True,True,True,True,True,True,True,100 400 6400,6400,6400,6400,6400,6400,6400,6400
-team_gdn,300m,332656896,100,6400,False,False,False,False,False,False,False,100,,,,,100,100,
-team_gdn2,base,32601664,6000,6400,False,False,False,False,False,False,False,100 400 800,800,800,800,800,800,800,800
-team_gdn2,300m,363376512,100,6400,False,False,False,False,False,False,False,100,,,,,100,100,
+team_gdn,300m,332656896,100,6400,False,False,False,False,False,False,False,100,,,,100,100,100,
+team_gdn2,base,32601664,6400,6400,True,True,True,True,True,True,True,100 400 800 6400,800 6400,800 6400,800 6400,800 6400,800 6400,800 6400,800 6400
+team_gdn2,300m,363376512,100,6400,False,False,False,False,False,False,False,100,,,,100,100,100,
 team_kda,base,28440128,1600,6400,False,False,False,False,False,False,False,100 400 1600,400 1600,400 1600,400 1600,400 1600,400 1600,400 1600,400 1600
-team_kda,300m,313438080,100,6400,False,False,False,False,False,False,False,100,,,,,100,100,
+team_kda,300m,313438080,100,6400,False,False,False,False,False,False,False,100,,,,100,100,100,
 team_mamba3,base,32299264,0,6400,False,False,False,False,False,False,False,,,,,,,,
 team_mamba3,300m,,,6400,False,False,False,False,False,False,False,,,,,,,,

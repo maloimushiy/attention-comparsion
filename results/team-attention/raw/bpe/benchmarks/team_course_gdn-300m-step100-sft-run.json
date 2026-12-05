@@ -1,0 +1,10 @@
+{
+  "checkpoint": "runs/overnight/scaling-sft/team_course_gdn-300m-step100/best.pt",
+  "sha256": "fb0bb2cb710b84d996a94b46c1fe5c7fafbaabff42f073ef840e24f686cc2c7a",
+  "questions_sha256": "69fe2abd454951bee54dfaae567fc809a3e68303869f6e08c82c51e6c43c516f",
+  "n": 1252,
+  "prediction_sha256": {
+    "team_course_gdn-300m-step100-sft-letter.jsonl": "910db1af86d6914f648ae4797eb28fc8446b00751d0ba503dbed2084164e69fa",
+    "team_course_gdn-300m-step100-sft-answers.jsonl": "7eadfe09326ed22af744c330b496490ea585811b39489efee639e456bf8f0d34"
+  }
+}
