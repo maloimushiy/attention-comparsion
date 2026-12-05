@@ -65,6 +65,8 @@ recurrent,gdn2,512,62,192,40,1024,137
 recurrent,gdn2,512,62,192,40,2048,137
 recurrent,kda,512,55,192,40,1024,137
 recurrent,kda,512,55,192,40,2048,137
+recurrent,mamba3,512,64,192,40,1024,137
+recurrent,mamba3,512,64,192,40,2048,137
 recurrent,course_gdn,512,61,192,40,1024,73
 recurrent,course_gdn,512,63,192,40,2048,73
 recurrent,full,512,40,192,40,1024,73
@@ -75,3 +77,5 @@ recurrent,gdn2,512,52,192,40,1024,73
 recurrent,gdn2,512,52,192,40,2048,73
 recurrent,kda,512,62,192,40,1024,73
 recurrent,kda,512,62,192,40,2048,73
+recurrent,mamba3,512,62,192,40,1024,73
+recurrent,mamba3,512,61,192,40,2048,73

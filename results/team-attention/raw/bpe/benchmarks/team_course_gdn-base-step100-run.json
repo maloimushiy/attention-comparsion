@@ -1,0 +1,10 @@
+{
+  "checkpoint": "/home/grinchenkoeg/attention-compare-main/runs/overnight-scaling/team_course_gdn-base-s723/step-000100.pt",
+  "sha256": "71d5e26867b4361a0b63176cb1848a776d8db7027c062c7c6f8ea254e409ca86",
+  "questions_sha256": "69fe2abd454951bee54dfaae567fc809a3e68303869f6e08c82c51e6c43c516f",
+  "n": 1252,
+  "prediction_sha256": {
+    "team_course_gdn-base-step100-letter.jsonl": "910db1af86d6914f648ae4797eb28fc8446b00751d0ba503dbed2084164e69fa",
+    "team_course_gdn-base-step100-answers.jsonl": "43bce9b184d2e53a58f642364c603a9e8fe42ac1304dbdce25ebe8385e8ce88d"
+  }
+}
