@@ -14,7 +14,7 @@
 
 [Демонстрация для защиты](results/attention-regimes/demo/README.md) включает [три слайда](results/attention-regimes/demo/slides.pdf), запуск поиска по 256 ключам на CPU и повтор парного замера DSA на GPU.
 
-Задачи #7–#9 посчитаны в Colab на T4 [одним ноутбуком](experiments/issues_7_9/issues_7_9.ipynb): [дифференциальное внимание при похожих ключах](results/differential-attention/README.md), [маска с шагом против окна при одинаковом бюджете](results/strided-mask/README.md) и [потоковый кеш с первыми токенами](results/streaming-cache/README.md).
+Задачи #7–#9: [дифференциальное внимание при похожих ключах](results/differential-attention/README.md), [маска с шагом против окна при одинаковом бюджете](results/strided-mask/README.md) и [потоковый кеш с первыми токенами на нашей 27M](results/streaming-cache/README.md). Скрипты лежат в [experiments/issues_7_9](experiments/issues_7_9), по одному на задачу.
 
 [Qwen Sparse Attention на MQAR](results/qsa/README.md): выбор микроблоков ключей против выбора токенов DSA и полного внимания, качество при разном размере блока и ширине индексатора, скорость prefill и decode до 32K.
 

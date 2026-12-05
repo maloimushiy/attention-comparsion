@@ -87,7 +87,8 @@ def sha256(*arrays):
     return h.hexdigest()
 
 
-ARCHIVE = Path(__file__).resolve().parents[2] / "datasets/mqar-v1.zip"
+ROOT = Path(__file__).resolve().parents[2]
+ARCHIVE = ROOT / "datasets/mqar-v1.zip"
 COURSE = "https://github.com/On-Point-RND/transformer-architecture-generalization.git"
 COURSE_COMMIT = "30922c4100992a245a23103a790ad737ea8ede4c"
 # split, keys -> (generator seed, SHA-256 of uint16 tokens, positions and targets) from mqar-v1.zip.
@@ -242,3 +243,32 @@ def train(model, batch, steps, dev, log=print):
 
 def parameters(model):
     return sum(p.numel() for p in model.parameters())
+
+
+def plt():
+    """matplotlib.pyplot with the non-interactive backend."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as pyplot
+    return pyplot
+
+
+def limit_resources(gpu_fraction=0.6, threads=4):
+    """Keep a laptop usable while experiments run.
+
+    Caps this process at `gpu_fraction` of the GPU memory (an over-limit allocation raises a Python
+    OutOfMemoryError instead of pushing the display driver into paging), limits CPU threads and,
+    on Windows, lowers the process priority.
+    """
+    import os
+    import sys
+    torch.set_num_threads(threads)
+    if torch.cuda.is_available():
+        torch.cuda.set_per_process_memory_fraction(gpu_fraction)
+    if sys.platform == "win32":
+        import ctypes
+        below_normal = 0x00004000
+        ctypes.windll.kernel32.SetPriorityClass(ctypes.windll.kernel32.GetCurrentProcess(), below_normal)
+    else:
+        os.nice(5)
+    return dict(gpu_fraction=gpu_fraction, threads=threads)

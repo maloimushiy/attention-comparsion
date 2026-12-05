@@ -1,34 +1,38 @@
 """Issue #7: differential attention against a softmax control on MQAR with similar keys.
 
-Each key is a pair of tokens "a b" written as "a b v". A similar distractor shares one of the two
-tokens with a queried key: "a b' v'" or "a' b v'". Test sequences keep the target writes, queries and
-noise fixed and only fill reserved write slots with 0, 1, 2, 4 or 8 distractors per key. The stress
-test reserves room for 24 distractors per key, three times the training maximum, and lengthens the
-write region accordingly; the models have no positional encoding, so only the content changes.
+Each key is K tokens "t1 … tK", written as "t1 … tK v"; token i of a key comes from its own vocabulary
+range. A similar distractor differs from a queried key in exactly one token, the position cycling from
+the last one. Test sequences keep the target writes, queries and noise fixed and only fill reserved
+write slots with 0, 1, 2, 4 or 8 distractors per key. The stress test reserves room for 24 distractors
+per key, three times the training maximum, and lengthens the write region accordingly; the models have
+no positional encoding, so only the content changes.
+
+K = 2 is the first setup (both models at the ceiling). K = 4 makes a distractor share three of the four
+key tokens, so the summed address of a distractor matches the query by 3/4. The generator draws the
+random numbers in the same order for every K, so K = 2 reproduces the first training streams bit for bit.
+
+    python diff_attention.py                 # K = 2 -> results/differential-attention
+    python diff_attention.py --key-len 4     # K = 4 -> results/differential-attention/key4
 """
+import argparse
 import math
+from dataclasses import dataclass
+from pathlib import Path
 
 import numpy as np
 import torch
 from torch import nn
 import torch.nn.functional as F
 
-from common import HintModel, heads, merge
+from common import (ROOT, SEEDS, HintModel, device, limit_resources, heads, merge, metadata, parameters, plt, sha256,
+                    train, write_csv, write_json)
 
 VOCAB = 1024
-LENGTH = 512
 KEYS = 16
 LEVELS = (0, 1, 2, 4, 8)
 DMAX = max(LEVELS)
-SLOTS = KEYS * (1 + DMAX)            # three-token write slots
-WRITE_END = 3 * SLOTS                # 432
-PAIRS = (LENGTH - WRITE_END) // 2    # places for two-token queries
-FIRST = np.arange(1, 256)
-SECOND = np.arange(256, 512)
 VALUES = np.arange(512, 1024)
-# Noise never contains a second key token, so it cannot form a key bigram.
-NOISE = np.r_[np.arange(1, 256), np.arange(512, 1024)]
-QUERY_REGION = LENGTH - WRITE_END
+PLACES = 40                            # places for the K-token queries after the write region
 TEST_SEED = 905771
 TEST_SIZE = 512
 STRESS_SEED = 905772
@@ -36,70 +40,95 @@ STRESS_DMAX = 24
 STRESS_LEVELS = (0, 8, 16, 24)
 
 
-def geometry(dmax):
-    """End of the write region and total length for a given distractor capacity per key."""
-    write_end = 3 * KEYS * (1 + dmax)
-    return write_end, write_end + QUERY_REGION
+@dataclass(frozen=True)
+class Task:
+    key_len: int = 2
+
+    @property
+    def ranges(self):
+        """Vocabulary of each key position: 1–511 split into key_len ranges (K = 2: 1–255, 256–511)."""
+        k = self.key_len
+        return [np.arange(max(1, j * 512 // k), (j + 1) * 512 // k) for j in range(k)]
+
+    @property
+    def noise(self):
+        """Noise never contains a last-position key token, so it cannot form a whole key."""
+        return np.concatenate([*self.ranges[:-1], VALUES])
+
+    @property
+    def query_region(self):
+        return self.key_len * PLACES
+
+    def geometry(self, dmax):
+        """End of the write region and total length for a given distractor capacity per key."""
+        write_end = (self.key_len + 1) * KEYS * (1 + dmax)
+        return write_end, write_end + self.query_region
+
+    def differs_at(self, dmax):
+        """Key position each distractor changes: the last one first (K = 2: even -> 2nd, odd -> 1st)."""
+        return self.key_len - 1 - np.arange(dmax) % self.key_len
 
 
-def base_examples(n, seed, dmax=DMAX):
+def base_examples(task, n, seed, dmax=DMAX):
     """Target keys, distractor keys, slots, queries and noise. Rendering adds a distractor level."""
     rng = np.random.default_rng(seed)
-    half = dmax // 2
+    k = task.key_len
+    where = task.differs_at(dmax)
+    counts = [int((where == j).sum()) for j in range(k)]
     slots_total = KEYS * (1 + dmax)
-    out = {k: np.zeros(shape, np.int64) for k, shape in dict(
-        a=(n, KEYS), b=(n, KEYS), value=(n, KEYS), slot=(n, KEYS), order=(n, KEYS), pair=(n, KEYS),
-        da=(n, KEYS, dmax), db=(n, KEYS, dmax), dvalue=(n, KEYS, dmax), dslot=(n, KEYS, dmax),
-        noise=(n, QUERY_REGION)).items()}
+    out = {name: np.zeros(shape, np.int64) for name, shape in dict(
+        key=(n, KEYS, k), value=(n, KEYS), slot=(n, KEYS), order=(n, KEYS), place=(n, KEYS),
+        dkey=(n, KEYS, dmax, k), dvalue=(n, KEYS, dmax), dslot=(n, KEYS, dmax),
+        noise=(n, task.query_region)).items()}
     for i in range(n):
-        a = rng.choice(FIRST, KEYS, replace=False)
-        b = rng.choice(SECOND, KEYS, replace=False)
+        key = np.stack([rng.choice(r, KEYS, replace=False) for r in task.ranges], -1)
         values = rng.choice(VALUES, KEYS * (1 + dmax), replace=False)
-        new_a = rng.choice(np.setdiff1d(FIRST, a), KEYS * half, replace=False).reshape(KEYS, half)
-        new_b = rng.choice(np.setdiff1d(SECOND, b), KEYS * half, replace=False).reshape(KEYS, half)
-        # Even distractors share the first token, odd ones the second token.
-        da = np.empty((KEYS, dmax), np.int64)
-        db = np.empty((KEYS, dmax), np.int64)
-        da[:, 0::2], db[:, 0::2] = a[:, None], new_b
-        da[:, 1::2], db[:, 1::2] = new_a, b[:, None]
+        new = [rng.choice(np.setdiff1d(r, key[:, j]), KEYS * counts[j], replace=False).reshape(KEYS, counts[j])
+               for j, r in enumerate(task.ranges)]
+        dkey = np.repeat(key[:, None, :], dmax, 1)
+        for j in range(k):
+            dkey[:, where == j, j] = new[j]
         slots = rng.permutation(slots_total)
-        out["a"][i], out["b"][i], out["value"][i] = a, b, values[:KEYS]
-        out["da"][i], out["db"][i], out["dvalue"][i] = da, db, values[KEYS:].reshape(KEYS, dmax)
+        out["key"][i], out["value"][i] = key, values[:KEYS]
+        out["dkey"][i], out["dvalue"][i] = dkey, values[KEYS:].reshape(KEYS, dmax)
         out["slot"][i], out["dslot"][i] = slots[:KEYS], slots[KEYS:].reshape(KEYS, dmax)
         out["order"][i] = rng.permutation(KEYS)
-        out["pair"][i] = np.sort(rng.choice(PAIRS, KEYS, replace=False))
-        out["noise"][i] = rng.choice(NOISE, QUERY_REGION)
+        out["place"][i] = np.sort(rng.choice(PLACES, KEYS, replace=False))
+        out["noise"][i] = rng.choice(task.noise, task.query_region)
     return out
 
 
-def render(base, levels):
+def render(task, base, levels):
     """tokens, prediction positions, targets and the queried key index for the given levels."""
-    n = len(levels)
-    write_end, length = geometry(base["da"].shape[2])
+    n, k = len(levels), task.key_len
+    write_end, length = task.geometry(base["dkey"].shape[2])
     x = np.zeros((n, length), np.int64)
     rows = np.arange(n)[:, None]
-    for name, offset in (("a", 0), ("b", 1), ("value", 2)):
-        x[rows, 3 * base["slot"] + offset] = base[name]
+    for j in range(k):
+        x[rows, (k + 1) * base["slot"] + j] = base["key"][..., j]
+    x[rows, (k + 1) * base["slot"] + k] = base["value"]
     for level in np.unique(levels):
         if level == 0:
             continue
         sel = np.nonzero(levels == level)[0]
         r = sel[:, None, None]
-        for name, offset in (("da", 0), ("db", 1), ("dvalue", 2)):
-            x[r, 3 * base["dslot"][sel, :, :level] + offset] = base[name][sel, :, :level]
+        slot = (k + 1) * base["dslot"][sel, :, :level]
+        for j in range(k):
+            x[r, slot + j] = base["dkey"][sel, :, :level, j]
+        x[r, slot + k] = base["dvalue"][sel, :, :level]
     x[:, write_end:] = base["noise"][:n]
-    start = write_end + 2 * base["pair"]
+    start = write_end + k * base["place"]
     order = base["order"]
-    x[rows, start] = np.take_along_axis(base["a"], order, 1)
-    x[rows, start + 1] = np.take_along_axis(base["b"], order, 1)
-    return x, start + 1, np.take_along_axis(base["value"], order, 1), order
+    for j in range(k):
+        x[rows, start + j] = np.take_along_axis(base["key"][..., j], order, 1)
+    return x, start + k - 1, np.take_along_axis(base["value"], order, 1), order
 
 
-def train_set(seed, examples):
+def train_set(task, seed, examples):
     """Training stream shared by both models of a seed; the level is drawn per sequence."""
-    base = base_examples(examples, 100000 + seed)
+    base = base_examples(task, examples, 100000 + seed)
     levels = np.random.default_rng(200000 + seed).choice(LEVELS, examples)
-    x, pos, y, _ = render(base, levels)
+    x, pos, y, _ = render(task, base, levels)
     return x.astype(np.int16), pos, y
 
 
@@ -164,21 +193,22 @@ class SoftmaxAttention(nn.Module):
                                                     is_causal=True))
 
 
-def build(arch, seed):
+def build(arch, seed, task=Task()):
+    """The address sums projections of the key_len tokens of a key (the MQAR hint generalised)."""
     torch.manual_seed(seed)
     if arch == "softmax":
-        return HintModel(lambda i: SoftmaxAttention(), order=2)
+        return HintModel(lambda i: SoftmaxAttention(), order=task.key_len)
     if arch == "diff":
-        return HintModel(lambda i: DiffAttention(i), order=2)
+        return HintModel(lambda i: DiffAttention(i), order=task.key_len)
     raise ValueError(arch)
 
 
 @torch.inference_mode()
-def evaluate(model, dev, base, batch=32, levels=LEVELS):
+def evaluate(model, dev, task, base, batch=32, levels=LEVELS):
     """Counts per distractor level: correct, value of a similar key, value of another key, other."""
     rows = []
     for level in levels:
-        x, pos, y, order = render(base, np.full(len(base["a"]), level))
+        x, pos, y, order = render(task, base, np.full(len(base["key"]), level))
         counts = dict(level=level, queries=y.size, correct=0, similar=0, other_key=0, other=0, exact=0)
         for s in range(0, len(x), batch):
             xb, pb = (torch.as_tensor(a[s:s + batch], device=dev) for a in (x, pos))
@@ -198,3 +228,121 @@ def evaluate(model, dev, base, batch=32, levels=LEVELS):
         counts["accuracy_pct"] = 100 * counts["correct"] / counts["queries"]
         rows.append(counts)
     return rows
+
+
+# ---------------------------------------------------------------- experiment
+
+def _checks():
+    import checks  # checks imports this module, so import it lazily
+    return checks
+
+
+def run_differential(out, task=Task(), seeds=SEEDS, steps=1200, batch=16, dev=None, log=print):
+    out, dev = Path(out), dev or device()
+    write_json(out / "checks.json", dict(attention=_checks().check_diff_attention(),
+                                         data=_checks().check_diff_data(task)))
+    test = base_examples(task, TEST_SIZE, TEST_SEED)
+    length = task.geometry(DMAX)[1]
+    rows, runs = [], []
+    for seed in seeds:
+        x, pos, y = train_set(task, seed, steps * batch)
+        for arch in ("softmax", "diff"):
+            log(f"[issue 7] K={task.key_len} {arch}, seed {seed}")
+            model = build(arch, seed, task).to(dev)
+            info = train(model, lambda i: (x[batch * i:batch * (i + 1)].astype(np.int64),
+                                           pos[batch * i:batch * (i + 1)], y[batch * i:batch * (i + 1)]),
+                         steps, dev, log)
+            rows += [dict(arch=arch, seed=seed, **r) for r in evaluate(model, dev, task, test)]
+            runs.append(dict(arch=arch, seed=seed, parameters=parameters(model), batch=batch,
+                             train_tokens=steps * batch * length, supervised_queries=steps * batch * KEYS,
+                             train_stream_sha256=sha256(x, pos, y),
+                             lambda_final=[float(b.attention.lam()) for b in model.blocks] if arch == "diff" else None,
+                             **info))
+            torch.save(model.state_dict(), out / f"{arch}-s{seed}.pt")
+            write_csv(out / "by-seed.csv", rows)
+    write_json(out / "runs.json", dict(meta=metadata(), key_len=task.key_len, length=length, keys=KEYS,
+                                       levels=LEVELS, test_seed=TEST_SEED, test_sequences=TEST_SIZE, runs=runs))
+    summary = level_summary(rows, LEVELS)
+    write_csv(out / "summary.csv", summary)
+    plot_levels(summary, LEVELS, out / "accuracy.png", f"Keys of {task.key_len} tokens, length {length}, "
+                "levels seen in training")
+    return summary
+
+
+def run_differential_stress(out, task=Task(), seeds=SEEDS, dev=None):
+    """The trained checkpoints on up to 24 similar distractors per key; training saw at most 8."""
+    out, dev = Path(out), dev or device()
+    write_json(out / "stress-checks.json", _checks().check_diff_data(task, 16, STRESS_DMAX, STRESS_LEVELS))
+    base = base_examples(task, TEST_SIZE, STRESS_SEED, STRESS_DMAX)
+    length = task.geometry(STRESS_DMAX)[1]
+    rows = []
+    for seed in seeds:
+        for arch in ("softmax", "diff"):
+            model = build(arch, seed, task).to(dev)
+            model.load_state_dict(torch.load(out / f"{arch}-s{seed}.pt", map_location=dev))
+            model.eval()
+            rows += [dict(arch=arch, seed=seed, length=length, **r)
+                     for r in evaluate(model, dev, task, base, levels=STRESS_LEVELS)]
+    write_csv(out / "stress-by-seed.csv", rows)
+    summary = level_summary(rows, STRESS_LEVELS)
+    write_csv(out / "stress-summary.csv", summary)
+    plot_levels(summary, STRESS_LEVELS, out / "stress.png", f"Keys of {task.key_len} tokens, length {length}, "
+                "up to 3× the training level")
+    return summary
+
+
+def level_summary(rows, levels):
+    summary = []
+    for arch in ("softmax", "diff"):
+        for level in levels:
+            group = [r for r in rows if r["arch"] == arch and r["level"] == level]
+            total = {k: sum(r[k] for r in group) for k in ("queries", "correct", "similar", "other_key", "other", "exact")}
+            acc = [r["accuracy_pct"] for r in group]
+            summary.append(dict(arch=arch, level=level, seeds=len(group), accuracy_mean_pct=float(np.mean(acc)),
+                                accuracy_min_pct=min(acc), accuracy_max_pct=max(acc), **total))
+    return summary
+
+
+def plot_levels(summary, levels, path, title):
+    pyplot = plt()
+    fig, axes = pyplot.subplots(1, 2, figsize=(11, 4))
+    for arch, label in (("softmax", "Softmax 4×32"), ("diff", "Differential 2×(2×32)")):
+        s = [r for r in summary if r["arch"] == arch]
+        axes[0].errorbar(levels, [r["accuracy_mean_pct"] for r in s],
+                         yerr=[[r["accuracy_mean_pct"] - r["accuracy_min_pct"] for r in s],
+                               [r["accuracy_max_pct"] - r["accuracy_mean_pct"] for r in s]],
+                         marker="o", capsize=3, label=label)
+        axes[1].plot(levels, [100 * r["similar"] / r["queries"] for r in s], marker="o", label=label)
+    axes[0].set(xlabel="Similar distractors per key", ylabel="Accuracy, % (mean, min–max over seeds)",
+                xticks=levels)
+    axes[1].set(xlabel="Similar distractors per key", ylabel="Answered with a similar key's value, %",
+                xticks=levels)
+    for ax in axes:
+        ax.grid(alpha=.3)
+        ax.legend()
+        ax.ticklabel_format(axis="y", useOffset=False, style="plain")
+    fig.suptitle(title)
+    fig.tight_layout()
+    fig.savefig(path, dpi=150)
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Issue #7: differential attention against softmax on MQAR with similar keys.")
+    parser.add_argument("--key-len", type=int, default=2, help="tokens per key (2: the first setup)")
+    parser.add_argument("--out", type=Path, help="default results/differential-attention, /key<K> for K != 2")
+    parser.add_argument("--seeds", type=int, nargs="+", default=list(SEEDS))
+    parser.add_argument("--steps", type=int, default=1200)
+    parser.add_argument("--stress-only", action="store_true", help="reuse the checkpoints in --out, run the stress test")
+    parser.add_argument("--gpu-fraction", type=float, default=0.6, help="cap on this process's GPU memory")
+    args = parser.parse_args()
+    limit_resources(args.gpu_fraction)
+    task = Task(args.key_len)
+    out = args.out or ROOT / "results/differential-attention" / ("" if args.key_len == 2 else f"key{args.key_len}")
+    out.mkdir(parents=True, exist_ok=True)
+    if not args.stress_only:
+        run_differential(out, task, args.seeds, args.steps)
+    run_differential_stress(out, task, args.seeds)
+
+
+if __name__ == "__main__":
+    main()

@@ -39,31 +39,36 @@ def check_diff_attention(seed=0):
     return out
 
 
-def check_diff_data(n=64, dmax=da.DMAX, levels=da.LEVELS):
-    """Answers by dictionary lookup, no accidental key bigrams, paired levels differ only in slots."""
-    base = da.base_examples(n, 1, dmax)
-    write_end, _ = da.geometry(dmax)
+def check_diff_data(task=da.Task(), n=64, dmax=da.DMAX, levels=da.LEVELS):
+    """Answers by dictionary lookup, no accidental whole keys, a distractor differs from its key in one
+    token, paired levels differ only in the distractor slots."""
+    k = task.key_len
+    base = da.base_examples(task, n, 1, dmax)
+    write_end, _ = task.geometry(dmax)
     previous = None
     for level in levels:
-        x, pos, y, order = da.render(base, np.full(n, level))
+        x, pos, y, order = da.render(task, base, np.full(n, level))
         for i in range(n):
             writes = {}
-            for s in range(write_end // 3):
-                a, b, v = x[i, 3 * s:3 * s + 3]
-                if a:
-                    assert (a, b) not in writes, "duplicate key"
-                    writes[a, b] = v
+            for s in range(write_end // (k + 1)):
+                *key, v = x[i, (k + 1) * s:(k + 1) * (s + 1)]
+                if key[0]:
+                    assert tuple(key) not in writes, "duplicate key"
+                    writes[tuple(key)] = v
             assert len(writes) == da.KEYS * (1 + level)
+            targets = {tuple(key) for key in base["key"][i]}
+            for key in set(writes) - targets:
+                assert min(sum(a != b for a, b in zip(key, t)) for t in targets) == 1, "distractor not similar"
             for p, target in zip(pos[i], y[i]):
-                assert writes[x[i, p - 1], x[i, p]] == target
+                assert writes[tuple(x[i, p - k + 1:p + 1])] == target
             region = x[i, write_end:]
-            bigrams = {(a, b) for a, b in zip(region[:-1], region[1:])}
-            assert len(bigrams & set(writes)) == da.KEYS, "noise forms a key"
+            grams = {tuple(region[j:j + k]) for j in range(len(region) - k + 1)}
+            assert len(grams & set(writes)) == da.KEYS, "noise forms a key"
         if previous is not None:
             changed = previous != x
             assert not changed[:, write_end:].any()
         previous = x
-    return dict(examples=n, distractor_capacity=dmax, length=x.shape[1], levels=list(levels))
+    return dict(key_len=k, examples=n, distractor_capacity=dmax, length=x.shape[1], levels=list(levels))
 
 
 def check_strided_mask(seed=0):
