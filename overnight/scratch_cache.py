@@ -4,7 +4,7 @@ from dataclasses import dataclass
 import torch
 import torch.nn.functional as F
 
-from scratch_lm import prefix_attention, rotary
+from scratch_lm import TEAM_MODES, prefix_attention, rotary
 from recall_model import window_attention
 from linear_decode import triton_step
 
@@ -36,6 +36,33 @@ class Cache:
         return sum(x.numel() * x.element_size() for x in tensors)
 
 
+@dataclass
+class TeamCache:
+    layers: list
+    position: int
+    capacity: int
+    batch: int
+
+    def bytes(self):
+        from attention_lab.model import state_bytes
+
+        return state_bytes(self.layers)
+
+
+def team_forward(model, ids, cache):
+    x = model.embed(ids).bfloat16()
+    with torch.autocast("cuda", dtype=torch.bfloat16):
+        for i, block in enumerate(model.blocks):
+            y, state, _ = block.mixer(block.ln1(x), cache=cache.layers[i], use_cache=True,
+                                      offset=cache.position, capacity=cache.capacity)
+            cache.layers[i] = state
+            x = x + y
+            x = x + block.mlp(block.ln2(x))
+        logits = F.linear(model.norm(x[:, -1]), model.embed.weight)
+    cache.position += ids.size(1)
+    return logits
+
+
 def qkv(layer, x, cos, sin, normalized=None):
     batch, length, width = x.shape
     q,k,v = layer.qkv(layer.ln1(x) if normalized is None else normalized).reshape(batch,length,3,layer.heads,width//layer.heads).permute(2,0,3,1,4)
@@ -63,6 +90,11 @@ def prefill(model, ids, capacity, *, reuse=None):
     if model.training or not ids.is_cuda or ids.ndim != 2 or not 1 <= ids.shape[1] <= capacity:
         raise ValueError("Expected a CUDA eval model and an input of length 1..capacity")
     batch, length = ids.shape
+    if model.mode in TEAM_MODES:
+        if reuse is not None:
+            raise ValueError("Team mixers manage their own prefill cache")
+        cache = TeamCache([None] * len(model.blocks), 0, capacity, batch)
+        return team_forward(model, ids, cache), cache
     if reuse is not None:
         if model.mode not in ("full","dsa") or reuse.capacity != capacity or len(reuse.layers) != len(model.blocks):
             raise ValueError("Cache reuse requires a matching dense or DSA cache")
@@ -133,6 +165,10 @@ def prefill(model, ids, capacity, *, reuse=None):
 
 @torch.inference_mode()
 def decode(model, ids, cache):
+    if model.mode in TEAM_MODES:
+        if model.training or ids.shape != (cache.batch, 1) or cache.position >= cache.capacity:
+            raise ValueError("Expected one token per cached sequence and free cache capacity")
+        return team_forward(model, ids, cache)
     pos = cache.position
     if model.training or ids.shape != (cache.layers[0].keys.size(0),1) or pos >= cache.capacity:
         raise ValueError("Expected one token per cached sequence and free cache capacity")

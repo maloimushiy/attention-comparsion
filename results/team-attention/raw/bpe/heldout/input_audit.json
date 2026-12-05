@@ -1,0 +1,67 @@
+{
+  "steps": 6400,
+  "data_seed": 19073,
+  "files": {
+    "fineweb/train": {
+      "tokens": 180001276,
+      "documents": 104143,
+      "ids_sha256": "13ab05c8c2183ae64c9e48b0a60bcec7425cffa3fa6030b0e6785124063d9607",
+      "offsets_sha256": "017eebd26308740e78c3eef04627fdb17e6fb6d24d9315d45c686e8796ce7724"
+    },
+    "fineweb/val": {
+      "tokens": 2500585,
+      "documents": 1569,
+      "ids_sha256": "6ec9dbc9a9838031bd4aa1f8aff585de9fd1bb13c98407b88a590a460592e340",
+      "offsets_sha256": "26c784c48fd69ac357eeae9a693b9024dd077c8407d50d5a118dc9d27298b5a5"
+    },
+    "fineweb/test": {
+      "tokens": 2500149,
+      "documents": 1171,
+      "ids_sha256": "f34a6661df3476f3a46093a6aaeee7ba1b066314cdee6843576196cdad83e685",
+      "offsets_sha256": "f7f3581b2491d917334530061da5fc9f6b162e876996c6afd38e8526bedb506b"
+    },
+    "pg19/train": {
+      "tokens": 76941221,
+      "documents": 512,
+      "ids_sha256": "f026071c388fbbba7c91dcb8e57f8686a50e2b5bc021f56801fbb38c598e206c",
+      "offsets_sha256": "6ced43daa801aef6bb7aa813785fbf5275b2c31506aa741f7827ba1ffea91b00"
+    },
+    "pg19/val": {
+      "tokens": 2211969,
+      "documents": 16,
+      "ids_sha256": "8eb4a77c3b3fe13c11793fe55428021095339c3602c9ca9e0ccd13f8626f9a3e",
+      "offsets_sha256": "9e762233a91beb55a26393f757e6cb3144f0838e28d9cf6cbfdede8c5d7c4bb9"
+    },
+    "pg19/test": {
+      "tokens": 2301920,
+      "documents": 16,
+      "ids_sha256": "fd0860593eaa7c79ae9fef36bcbd56adca2e137a51fc3a7ffb0b328c688e54aa",
+      "offsets_sha256": "e5d7ea9f432946de5e0150968432d5e5ed68a5b416c8d997ab56ce5cdf70607e"
+    }
+  },
+  "sample": {
+    "fineweb": {
+      "predicted_positions": 50790400,
+      "distinct_corpus_positions": 44334604,
+      "revisited_positions": 6455796,
+      "documents_touched": 47383,
+      "schedule_and_input_sha256": "7b3604c299be5399c65a63c795eaba75047f9475903d8a564f744cbeeecf64bc",
+      "steps_by_context": {
+        "1024": 3840,
+        "2048": 1120
+      }
+    },
+    "pg19": {
+      "predicted_positions": 14745600,
+      "distinct_corpus_positions": 13419966,
+      "revisited_positions": 1325634,
+      "documents_touched": 512,
+      "schedule_and_input_sha256": "9a9464110a3739e7a96afd0cc5020db533838e224b254cc4a1fa2eef874af302",
+      "steps_by_context": {
+        "1024": 960,
+        "2048": 280,
+        "10240": 200
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "chunk_output_max_abs": 0.0025668740272521973,
+  "chunk_state_max_abs": 0.0014909803867340088,
+  "gradient_max_abs": {
+    "q": 0.0010176002979278564,
+    "k": 0.0024760663509368896,
+    "v": 0.0010413825511932373,
+    "g": 0.0019015073776245117,
+    "beta": 0.0010802000761032104,
+    "initial_state": 0.0005541592836380005
+  },
+  "split_output_max_abs": 0.00244140625,
+  "split_state_max_abs": 0.001508951187133789,
+  "layer_output_max_abs": 0.00390625,
+  "layer_gradient_max_abs": 0.01953125,
+  "layer_split_max_abs": 0.00390625
+}

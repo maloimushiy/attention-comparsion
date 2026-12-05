@@ -149,6 +149,47 @@ class Layer(nn.Module):
         return x + self.mlp(self.ln2(x))
 
 
+TEAM_MODES = ("team_gqa", "team_mqa", "team_mla32", "team_mla64", "team_gdn", "team_gdn2", "team_kda", "team_mamba3", "team_course_gdn")
+
+
+class TeamLayer(nn.Module):
+    """Use the pinned team mixer inside the scaling suite's pre-norm GPT backbone."""
+    def __init__(self, mode, width, heads, layers, index):
+        super().__init__()
+        from attention_lab.model import Config, DotOrLinear, OfficialMixer
+        from attention_lab.mla import MLAMixer
+
+        name = mode.removeprefix("team_")
+        config = Config("full" if name.startswith("mla") or name == "course_gdn" else name,
+                        width=width, heads=heads, head_dim=width // heads, kv_heads=2,
+                        state_dim=width // heads, layers=layers, vocab=VOCAB, sdpa_backend="flash")
+        if name.startswith("mla"):
+            self.mixer = MLAMixer(config, rank=int(name[3:]), rope_dim=16)
+        elif name == "course_gdn":
+            from attention_lab.gdn_course import CourseMixer, load_course
+            course = load_course()
+            cfg = course.Config(n_embd=width, n_head=heads, n_layer=layers, block_size=10240,
+                                vocab_size=VOCAB, dropout=0., bias=False, expand_k=1., expand_v=1.,
+                                scan_kernel="fla", chunk_size=64)
+            self.mixer = CourseMixer(course.GatedDeltaNet(cfg, layer_idx=index), course.gated_delta_scan, "fla")
+        elif name == "mamba3":
+            from attention_lab.mamba_portable import PortableMamba3
+            self.mixer = PortableMamba3(config)
+        elif name in ("gdn", "gdn2", "kda"):
+            self.mixer = OfficialMixer(config)
+        else:
+            self.mixer = DotOrLinear(config)
+        self.ln1 = nn.LayerNorm(width)
+        self.ln2 = nn.LayerNorm(width)
+        self.mlp = nn.Sequential(nn.Linear(width, width * 4), nn.GELU(approximate="tanh"),
+                                 nn.Linear(width * 4, width))
+
+    def forward(self, x, cos, sin):
+        y, _, _ = self.mixer(self.ln1(x))
+        x = x + y
+        return x + self.mlp(self.ln2(x))
+
+
 class GPT(nn.Module):
     def __init__(self, mode, scale="base"):
         super().__init__()
@@ -157,14 +198,19 @@ class GPT(nn.Module):
         self.dim = width // heads
         self.checkpoint_from_length = None
         self.embed = nn.Embedding(VOCAB, width)
-        self.blocks = nn.ModuleList(Layer(mode, width, heads) for _ in range(layers))
+        if mode in TEAM_MODES:
+            self.blocks = nn.ModuleList(TeamLayer(mode, width, heads, layers, i) for i in range(layers))
+        else:
+            self.blocks = nn.ModuleList(Layer(mode, width, heads) for _ in range(layers))
         self.norm = nn.LayerNorm(width)
         self.apply(self.init)
         for block in self.blocks:
             if mode == "dsa":
                 nn.init.zeros_(block.indexer.gate.weight)
                 nn.init.constant_(block.indexer.gate.bias, 0.5)
-            nn.init.normal_(block.out.weight, std=0.02 / (2 * layers) ** 0.5)
+            out = block.mixer.out if mode in ("team_gqa", "team_mqa", "team_mla32", "team_mla64") else getattr(block, "out", None)
+            if out is not None:
+                nn.init.normal_(out.weight, std=0.02 / (2 * layers) ** 0.5)
             nn.init.normal_(block.mlp[-1].weight, std=0.02 / (2 * layers) ** 0.5)
 
     @staticmethod

@@ -87,8 +87,11 @@ def recall():
 
 
 def main():
+    from bpe_tables import build
+
     shakespeare()
     recall()
+    build(RAW/"bpe", ROOT/"results/scaling", save, records)
     save("performance.csv", [json.loads(p.read_text()) for p in sorted((RAW/"performance").glob("*.json"))])
 
 

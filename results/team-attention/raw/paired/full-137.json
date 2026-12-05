@@ -1,0 +1,101 @@
+{
+  "arch": "full",
+  "seed": 137,
+  "parameters": 459392,
+  "gpu": "NVIDIA RTX A4000",
+  "torch": "2.8.0+cu128",
+  "training": {
+    "train_seconds": 40.790730848908424,
+    "train_wall_ms": 33.99227570742369,
+    "training_tokens": 9830400,
+    "train_peak_bytes": 165147136,
+    "training_stream_sha256": "e08c3d6cc7f00f7050e600f3ffc6d4f1f8ee05b1f0a6b53dfb1947425afa0da6"
+  },
+  "sha256": "0b634fa9aead173b87d5ec9b75ad6127ef0174591d6ca3b60a96a38c47cd4f66",
+  "rows": [
+    {
+      "split": "test",
+      "length": 512,
+      "keys": 8,
+      "examples": 256,
+      "seed": 906291,
+      "sha256": "1e9f918e146e5c328e031d81b70a3d3ef5b4240f8bc2b51be8cd9fce72d7634f",
+      "queries": 2048,
+      "correct": 198,
+      "exact": 0,
+      "swap_correct": 214,
+      "both_correct": 22,
+      "stale": 187
+    },
+    {
+      "split": "test",
+      "length": 512,
+      "keys": 32,
+      "examples": 256,
+      "seed": 906315,
+      "sha256": "088889147ad5f636f6ad6e872974076557900914a95de5b224794c0b3f77f67a",
+      "queries": 8192,
+      "correct": 219,
+      "exact": 0,
+      "swap_correct": 207,
+      "both_correct": 12,
+      "stale": 162
+    },
+    {
+      "split": "test",
+      "length": 512,
+      "keys": 128,
+      "examples": 256,
+      "seed": 906411,
+      "sha256": "7bbc0fd8ae50b7d1d0b6a888a86ba0c5f51ea1a969ce8242f2702d2eb925d447",
+      "queries": 32768,
+      "correct": 282,
+      "exact": 0,
+      "swap_correct": 288,
+      "both_correct": 8,
+      "stale": 147
+    },
+    {
+      "split": "test",
+      "length": 1024,
+      "keys": 256,
+      "examples": 128,
+      "seed": 907051,
+      "sha256": "d7fab549c30c30f43563bd1968db1ee131a8bb4393cdf2f828103f37690c5d2a",
+      "queries": 32768,
+      "correct": 122,
+      "exact": 0,
+      "swap_correct": 124,
+      "both_correct": 0,
+      "stale": 105
+    },
+    {
+      "split": "test",
+      "length": 1536,
+      "keys": 384,
+      "examples": 128,
+      "seed": 907691,
+      "sha256": "11ce0ae3085caf903974a267c9fba9bf7c54e8d4d58cffe77ca3cc8a41fe5717",
+      "queries": 49152,
+      "correct": 119,
+      "exact": 0,
+      "swap_correct": 130,
+      "both_correct": 1,
+      "stale": 83
+    },
+    {
+      "split": "test",
+      "length": 2048,
+      "keys": 384,
+      "examples": 128,
+      "seed": 908203,
+      "sha256": "b532804160a10f6d880f002784a7134a133d8e9add846404fff2aeca509f5986",
+      "queries": 49152,
+      "correct": 127,
+      "exact": 0,
+      "swap_correct": 123,
+      "both_correct": 1,
+      "stale": 110
+    }
+  ]
+}

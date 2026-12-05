@@ -114,7 +114,7 @@ def train_bench(checkpoint, microbatch, checkpoint_from):
         model.checkpoint_from_length = checkpoint_from
         seq = torch.randint(0,4096,(TOKENS_PER_STEP//length,length+1),
                             generator=torch.Generator().manual_seed(1973))
-        if model.blocks[0].mode=="dsa":
+        if model.mode=="dsa":
             from dsa_transfer import optimizers as dsa_optimizers, update as dsa_update
             optim = dsa_optimizers(model)
             step = 0

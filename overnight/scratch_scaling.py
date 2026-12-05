@@ -13,7 +13,7 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
-from scratch_lm import GPT, TOKENS_PER_STEP, VOCAB, save
+from scratch_lm import GPT, TEAM_MODES, TOKENS_PER_STEP, VOCAB, save
 
 RUN = Path("runs/overnight-scaling")
 MILESTONES = (100, 200, 400, 800, 1600, 3200, 6400, 12800)
@@ -166,7 +166,7 @@ def publish(folder, payload, row, final_step):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("mode", choices=("full", "hybrid"))
+    parser.add_argument("mode", choices=("full", "hybrid", *TEAM_MODES))
     parser.add_argument("--scale", choices=("base", "300m"), required=True)
     parser.add_argument("--seed", type=int, default=723)
     parser.add_argument("--data-seed", type=int, default=19073)

@@ -4,7 +4,7 @@ set -euo pipefail
 mode=${1:?full or hybrid}
 scale=${2:?base or 300m}
 phase=${3:?train or score}
-case "$mode" in full|hybrid|dsa) ;; *) exit 2 ;; esac
+case "$mode" in full|hybrid|dsa|team_gqa|team_mqa|team_mla32|team_mla64|team_course_gdn|team_gdn|team_gdn2|team_kda|team_mamba3) ;; *) exit 2 ;; esac
 case "$scale" in base) microbatch=8; evalbatch=8; gc=4096 ;; 300m) microbatch=2; evalbatch=4; gc=1024 ;; *) exit 2 ;; esac
 microbatch=${SFT_MICROBATCH:-$microbatch}
 evalbatch=${SFT_EVAL_BATCH:-$evalbatch}
