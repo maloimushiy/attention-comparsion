@@ -1,0 +1,27 @@
+{
+  "reference": "overnight/scratch_lm.GPT.forward, BF16",
+  "logits_max_abs": 0.1875,
+  "argmax_agreement": 0.99169921875,
+  "sequential_fp32": {
+    "full": {
+      "steps": 416,
+      "logits_max_abs": 1.52587890625e-05,
+      "after_eviction_max_abs": 1.52587890625e-05
+    },
+    "window": {
+      "steps": 416,
+      "logits_max_abs": 1.71661376953125e-05,
+      "after_eviction_max_abs": 1.71661376953125e-05
+    },
+    "sink": {
+      "steps": 416,
+      "logits_max_abs": 3.8623809814453125e-05,
+      "after_eviction_max_abs": 3.8623809814453125e-05
+    },
+    "sink_absolute": {
+      "steps": 416,
+      "logits_max_abs": 1.430511474609375e-05,
+      "after_eviction_max_abs": 1.430511474609375e-05
+    }
+  }
+}

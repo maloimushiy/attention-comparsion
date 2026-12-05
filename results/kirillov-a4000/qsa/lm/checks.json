@@ -1,0 +1,75 @@
+{
+  "args": {
+    "parent": null,
+    "block": 4,
+    "blocks": 4,
+    "index_dim": 16,
+    "microbatch": 5,
+    "checkpoint_from_length": 2048,
+    "gpu_fraction": 0.32,
+    "smoke": true
+  },
+  "cfg": {
+    "block": 4,
+    "blocks": 4,
+    "index_heads": 4,
+    "index_dim": 16
+  },
+  "rows": [
+    {
+      "phase": "dense",
+      "context": 1024,
+      "seconds": 1.8997090749908239,
+      "peak_mib": 1564.67919921875,
+      "train_nll": 8.420551300048828,
+      "router_ce": 6.629490852355957,
+      "main_grad_norm": 1.6597610712051392,
+      "router_grad_norm": 18.067520141601562
+    },
+    {
+      "phase": "sparse",
+      "context": 1024,
+      "seconds": 1.9057610530871898,
+      "peak_mib": 1730.7509765625,
+      "train_nll": 8.41855239868164,
+      "router_ce": 0.4500090479850769,
+      "main_grad_norm": 0.7709469795227051,
+      "router_grad_norm": 3.911339044570923
+    },
+    {
+      "phase": "sparse",
+      "context": 2048,
+      "seconds": 0.21748003689572215,
+      "peak_mib": 1012.9423828125,
+      "train_nll": 8.412744522094727,
+      "router_ce": 0.305721640586853,
+      "main_grad_norm": 0.5029037594795227,
+      "router_grad_norm": 3.7166762351989746
+    },
+    {
+      "phase": "dense",
+      "context": 10240,
+      "seconds": 0.3933988579083234,
+      "peak_mib": 1013.9423828125,
+      "train_nll": 8.396767616271973,
+      "router_ce": 3.7039058208465576,
+      "main_grad_norm": 0.37937992811203003,
+      "router_grad_norm": 42.00483703613281
+    },
+    {
+      "phase": "sparse",
+      "context": 10240,
+      "seconds": 0.516193427843973,
+      "peak_mib": 1013.9423828125,
+      "train_nll": 8.378747940063477,
+      "router_ce": 0.11547374725341797,
+      "main_grad_norm": 0.3254519999027252,
+      "router_grad_norm": 5.066827297210693
+    }
+  ],
+  "check": {
+    "max_abs_vs_dense_mask": 5.985357978133266e-07,
+    "causal": true,
+    "same_mask_as_qsa_py": true
+  }
+}

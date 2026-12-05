@@ -1,0 +1,257 @@
+{
+ "device": "cuda",
+ "gather": [
+  {
+   "t": 64,
+   "r": 4,
+   "k": 4,
+   "out": 2.220446049250313e-16,
+   "dq": 2.220446049250313e-16,
+   "dk": 4.440892098500626e-16,
+   "dv": 2.6645352591003757e-15,
+   "ok": true
+  },
+  {
+   "t": 70,
+   "r": 4,
+   "k": 3,
+   "out": 4.440892098500626e-16,
+   "dq": 2.498001805406602e-16,
+   "dk": 4.440892098500626e-16,
+   "dv": 2.220446049250313e-15,
+   "ok": true
+  },
+  {
+   "t": 64,
+   "r": 1,
+   "k": 16,
+   "out": 2.220446049250313e-16,
+   "dq": 1.6653345369377348e-16,
+   "dk": 3.3306690738754696e-16,
+   "dv": 1.7763568394002505e-15,
+   "ok": true
+  },
+  {
+   "t": 64,
+   "r": 8,
+   "k": 2,
+   "out": 3.3306690738754696e-16,
+   "dq": 2.498001805406602e-16,
+   "dk": 4.440892098500626e-16,
+   "dv": 1.7763568394002505e-15,
+   "ok": true
+  },
+  {
+   "t": 64,
+   "r": 16,
+   "k": 1,
+   "out": 2.220446049250313e-16,
+   "dq": 1.6653345369377348e-16,
+   "dk": 5.551115123125783e-16,
+   "dv": 1.7763568394002505e-15,
+   "ok": true
+  },
+  {
+   "t": 37,
+   "r": 16,
+   "k": 1,
+   "out": 2.7755575615628914e-16,
+   "dq": 2.220446049250313e-16,
+   "dk": 3.3306690738754696e-16,
+   "dv": 1.3322676295501878e-15,
+   "ok": true
+  },
+  {
+   "t": 9,
+   "r": 4,
+   "k": 4,
+   "out": 2.220446049250313e-16,
+   "dq": 3.3306690738754696e-16,
+   "dk": 2.220446049250313e-16,
+   "dv": 8.881784197001252e-16,
+   "ok": true
+  }
+ ],
+ "selection": [
+  {
+   "t": 64,
+   "r": 4,
+   "k": 4,
+   "count": true,
+   "complete": true,
+   "causal": true,
+   "tail": true,
+   "budget": true,
+   "max_reads": 19,
+   "ok": true
+  },
+  {
+   "t": 70,
+   "r": 4,
+   "k": 3,
+   "count": true,
+   "complete": true,
+   "causal": true,
+   "tail": true,
+   "budget": true,
+   "max_reads": 15,
+   "ok": true
+  },
+  {
+   "t": 64,
+   "r": 1,
+   "k": 16,
+   "count": true,
+   "complete": true,
+   "causal": true,
+   "tail": true,
+   "budget": true,
+   "max_reads": 16,
+   "ok": true
+  },
+  {
+   "t": 64,
+   "r": 8,
+   "k": 2,
+   "count": true,
+   "complete": true,
+   "causal": true,
+   "tail": true,
+   "budget": true,
+   "max_reads": 23,
+   "ok": true
+  },
+  {
+   "t": 64,
+   "r": 16,
+   "k": 1,
+   "count": true,
+   "complete": true,
+   "causal": true,
+   "tail": true,
+   "budget": true,
+   "max_reads": 31,
+   "ok": true
+  },
+  {
+   "t": 37,
+   "r": 16,
+   "k": 1,
+   "count": true,
+   "complete": true,
+   "causal": true,
+   "tail": true,
+   "budget": true,
+   "max_reads": 31,
+   "ok": true
+  },
+  {
+   "t": 9,
+   "r": 4,
+   "k": 4,
+   "count": true,
+   "complete": true,
+   "causal": true,
+   "tail": true,
+   "budget": true,
+   "max_reads": 9,
+   "ok": true
+  }
+ ],
+ "causality": [
+  {
+   "r": 1,
+   "k": 16,
+   "mode": "train",
+   "backend": "reference",
+   "past_diff": 0.0,
+   "future_diff": 3.65426447195889,
+   "ok": true
+  },
+  {
+   "r": 1,
+   "k": 16,
+   "mode": "eval",
+   "backend": "reference",
+   "past_diff": 0.0,
+   "future_diff": 3.65426447195889,
+   "ok": true
+  },
+  {
+   "r": 1,
+   "k": 16,
+   "mode": "eval",
+   "backend": "gather",
+   "past_diff": 0.0,
+   "future_diff": 3.65426447195889,
+   "ok": true
+  },
+  {
+   "r": 4,
+   "k": 4,
+   "mode": "train",
+   "backend": "reference",
+   "past_diff": 0.0,
+   "future_diff": 4.030509524719224,
+   "ok": true
+  },
+  {
+   "r": 4,
+   "k": 4,
+   "mode": "eval",
+   "backend": "reference",
+   "past_diff": 0.0,
+   "future_diff": 4.030509524719224,
+   "ok": true
+  },
+  {
+   "r": 4,
+   "k": 4,
+   "mode": "eval",
+   "backend": "gather",
+   "past_diff": 0.0,
+   "future_diff": 4.030509524719223,
+   "ok": true
+  },
+  {
+   "r": 16,
+   "k": 1,
+   "mode": "train",
+   "backend": "reference",
+   "past_diff": 0.0,
+   "future_diff": 3.404187318977246,
+   "ok": true
+  },
+  {
+   "r": 16,
+   "k": 1,
+   "mode": "eval",
+   "backend": "reference",
+   "past_diff": 0.0,
+   "future_diff": 3.404187318977246,
+   "ok": true
+  },
+  {
+   "r": 16,
+   "k": 1,
+   "mode": "eval",
+   "backend": "gather",
+   "past_diff": 0.0,
+   "future_diff": 3.404187318977246,
+   "ok": true
+  }
+ ],
+ "kl": {
+  "match": -8.374527125405275e-18,
+  "random": 0.4385561283386555,
+  "ok": true
+ },
+ "dsa_init": {
+  "tensors": 34,
+  "ok": true
+ },
+ "r1": {
+  "ok": true
+ },
+ "all_ok": true
+}

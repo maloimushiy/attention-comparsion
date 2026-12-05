@@ -1,0 +1,23 @@
+{
+  "meta": {
+    "python": "3.12.14",
+    "torch": "2.8.0+cu128",
+    "numpy": "2.4.2",
+    "gpu": "NVIDIA RTX A4000",
+    "capability": [
+      8,
+      6
+    ],
+    "cuda": "12.8"
+  },
+  "model": "scratch 27M full (results/scaling)",
+  "checkpoint": "runs/overnight-scaling/full-base-s723/step-006400.pt",
+  "checkpoint_sha256": "e1a20bc6480d8bbee18b9635bdf73c226440747b03f607d10ba738b1d55519b1",
+  "cache": 256,
+  "sinks": 4,
+  "books": 16,
+  "tokens_per_book": 32768,
+  "scored_tokens_per_policy": 520176,
+  "first_scored_step": 256,
+  "dtype": "bfloat16, attention scores in float32"
+}

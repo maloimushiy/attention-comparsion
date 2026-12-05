@@ -1,0 +1,20 @@
+{
+  "model": "qsa-r4-d64",
+  "kind": "qsa",
+  "block": 4,
+  "k": 4,
+  "kl": "selected",
+  "index_dim": 64,
+  "seed": 73,
+  "steps": 1200,
+  "batch": 16,
+  "warm": 96,
+  "dataset": "49401f5d27af35a7b632648eab4598e09311cfab6d4e316c4be22dba2a74f06c",
+  "parameters": 575744,
+  "gpu": "NVIDIA RTX A4000",
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "train_seconds": 47.90477444184944,
+  "train_peak_alloc_mib": 527.365234375,
+  "checkpoint_sha256": "b2a403da68bb148b9686c2cc725dc567b9205f7ba0404fecc93df2b5d563b688"
+}

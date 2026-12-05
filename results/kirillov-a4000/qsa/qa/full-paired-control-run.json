@@ -1,0 +1,10 @@
+{
+  "checkpoint": "runs/overnight-scaling/full-base-s723-dsa-control/step-006400.pt",
+  "sha256": "4ab6973571ca9a4825c1d11d668fb5ce578f7360b3fd4ef4bc3da3385dbe5438",
+  "questions_sha256": "69fe2abd454951bee54dfaae567fc809a3e68303869f6e08c82c51e6c43c516f",
+  "n": 1252,
+  "prediction_sha256": {
+    "full-paired-control-letter.jsonl": "910db1af86d6914f648ae4797eb28fc8446b00751d0ba503dbed2084164e69fa",
+    "full-paired-control-answers.jsonl": "2533eb54c4d59f33a5d49118c226177de985dd4f0068c6e3936149e132b07f84"
+  }
+}

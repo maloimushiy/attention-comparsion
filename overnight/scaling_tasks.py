@@ -9,7 +9,7 @@ from types import SimpleNamespace
 import torch
 from tokenizers import Tokenizer
 
-from bench_likelihood import run as score_answers
+from bench_likelihood import score as score_answers
 from scratch_lm import load_gpt
 from scratch_sft import qa, write_jsonl
 
@@ -41,7 +41,7 @@ def main():
         evaluate(args,directory)
 
 
-def evaluate(args,directory):
+def evaluate(args,directory,load_model=load_gpt):
     questions = Path("runs/overnight/bench/questions.jsonl")
     manifest = json.loads((questions.parent/"manifest.json").read_text())
     assert hashlib.sha256(questions.read_bytes()).hexdigest() == manifest["questions_sha256"]
@@ -50,15 +50,13 @@ def evaluate(args,directory):
     checkpoint_hash = sha256(args.weights)
     if complete(output,checkpoint_hash,manifest["questions_sha256"],files):
         return
-    model = load_gpt(args.weights,device="cuda")
+    model = load_model(args.weights,device="cuda")
     tok = Tokenizer.from_file("results/overnight/scratch/tokenizer.json")
     rows = qa(model,tok)
     assert len(rows)==1252 and len({(r["task"],r["idx"]) for r in rows})==1252
     write_jsonl(directory/f"{args.name}-letter.jsonl",rows)
-    del model
-    torch.cuda.empty_cache()
-    score_answers(SimpleNamespace(model="scratch",weights=args.weights,adapter=None,
-                                  output=directory/f"{args.name}-answers.jsonl"))
+    score_answers(SimpleNamespace(model="scratch", output=directory/f"{args.name}-answers.jsonl"),
+                  model, lambda text: tok.encode(text).ids)
     metadata = dict(checkpoint=str(args.weights),sha256=checkpoint_hash,
                     questions_sha256=manifest["questions_sha256"], n=len(rows),
                     prediction_sha256={p.name:sha256(p) for p in files})

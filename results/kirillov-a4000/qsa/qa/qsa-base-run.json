@@ -1,0 +1,10 @@
+{
+  "checkpoint": "runs/overnight-scaling/qsa-base-s723-r4k4d16/step-006400.pt",
+  "sha256": "ac9dc5025b485e46b6f9bca9bd575452943a0092ad1660ac1831789dc7dc364d",
+  "questions_sha256": "69fe2abd454951bee54dfaae567fc809a3e68303869f6e08c82c51e6c43c516f",
+  "n": 1252,
+  "prediction_sha256": {
+    "qsa-base-letter.jsonl": "fc05371087c19dfdf188a378ab92a0649cb831abec8cfbb78b984e1a96edc633",
+    "qsa-base-answers.jsonl": "7c6dae4b9a0c0f10e4cc3ad0caf8292eaaace4a06c65fc875f8c341894a1c019"
+  }
+}

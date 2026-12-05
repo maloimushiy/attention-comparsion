@@ -1,0 +1,20 @@
+{
+  "model": "full",
+  "kind": "full",
+  "block": null,
+  "k": null,
+  "kl": "selected",
+  "index_dim": null,
+  "seed": 73,
+  "steps": 1200,
+  "batch": 16,
+  "warm": 96,
+  "dataset": "49401f5d27af35a7b632648eab4598e09311cfab6d4e316c4be22dba2a74f06c",
+  "parameters": 493568,
+  "gpu": "NVIDIA RTX A4000",
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "train_seconds": 21.285535741830245,
+  "train_peak_alloc_mib": 116.712890625,
+  "checkpoint_sha256": "9659bea85132e53584142e3d2b33d60bef9f953429264a4bb5394e66ea5cae19"
+}

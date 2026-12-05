@@ -44,6 +44,11 @@ def get_examples(questions, encode):
 @torch.inference_mode()
 def run(args):
     model, encode = load(args)
+    score(args, model, encode)
+
+
+@torch.inference_mode()
+def score(args, model, encode):
     rows = [json.loads(x) for x in Path("runs/overnight/bench/questions.jsonl").read_text().splitlines()]
     examples = get_examples(rows, encode)
     scores = {}

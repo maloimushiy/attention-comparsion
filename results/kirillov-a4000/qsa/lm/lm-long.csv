@@ -1,0 +1,10 @@
+model,checkpoint,books,positions_from,positions_to,tokens,nll
+dense,runs/overnight-scaling/full-base-s723-dsa-control/step-006400.pt,16,1,1023,16368,2.3038875003783654
+dense,runs/overnight-scaling/full-base-s723-dsa-control/step-006400.pt,16,1024,4095,49152,2.7412313529810746
+dense,runs/overnight-scaling/full-base-s723-dsa-control/step-006400.pt,16,4096,10239,98304,2.974556317373681
+dsa,runs/overnight-scaling/dsa-base-s723/step-006400.pt,16,1,1023,16368,2.4209276043972667
+dsa,runs/overnight-scaling/dsa-base-s723/step-006400.pt,16,1024,4095,49152,2.849743658000731
+dsa,runs/overnight-scaling/dsa-base-s723/step-006400.pt,16,4096,10239,98304,3.165963422449891
+qsa,runs/overnight-scaling/qsa-base-s723-r4k4d16/step-006400.pt,16,1,1023,16368,2.4242076207945367
+qsa,runs/overnight-scaling/qsa-base-s723-r4k4d16/step-006400.pt,16,1024,4095,49152,2.864534706741372
+qsa,runs/overnight-scaling/qsa-base-s723-r4k4d16/step-006400.pt,16,4096,10239,98304,3.5074938010358068
