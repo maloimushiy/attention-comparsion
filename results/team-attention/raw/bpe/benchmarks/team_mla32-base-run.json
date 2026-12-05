@@ -1,0 +1,10 @@
+{
+  "checkpoint": "runs/overnight-scaling/team_mla32-base-s723/step-006400.pt",
+  "sha256": "4aaa05af08c5537489dd16a92244fcff313ef814188a1128db80c9dd476a94cb",
+  "questions_sha256": "69fe2abd454951bee54dfaae567fc809a3e68303869f6e08c82c51e6c43c516f",
+  "n": 1252,
+  "prediction_sha256": {
+    "team_mla32-base-letter.jsonl": "3973338aed5f59e876ded0d3d88fd15ff57e2d6d2abc15f1f03412a38b5637f3",
+    "team_mla32-base-answers.jsonl": "de189bbedbde91e96bf76748bcf15e4ba042adfec09606ef50a98c5ba5986fd8"
+  }
+}

@@ -106,10 +106,13 @@ def overview(result):
     lines += ["", "## Производительность BPE-моделей при контексте 2048", "",
               "Медианы на RTX A4000. Prefill и один шаг генерации с кешем измерены при B=1. "
               "Шаг оптимизатора обрабатывает 10 240 токенов, микробатч 2, порог пересчёта активаций 2048. "
+              "Последний столбец показывает фактическую скорость тренера по смеси длин до указанного шага, включая валидацию и сохранения. "
               "При нескольких снимках выбран последний с замером обучения, иначе последний с замером инференса. "
               "На общей GPU фоновые задачи влияли на время. Прочерк означает отсутствие сопоставимого замера.", "",
-              "| Механизм | Основа | Шаг | Обучение, мс/шаг | Prefill, мс | Decode, мс/токен | Кеш, МиБ |",
-              "|---|---|---:|---:|---:|---:|---:|"]
+              "| Механизм | Основа | Шаг | Обучение при 2048, мс/шаг | Prefill, мс | Decode, мс/токен | Кеш, МиБ | Поток, тыс. целей/с |",
+              "|---|---|---:|---:|---:|---:|---:|---:|"]
+    speed = {(r["mode"], r["scale"], int(r["step"])): float(r["targets_per_second"])
+             for r in read(result/"bpe-training-throughput.csv")}
     for (mode, scale), points in sorted(timings.items()):
         step = max(points, key=lambda s: ("optimizer_step" in points[s], s))
         p = points[step]
@@ -117,6 +120,8 @@ def overview(result):
         for phase, field in (("optimizer_step","p50_ms"), ("prefill","p50_ms"), ("decode","p50_ms"), ("decode","cache_mib")):
             value = p.get(phase,{}).get(field)
             vals.append(f"{float(value):.2f}" if value else "—")
+        observed = speed.get((mode, scale, step))
+        vals.append(f"{observed/1000:.2f}" if observed is not None else "—")
         lines.append("| " + " | ".join(vals) + " |")
     lines += ["", "[Все тайминги и длины](bpe-performance.csv) · [Скорость предобучения по всему потоку](bpe-training-throughput.csv)"]
     (result/"overview.md").write_text("\n".join(lines)+"\n")

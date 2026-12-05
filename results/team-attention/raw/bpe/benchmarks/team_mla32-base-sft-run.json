@@ -1,0 +1,10 @@
+{
+  "checkpoint": "runs/overnight/scaling-sft/team_mla32-base/best.pt",
+  "sha256": "e41fa034621eedaac7c3eccd5be29e6f3db591263bae03eaf403dbe0c553b15a",
+  "questions_sha256": "69fe2abd454951bee54dfaae567fc809a3e68303869f6e08c82c51e6c43c516f",
+  "n": 1252,
+  "prediction_sha256": {
+    "team_mla32-base-sft-letter.jsonl": "442983ff365bddd792fe26ac3d5b1408e41f515ccbc667f9f309027e898a3482",
+    "team_mla32-base-sft-answers.jsonl": "cd962565c5414f97dd0246caa77d7520f6aced2690a14e4c9e29700c5a4520f8"
+  }
+}

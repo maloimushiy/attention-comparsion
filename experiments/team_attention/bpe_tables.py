@@ -227,8 +227,9 @@ def coverage(raw, save, instruction):
                 measurement = json.loads(path.read_text())
                 inference.add(int(Path(measurement["checkpoint"]).stem.removeprefix("step-")))
             row["inference_steps"] = " ".join(str(s) for s in sorted(inference))
-            scored = {int(r["pretrain_step"]) for r in instruction if r["stage"]=="sft" and r["model"].split("-step")[0]==name}
-            row["tool_generation_steps"] = " ".join(map(str, sorted(scored)))
+            for stage, field in (("base","base_tool_generation_steps"), ("sft","tool_generation_steps")):
+                scored = {int(r["pretrain_step"]) for r in instruction if r["stage"]==stage and r["model"].split("-step")[0]==name}
+                row[field] = " ".join(map(str, sorted(scored)))
             result.append(row)
     save("bpe-coverage.csv", result)
 
