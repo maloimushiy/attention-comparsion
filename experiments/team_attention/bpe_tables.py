@@ -70,3 +70,37 @@ def build(raw, old, save, records):
             row.setdefault("protocol", "inference")
             perf.append(dict(mode=mode, scale=scale, pretrain_step=step, **row))
     save("bpe-performance.csv", perf)
+    downstream(raw, old, save)
+
+
+def downstream(raw, old, save):
+    historical = old.parent / "overnight"
+    heldout, instruction = [], []
+    expected = hashlib.sha256((historical/"scaling-heldout/protocol.json").read_bytes()).hexdigest()
+    for folder in (historical/"scaling-heldout", raw/"heldout"):
+        for path in sorted(folder.glob("*-s723/step-006400.json")):
+            run = json.loads(path.read_text())
+            assert run["protocol_sha256"] == expected
+            for suite, data in run["suites"].items():
+                for length, values in data["scores"].items():
+                    heldout.append(dict(run=run["run"], targets_seen=run["predictions"],
+                                        parameters=run["parameters"], suite=suite, length=int(length.split("_")[0]),
+                                        condition=length.partition("_")[2] or "intact", **values))
+    for folder in (historical/"scaling-sft", raw/"sft"):
+        for path in sorted(folder.glob("*-test.json")):
+            label = path.stem.removesuffix("-test")
+            name, stage = label.rsplit("-", 1)
+            if stage not in ("base", "sft"):
+                continue
+            run = json.loads(path.read_text())
+            row = dict(model=name, stage=stage, decoder=run["decoder"], decode_cap=run["decode_cap"])
+            for dataset, nll in run["nll"].items():
+                row[dataset+"_nll"] = nll
+            for dataset, metrics in run["metrics"].items():
+                for metric, value in metrics.items():
+                    row[dataset+"_"+metric] = value
+            for metric, value in (run.get("ifeval") or {}).items():
+                row["ifeval_"+metric] = value
+            instruction.append(row)
+    save("bpe-heldout.csv", heldout)
+    save("tool-calling.csv", instruction)

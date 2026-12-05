@@ -1,0 +1,12 @@
+{
+  "arch": "course_gdn",
+  "length": 10240,
+  "batch": 4,
+  "phase": "train",
+  "warmup": 5,
+  "reps": 20,
+  "free_bytes_before": 554762240,
+  "gpu": "NVIDIA RTX A4000",
+  "torch": "2.8.0+cu128",
+  "status": "oom"
+}

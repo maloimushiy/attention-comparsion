@@ -37,6 +37,11 @@ def shakespeare():
             schedules[seed].add((row["train_schedule_sha256"], meta["corpus_sha256"]))
             key = run.split("-")[0], row["architecture"], int(row["context"])
             groups[key].append(row)
+    for path in sorted((RAW/"recurrent-text").glob("*.json")):
+        run = json.loads(path.read_text())
+        for row in run["rows"]:
+            schedules[row["seed"]].add((run["train_schedule_sha256"], run["corpus_sha256"]))
+            groups["recurrent", row["architecture"], row["context"]].append(row)
     assert all(len(x) == 1 for x in schedules.values())
     result = []
     for (run, arch, length), rows in sorted(groups.items()):
@@ -51,6 +56,30 @@ def shakespeare():
                            decode_ms=mean(float(r["decode_p50_ms"]) for r in rows),
                            cache_mib_per_sequence=mean(float(r["cache_bytes_per_sequence"])/2**20 for r in rows)))
     save("shakespeare.csv", result)
+
+
+def text_probes():
+    historical = ROOT / "results/long-context"
+    language = [dict(series="historical", **r) for r in records(historical/"language.csv")]
+    ranking = [dict(series="historical", **r) for r in records(historical/"ranking.csv")]
+    prefix = [dict(series="historical", **r) for r in records(historical/"prefix-replacement.csv")]
+    for path in sorted((RAW/"text-probes").glob("*.json")):
+        series, seed, arch = path.stem.split("-")
+        case = json.loads(path.read_text())
+        common = dict(series=series, mode=arch, seed=seed, train_context=512)
+        for row in case["language"]:
+            language.append(dict(**common, **row))
+        for row in case["probes"]:
+            ranking.append(dict(**common, eval_context=row["context"],
+                                **{k: row[k] for k in ("correct", "total", "bigram")}))
+            prefix.append(dict(**common, eval_context=row["context"],
+                               **{k: row[k] for k in ("intact_bpc", "replaced_bpc", "delta_bpc", "targets")}))
+    for rows in (ranking, prefix):
+        for row in rows:
+            row.setdefault("eval_context", row["train_context"])
+    save("character-language.csv", language)
+    save("line-ranking.csv", ranking)
+    save("prefix-replacement.csv", prefix)
 
 
 def recall():
@@ -78,6 +107,10 @@ def recall():
             row[name] = 100 * sum(r[num] for r in rows) / sum(r[den] for r in rows)
         result.append(row)
     save("recall.csv", result)
+    distractors = [dict(series="historical", **r) for r in records(ROOT/"results/long-context/mqar.csv")]
+    for path in sorted((RAW/"distractors").glob("*.json")):
+        distractors.extend(dict(series="team_no_hint", size="128x2", **r) for r in json.loads(path.read_text()))
+    save("recall-distractors.csv", distractors)
     native = []
     for path in sorted((RAW/"native-mqar").glob("*/cases/*.json")):
         case = json.loads(path.read_text())
@@ -90,6 +123,7 @@ def main():
     from bpe_tables import build
 
     shakespeare()
+    text_probes()
     recall()
     build(RAW/"bpe", ROOT/"results/scaling", save, records)
     save("performance.csv", [json.loads(p.read_text()) for p in sorted((RAW/"performance").glob("*.json"))])
