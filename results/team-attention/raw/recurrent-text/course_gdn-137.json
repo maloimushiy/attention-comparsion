@@ -1,0 +1,46 @@
+{
+  "corpus_sha256": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+  "train_schedule_sha256": "a979d25c6a518c80ccee281e7bdc9f2f0352de70aaa5b84bf6e2b0a3e60642bb",
+  "rows": [
+    {
+      "architecture": "course_gdn",
+      "seed": 137,
+      "context": 1024,
+      "parameters": 1474144,
+      "train_steps": 1200,
+      "train_tokens": 9830400,
+      "train_seconds": 71.26037811208516,
+      "test_nll": 1.676955223083496,
+      "test_perplexity": 5.349243896073658,
+      "test_targets": 53760,
+      "prefill_ms": 28.13491153717041,
+      "prefill_p95_ms": 28.836607933044434,
+      "decode_p50_ms": 0.374783992767334,
+      "decode_p95_ms": 0.4096511900424957,
+      "cache_bytes_per_sequence": 74752.0,
+      "decode_first_context": 1029,
+      "decode_last_context": 1048
+    },
+    {
+      "architecture": "course_gdn",
+      "seed": 137,
+      "context": 2048,
+      "parameters": 1474144,
+      "train_steps": 1200,
+      "train_tokens": 9830400,
+      "train_seconds": 71.26037811208516,
+      "test_nll": 1.6769639060610817,
+      "test_perplexity": 5.34929034364016,
+      "test_targets": 53760,
+      "prefill_ms": 61.43846321105957,
+      "prefill_p95_ms": 80.44881858825684,
+      "decode_p50_ms": 0.41523200273513794,
+      "decode_p95_ms": 4.915353536605835,
+      "cache_bytes_per_sequence": 74752.0,
+      "decode_first_context": 2053,
+      "decode_last_context": 2072
+    }
+  ],
+  "gpu": "NVIDIA RTX A4000",
+  "torch": "2.8.0+cu128"
+}

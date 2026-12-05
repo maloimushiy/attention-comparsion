@@ -1,0 +1,134 @@
+[
+  {
+    "mode": "full",
+    "seed": 137,
+    "length": 512,
+    "keys": 8,
+    "examples": 512,
+    "queries": 4096,
+    "correct": 407,
+    "exact_sequences": 0,
+    "pct": 9.9365234375
+  },
+  {
+    "mode": "full",
+    "seed": 137,
+    "length": 512,
+    "keys": 32,
+    "examples": 512,
+    "queries": 16384,
+    "correct": 408,
+    "exact_sequences": 0,
+    "pct": 2.490234375
+  },
+  {
+    "mode": "full",
+    "seed": 137,
+    "length": 512,
+    "keys": 128,
+    "examples": 512,
+    "queries": 65536,
+    "correct": 560,
+    "exact_sequences": 0,
+    "pct": 0.8544921875
+  },
+  {
+    "mode": "full",
+    "seed": 137,
+    "length": 768,
+    "keys": 32,
+    "examples": 512,
+    "queries": 16384,
+    "correct": 385,
+    "exact_sequences": 0,
+    "pct": 2.349853515625
+  },
+  {
+    "mode": "full",
+    "seed": 137,
+    "length": 1024,
+    "keys": 32,
+    "examples": 512,
+    "queries": 16384,
+    "correct": 282,
+    "exact_sequences": 0,
+    "pct": 1.72119140625
+  },
+  {
+    "mode": "full",
+    "seed": 137,
+    "length": 2048,
+    "keys": 32,
+    "examples": 512,
+    "queries": 16384,
+    "correct": 73,
+    "exact_sequences": 0,
+    "pct": 0.445556640625
+  },
+  {
+    "mode": "full",
+    "seed": 137,
+    "length": 768,
+    "keys": 128,
+    "examples": 512,
+    "queries": 65536,
+    "correct": 479,
+    "exact_sequences": 0,
+    "pct": 0.73089599609375
+  },
+  {
+    "mode": "full",
+    "seed": 137,
+    "length": 1024,
+    "keys": 128,
+    "examples": 512,
+    "queries": 65536,
+    "correct": 373,
+    "exact_sequences": 0,
+    "pct": 0.56915283203125
+  },
+  {
+    "mode": "full",
+    "seed": 137,
+    "length": 2048,
+    "keys": 128,
+    "examples": 512,
+    "queries": 65536,
+    "correct": 161,
+    "exact_sequences": 0,
+    "pct": 0.24566650390625
+  },
+  {
+    "mode": "full",
+    "seed": 137,
+    "length": 768,
+    "keys": 192,
+    "examples": 512,
+    "queries": 98304,
+    "correct": 527,
+    "exact_sequences": 0,
+    "pct": 0.5360921223958334
+  },
+  {
+    "mode": "full",
+    "seed": 137,
+    "length": 1024,
+    "keys": 192,
+    "examples": 512,
+    "queries": 98304,
+    "correct": 377,
+    "exact_sequences": 0,
+    "pct": 0.3835042317708333
+  },
+  {
+    "mode": "full",
+    "seed": 137,
+    "length": 2048,
+    "keys": 192,
+    "examples": 512,
+    "queries": 98304,
+    "correct": 196,
+    "exact_sequences": 0,
+    "pct": 0.19938151041666666
+  }
+]

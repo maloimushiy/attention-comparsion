@@ -71,6 +71,7 @@ def build(raw, old, save, records):
             perf.append(dict(mode=mode, scale=scale, pretrain_step=step, **row))
     save("bpe-performance.csv", perf)
     downstream(raw, old, save)
+    coverage(raw, save)
 
 
 def downstream(raw, old, save):
@@ -104,3 +105,26 @@ def downstream(raw, old, save):
             instruction.append(row)
     save("bpe-heldout.csv", heldout)
     save("tool-calling.csv", instruction)
+
+
+def coverage(raw, save):
+    modes = ("team_gqa", "team_mqa", "team_mla32", "team_mla64", "team_course_gdn",
+             "team_gdn", "team_gdn2", "team_kda", "team_mamba3")
+    result = []
+    for mode in modes:
+        for scale in ("base", "300m"):
+            name = f"{mode}-{scale}"
+            curves = raw/"curves"/f"{name}-s723"
+            points = sorted((curves/"metrics").glob("step-*.json"))
+            cfg = curves/"config.json"
+            step = int(points[-1].stem.split("-")[-1]) if points else None
+            result.append(dict(
+                mode=mode, scale=scale, parameters=json.loads(cfg.read_text())["params"] if cfg.exists() else None,
+                last_saved_update=step, target_updates=6400, pretrain_complete=step==6400,
+                heldout=(raw/"heldout"/f"{name}-s723/step-006400.json").is_file(),
+                performance=(raw/"performance"/f"{name}.json").is_file(),
+                qa_before=(raw/"benchmarks"/f"{name}-run.json").is_file(),
+                sft_train=(raw/"sft"/f"{name}-train.json").is_file(),
+                sft_tool_eval=(raw/"sft"/f"{name}-sft-test.json").is_file(),
+                qa_after=(raw/"benchmarks"/f"{name}-sft-run.json").is_file()))
+    save("bpe-coverage.csv", result)

@@ -36,11 +36,17 @@ def main():
     parser.add_argument("output", type=Path)
     args = parser.parse_args()
     saved = torch.load(args.checkpoint, weights_only=True, map_location="cpu")
-    config = Config(**saved["config"])
-    base = build_model(config, saved["rank"], saved["rope_dim"] or 16) if "rank" in saved else Model(config)
+    alphabet, (training, _, test) = corpus()
+    if "config" in saved:
+        config = Config(**saved["config"])
+        base = build_model(config, saved["rank"], saved["rope_dim"] or 16) if "rank" in saved else Model(config)
+    else:
+        from shakespeare import build
+
+        arch, seed = args.checkpoint.stem.rsplit("-", 1)
+        base = build(arch, len(alphabet), int(seed))
     base.load_state_dict(saved["model"])
     base.cuda().eval()
-    alphabet, (training, _, test) = corpus()
     counts = torch.bincount(training[:-1]*len(alphabet)+training[1:], minlength=len(alphabet)**2)
     counts = counts.reshape(len(alphabet), -1).double()+.1
     logp = (counts/counts.sum(-1, keepdim=True)).log().cuda()

@@ -1,0 +1,19 @@
+{
+  "author_revision": "3670006b8bd27ab359fe212329cc3cbbcda56ea0",
+  "course_revision": "30922c4100992a245a23103a790ad737ea8ede4c",
+  "hardware": "NVIDIA RTX A4000",
+  "cuda": "12.8",
+  "capability": [
+    8,
+    6
+  ],
+  "packages": {
+    "torch": "2.8.0+cu128",
+    "triton": "3.4.0",
+    "fla-core": "0.6.1",
+    "flash-linear-attention": "0.6.1",
+    "transformers": "5.26.0",
+    "numpy": "2.4.2",
+    "tokenizers": "0.23.3"
+  }
+}

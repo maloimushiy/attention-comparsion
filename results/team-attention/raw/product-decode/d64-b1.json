@@ -1,0 +1,19 @@
+{
+  "arch": "product",
+  "kernel": "decode",
+  "head_dim": 64,
+  "batch": 1,
+  "heads": 4,
+  "dtype": "bf16",
+  "repetitions": 100,
+  "warmup": 20,
+  "reference_ms": 0.9581280052661896,
+  "reference_p95_ms": 1.1634095788002015,
+  "optimized_ms": 0.013311999849975109,
+  "optimized_p95_ms": 0.2271071933209896,
+  "speedup": 71.97476082213005,
+  "reference_peak_bytes": 14951936,
+  "optimized_peak_bytes": 12783104,
+  "max_output_abs_error": 0.00279843807220459,
+  "max_state_abs_error": 2.384185791015625e-07
+}

@@ -126,6 +126,7 @@ def main():
     text_probes()
     recall()
     build(RAW/"bpe", ROOT/"results/scaling", save, records)
+    save("product-decode.csv", [json.loads(p.read_text()) for p in sorted((RAW/"product-decode").glob("*.json"))])
     save("performance.csv", [json.loads(p.read_text()) for p in sorted((RAW/"performance").glob("*.json"))])
 
 

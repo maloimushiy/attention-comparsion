@@ -1,0 +1,134 @@
+[
+  {
+    "mode": "course_gdn",
+    "seed": 137,
+    "length": 512,
+    "keys": 8,
+    "examples": 512,
+    "queries": 4096,
+    "correct": 5,
+    "exact_sequences": 0,
+    "pct": 0.1220703125
+  },
+  {
+    "mode": "course_gdn",
+    "seed": 137,
+    "length": 512,
+    "keys": 32,
+    "examples": 512,
+    "queries": 16384,
+    "correct": 28,
+    "exact_sequences": 0,
+    "pct": 0.1708984375
+  },
+  {
+    "mode": "course_gdn",
+    "seed": 137,
+    "length": 512,
+    "keys": 128,
+    "examples": 512,
+    "queries": 65536,
+    "correct": 112,
+    "exact_sequences": 0,
+    "pct": 0.1708984375
+  },
+  {
+    "mode": "course_gdn",
+    "seed": 137,
+    "length": 768,
+    "keys": 32,
+    "examples": 512,
+    "queries": 16384,
+    "correct": 23,
+    "exact_sequences": 0,
+    "pct": 0.140380859375
+  },
+  {
+    "mode": "course_gdn",
+    "seed": 137,
+    "length": 1024,
+    "keys": 32,
+    "examples": 512,
+    "queries": 16384,
+    "correct": 23,
+    "exact_sequences": 0,
+    "pct": 0.140380859375
+  },
+  {
+    "mode": "course_gdn",
+    "seed": 137,
+    "length": 2048,
+    "keys": 32,
+    "examples": 512,
+    "queries": 16384,
+    "correct": 24,
+    "exact_sequences": 0,
+    "pct": 0.146484375
+  },
+  {
+    "mode": "course_gdn",
+    "seed": 137,
+    "length": 768,
+    "keys": 128,
+    "examples": 512,
+    "queries": 65536,
+    "correct": 135,
+    "exact_sequences": 0,
+    "pct": 0.20599365234375
+  },
+  {
+    "mode": "course_gdn",
+    "seed": 137,
+    "length": 1024,
+    "keys": 128,
+    "examples": 512,
+    "queries": 65536,
+    "correct": 135,
+    "exact_sequences": 0,
+    "pct": 0.20599365234375
+  },
+  {
+    "mode": "course_gdn",
+    "seed": 137,
+    "length": 2048,
+    "keys": 128,
+    "examples": 512,
+    "queries": 65536,
+    "correct": 137,
+    "exact_sequences": 0,
+    "pct": 0.20904541015625
+  },
+  {
+    "mode": "course_gdn",
+    "seed": 137,
+    "length": 768,
+    "keys": 192,
+    "examples": 512,
+    "queries": 98304,
+    "correct": 203,
+    "exact_sequences": 0,
+    "pct": 0.20650227864583334
+  },
+  {
+    "mode": "course_gdn",
+    "seed": 137,
+    "length": 1024,
+    "keys": 192,
+    "examples": 512,
+    "queries": 98304,
+    "correct": 208,
+    "exact_sequences": 0,
+    "pct": 0.21158854166666666
+  },
+  {
+    "mode": "course_gdn",
+    "seed": 137,
+    "length": 2048,
+    "keys": 192,
+    "examples": 512,
+    "queries": 98304,
+    "correct": 210,
+    "exact_sequences": 0,
+    "pct": 0.213623046875
+  }
+]

@@ -1,0 +1,21 @@
+{
+  "mode": "team_mla32",
+  "scale": "300m",
+  "seed": 723,
+  "data_seed": 19073,
+  "steps": 6400,
+  "microbatch": 1,
+  "checkpoint_from_length": 1024,
+  "lr": 0.0003,
+  "fineweb": "runs/scaling-data/fineweb",
+  "pg19": "runs/overnight-scratch/pg19",
+  "tag": "",
+  "smoke": false,
+  "sources": {
+    "fineweb": "72ddc0161658e069b38bbf0c0aec78003e4358cf2b9389b88ec3681cf2148cca",
+    "pg19": "77747d9820a7c4f0e0ca137eca7b93c86fadb7d51e621161b9754b8b463e5679"
+  },
+  "tokenizer_sha256": "1bd3b758f6a12368ce60c7322ab07ce277402a429a2c254d853224fd4ee66e2b",
+  "params": 258632448,
+  "tokens_per_step": 10240
+}

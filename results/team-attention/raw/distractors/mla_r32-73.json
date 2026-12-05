@@ -1,0 +1,134 @@
+[
+  {
+    "mode": "mla_r32",
+    "seed": 73,
+    "length": 512,
+    "keys": 8,
+    "examples": 512,
+    "queries": 4096,
+    "correct": 169,
+    "exact_sequences": 0,
+    "pct": 4.1259765625
+  },
+  {
+    "mode": "mla_r32",
+    "seed": 73,
+    "length": 512,
+    "keys": 32,
+    "examples": 512,
+    "queries": 16384,
+    "correct": 164,
+    "exact_sequences": 0,
+    "pct": 1.0009765625
+  },
+  {
+    "mode": "mla_r32",
+    "seed": 73,
+    "length": 512,
+    "keys": 128,
+    "examples": 512,
+    "queries": 65536,
+    "correct": 293,
+    "exact_sequences": 0,
+    "pct": 0.44708251953125
+  },
+  {
+    "mode": "mla_r32",
+    "seed": 73,
+    "length": 768,
+    "keys": 32,
+    "examples": 512,
+    "queries": 16384,
+    "correct": 176,
+    "exact_sequences": 0,
+    "pct": 1.07421875
+  },
+  {
+    "mode": "mla_r32",
+    "seed": 73,
+    "length": 1024,
+    "keys": 32,
+    "examples": 512,
+    "queries": 16384,
+    "correct": 139,
+    "exact_sequences": 0,
+    "pct": 0.848388671875
+  },
+  {
+    "mode": "mla_r32",
+    "seed": 73,
+    "length": 2048,
+    "keys": 32,
+    "examples": 512,
+    "queries": 16384,
+    "correct": 73,
+    "exact_sequences": 0,
+    "pct": 0.445556640625
+  },
+  {
+    "mode": "mla_r32",
+    "seed": 73,
+    "length": 768,
+    "keys": 128,
+    "examples": 512,
+    "queries": 65536,
+    "correct": 269,
+    "exact_sequences": 0,
+    "pct": 0.41046142578125
+  },
+  {
+    "mode": "mla_r32",
+    "seed": 73,
+    "length": 1024,
+    "keys": 128,
+    "examples": 512,
+    "queries": 65536,
+    "correct": 245,
+    "exact_sequences": 0,
+    "pct": 0.37384033203125
+  },
+  {
+    "mode": "mla_r32",
+    "seed": 73,
+    "length": 2048,
+    "keys": 128,
+    "examples": 512,
+    "queries": 65536,
+    "correct": 185,
+    "exact_sequences": 0,
+    "pct": 0.28228759765625
+  },
+  {
+    "mode": "mla_r32",
+    "seed": 73,
+    "length": 768,
+    "keys": 192,
+    "examples": 512,
+    "queries": 98304,
+    "correct": 317,
+    "exact_sequences": 0,
+    "pct": 0.3224690755208333
+  },
+  {
+    "mode": "mla_r32",
+    "seed": 73,
+    "length": 1024,
+    "keys": 192,
+    "examples": 512,
+    "queries": 98304,
+    "correct": 282,
+    "exact_sequences": 0,
+    "pct": 0.286865234375
+  },
+  {
+    "mode": "mla_r32",
+    "seed": 73,
+    "length": 2048,
+    "keys": 192,
+    "examples": 512,
+    "queries": 98304,
+    "correct": 243,
+    "exact_sequences": 0,
+    "pct": 0.2471923828125
+  }
+]
