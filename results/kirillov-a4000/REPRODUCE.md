@@ -38,6 +38,9 @@ python experiments/qsa/lm.py --parent "$parent" --microbatch 5 --checkpoint-from
 python experiments/qsa/lm_eval.py dense runs/overnight-scaling/full-base-s723-dsa-control/step-006400.pt
 python experiments/qsa/lm_eval.py dsa runs/overnight-scaling/dsa-base-s723/step-006400.pt
 python experiments/qsa/lm_eval.py qsa "$weights"
+python experiments/qsa/lm_prefill.py dense runs/overnight-scaling/full-base-s723-dsa-control/step-006400.pt runs/replay/forward-dense.csv
+python experiments/qsa/lm_prefill.py dsa runs/overnight-scaling/dsa-base-s723/step-006400.pt runs/replay/forward-dsa.csv
+python experiments/qsa/lm_prefill.py qsa "$weights" runs/replay/forward-qsa.csv
 python experiments/qsa/lm_qa.py --weights "$weights" --output runs/replay/qa
 python overnight/scaling_tasks.py --weights runs/overnight-scaling/full-base-s723-dsa-control/step-006400.pt --name full-paired-control
 python experiments/attention_variants/streaming.py --tokens 32768 --cache 256 --sinks 4 --out runs/replay/streaming
