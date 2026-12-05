@@ -1,21 +1,23 @@
 {
   "meta": {
-    "python": "3.13.16",
-    "torch": "2.14.1+cu130",
-    "numpy": "2.4.6",
-    "gpu": "Tesla T4",
+    "python": "3.12.10",
+    "torch": "2.11.0+cu128",
+    "numpy": "2.5.5",
+    "gpu": "NVIDIA GeForce RTX 5080 Laptop GPU",
     "capability": [
-      7,
-      5
+      12,
+      0
     ],
-    "cuda": "13.0"
+    "cuda": "12.8"
   },
-  "model": "EleutherAI/pythia-410m",
+  "model": "scratch 27M full (results/scaling)",
+  "checkpoint": "runs/overnight-scaling/full-base-s723/step-006400.pt",
+  "checkpoint_sha256": "8f74fe68ef77b89a9469dfb3de723837c775865f7584fb5a9435952abf491fcc",
   "cache": 256,
   "sinks": 4,
-  "books": 20,
-  "tokens_per_book": 8192,
-  "scored_tokens_per_policy": 158700,
+  "books": 16,
+  "tokens_per_book": 32768,
+  "scored_tokens_per_policy": 520176,
   "first_scored_step": 256,
-  "dtype": "float16"
+  "dtype": "bfloat16, attention scores in float32"
 }
