@@ -1,0 +1,18 @@
+{
+  "device": "cuda",
+  "test_nll": 2.34162144204973,
+  "pieces": {
+    "wrapper": {
+      "tokens": 3456,
+      "mean_nll": 3.2096342863859952
+    },
+    "function_name": {
+      "tokens": 2329,
+      "mean_nll": 1.1167402287929955
+    },
+    "argument_object": {
+      "tokens": 7130,
+      "mean_nll": 2.3209897442586294
+    }
+  }
+}
