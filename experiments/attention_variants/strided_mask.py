@@ -284,8 +284,8 @@ def prefill_timings(dev, out, seed, lengths=PREFILL, log=print, mask_limit=8192)
     flex = None
     try:
         from torch.nn.attention.flex_attention import create_block_mask, flex_attention
-        # One compiled kernel per length and mask: 16 here. The default limit of 8 recompilations
-        # sent the T4 run to the unfused fallback, which is why its FlexAttention times were invalid.
+        # One compiled kernel per length and mask: 16 here. Past the default limit of 8 recompilations
+        # torch._dynamo falls back to the unfused path, which would make the timings meaningless.
         for name in ("recompile_limit", "cache_size_limit"):
             if hasattr(torch._dynamo.config, name):
                 setattr(torch._dynamo.config, name, 64)
@@ -315,7 +315,7 @@ def prefill_timings(dev, out, seed, lengths=PREFILL, log=print, mask_limit=8192)
         for name, (window, stride) in PATTERNS.items():
             if window is None:
                 continue
-            if t <= mask_limit:  # a dense [t, t] boolean mask; 8192 was the T4 memory limit
+            if t <= mask_limit:  # a dense [t, t] boolean mask
                 measure(name, "sdpa_bool_mask", t, b,
                         lambda: (lambda m=mask(t, window, stride, dev): sdpa(q, k, v, attn_mask=m)))
             measure(name, "gather", t, b,

@@ -23,7 +23,7 @@ def device():
 
 
 def half_dtype(dev):
-    """BF16 on Ampere and newer, FP16 on older GPUs such as the Colab T4."""
+    """BF16 on Ampere and newer, FP16 on older GPUs."""
     if dev.type != "cuda":
         return torch.float32
     return torch.bfloat16 if torch.cuda.get_device_capability(dev)[0] >= 8 else torch.float16
@@ -120,8 +120,8 @@ def course_generator(folder=Path("course")):
 def mqar_v1():
     """MQAR v1 train and test shards of length 512 as int64 (tokens, positions, targets).
 
-    Read from datasets/mqar-v1.zip when the repository is at hand. Otherwise (Colab: the
-    repository is private) regenerated with the course generator exactly as recall_data.py
+    Read from datasets/mqar-v1.zip when the repository is at hand. Otherwise
+    regenerated with the course generator exactly as recall_data.py
     built the archive. Either way the content must match the archive's SHA-256.
     """
     data = {}
