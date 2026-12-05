@@ -1,4 +1,5 @@
 """Measure scratch decoders on an RTX A4000 with real prefill and cached decode."""
+import hashlib
 import argparse
 import gc
 import json
@@ -161,7 +162,9 @@ def main():
         results.extend(dict(r,protocol="run") for r in native)
         common = native if (args.microbatch,args.checkpoint_from_length)==(2,2048) else train_bench(args.weights,2,2048)
         results.extend(dict(r,protocol="common",checkpoint_from_length=2048) for r in common)
-    out = dict(checkpoint=str(args.weights),parameters=params,device=torch.cuda.get_device_name(),
+    with args.weights.open("rb") as stream:
+        checkpoint_sha256 = hashlib.file_digest(stream, "sha256").hexdigest()
+    out = dict(checkpoint=str(args.weights),checkpoint_sha256=checkpoint_sha256,parameters=params,device=torch.cuda.get_device_name(),
                torch=torch.__version__,cuda=torch.version.cuda,parity=parity,results=results)
     args.output.parent.mkdir(exist_ok=True,parents=True)
     temp = args.output.with_suffix(".tmp")
