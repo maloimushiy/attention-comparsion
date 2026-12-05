@@ -1,0 +1,92 @@
+{
+ "gpu": "NVIDIA GeForce RTX 5080 Laptop GPU",
+ "torch": "2.11.0+cu128",
+ "triton": "3.7.1",
+ "cuda": "12.8",
+ "chunk": 1024,
+ "budget": 16,
+ "index_heads": 4,
+ "checks": [
+  {
+   "model": "dsa",
+   "t": 300,
+   "same_selection": true,
+   "prefill_err": 4.355393388166817e-07,
+   "decode_err": 1.8211913954679915e-07,
+   "ok": true
+  },
+  {
+   "model": "qsa-r1-d16",
+   "t": 300,
+   "same_selection": true,
+   "prefill_err": 4.250735292643526e-07,
+   "decode_err": 1.9416426411122956e-07,
+   "ok": true
+  },
+  {
+   "model": "qsa-r4-d16",
+   "t": 300,
+   "same_selection": true,
+   "prefill_err": 5.108182572488573e-07,
+   "decode_err": 1.4774319334609487e-07,
+   "ok": true
+  },
+  {
+   "model": "qsa-r8-d32",
+   "t": 300,
+   "same_selection": true,
+   "prefill_err": 5.705914607467832e-07,
+   "decode_err": 1.3519678321305406e-07,
+   "ok": true
+  },
+  {
+   "model": "qsa-r16-d64",
+   "t": 300,
+   "same_selection": true,
+   "prefill_err": 5.322482454772626e-07,
+   "decode_err": 1.5010759557565478e-07,
+   "ok": true
+  },
+  {
+   "model": "dsa",
+   "t": 1500,
+   "same_selection": true,
+   "prefill_err": 4.756173539177677e-07,
+   "decode_err": 1.5355264616767617e-07,
+   "ok": true
+  },
+  {
+   "model": "qsa-r1-d16",
+   "t": 1500,
+   "same_selection": true,
+   "prefill_err": 4.70579575417851e-07,
+   "decode_err": 9.453726868002832e-08,
+   "ok": true
+  },
+  {
+   "model": "qsa-r4-d16",
+   "t": 1500,
+   "same_selection": true,
+   "prefill_err": 4.768383243813901e-07,
+   "decode_err": 2.062569770533429e-07,
+   "ok": true
+  },
+  {
+   "model": "qsa-r8-d32",
+   "t": 1500,
+   "same_selection": true,
+   "prefill_err": 5.927450084097785e-07,
+   "decode_err": 1.400199692858095e-07,
+   "ok": true
+  },
+  {
+   "model": "qsa-r16-d64",
+   "t": 1500,
+   "same_selection": true,
+   "prefill_err": 4.826488648745908e-07,
+   "decode_err": 1.3436918239184692e-07,
+   "ok": true
+  }
+ ],
+ "all_ok": true
+}

@@ -1,0 +1,37 @@
+device,gpu,torch,phase,protocol,batch,microbatch,context,warmup,repeats,p20_ms,p50_ms,p80_ms,tokens_s,peak_mib,cache_mib,sdpa_kernel,parity_passed
+RTX A4000 (results/scaling),NVIDIA RTX A4000,2.8.0+cu128,prefill,inference,1,,1024,2,7,6.7921,6.9247,6.9351,147876.1243,101.9712,,not recorded,
+RTX A4000 (results/scaling),NVIDIA RTX A4000,2.8.0+cu128,decode,inference,1,,1024,4,32,6.4031,6.4893,6.6943,154.1008,84.8608,17.1328,not recorded,
+RTX A4000 (results/scaling),NVIDIA RTX A4000,2.8.0+cu128,prefill,inference,1,,2048,2,7,6.8337,6.8411,6.9117,299368.8110,133.8540,,not recorded,
+RTX A4000 (results/scaling),NVIDIA RTX A4000,2.8.0+cu128,decode,inference,1,,2048,4,32,6.6037,6.7425,7.2957,148.3122,98.6187,33.2578,not recorded,
+RTX A4000 (results/scaling),NVIDIA RTX A4000,2.8.0+cu128,prefill,inference,1,,10240,2,7,42.1077,42.1998,42.2111,242655.1797,406.2915,,not recorded,
+RTX A4000 (results/scaling),NVIDIA RTX A4000,2.8.0+cu128,decode,inference,1,,10240,4,32,6.4930,6.5531,6.6902,152.6005,226.0562,162.2578,not recorded,
+RTX A4000 (results/scaling),NVIDIA RTX A4000,2.8.0+cu128,prefill,inference,4,,1024,2,7,11.7377,11.7809,11.7949,347681.9746,203.4946,,not recorded,
+RTX A4000 (results/scaling),NVIDIA RTX A4000,2.8.0+cu128,decode,inference,4,,1024,4,32,6.4821,6.5115,6.5570,614.2950,131.9517,68.1328,not recorded,
+RTX A4000 (results/scaling),NVIDIA RTX A4000,2.8.0+cu128,prefill,inference,4,,2048,2,7,23.1471,23.1648,23.2033,353639.9892,339.5259,,not recorded,
+RTX A4000 (results/scaling),NVIDIA RTX A4000,2.8.0+cu128,decode,inference,4,,2048,4,32,6.6915,6.9809,7.4825,572.9900,196.3579,132.2578,not recorded,
+RTX A4000 (results/scaling),NVIDIA RTX A4000,2.8.0+cu128,prefill,inference,4,,10240,2,7,160.6915,160.7888,161.3860,254744.0623,1429.5259,,not recorded,
+RTX A4000 (results/scaling),NVIDIA RTX A4000,2.8.0+cu128,decode,inference,4,,10240,4,32,6.5684,6.7135,6.9857,595.8121,709.3579,645.2578,not recorded,
+RTX A4000 (results/scaling),NVIDIA RTX A4000,2.8.0+cu128,optimizer_step,run,10,10.0000,1024,2,6,89.1241,89.3414,89.3961,114616.4994,2664.5156,,,
+RTX A4000 (results/scaling),NVIDIA RTX A4000,2.8.0+cu128,optimizer_step,run,5,5.0000,2048,2,6,95.4302,95.4653,95.5443,107264.1042,2660.7656,,,
+RTX A4000 (results/scaling),NVIDIA RTX A4000,2.8.0+cu128,optimizer_step,run,1,1.0000,10240,2,6,177.0981,177.4434,177.9927,57708.5427,1011.0078,,,
+RTX A4000 (results/scaling),NVIDIA RTX A4000,2.8.0+cu128,optimizer_step,common,10,2.0000,1024,2,6,205.8981,208.6933,218.8109,49067.2257,956.1602,,,
+RTX A4000 (results/scaling),NVIDIA RTX A4000,2.8.0+cu128,optimizer_step,common,5,2.0000,2048,2,6,155.4371,157.3434,168.7147,65080.5693,719.0586,,,
+RTX A4000 (results/scaling),NVIDIA RTX A4000,2.8.0+cu128,optimizer_step,common,1,1.0000,10240,2,6,176.4731,177.1574,179.2081,57801.7138,1011.0078,,,
+RTX 5080 Laptop (this run),NVIDIA GeForce RTX 5080 Laptop GPU,2.11.0+cu128,prefill,inference,1,,1024,2,7,3.7667,3.8052,3.9000,269105.4347,106.9712,,efficient_attention,True
+RTX 5080 Laptop (this run),NVIDIA GeForce RTX 5080 Laptop GPU,2.11.0+cu128,decode,inference,1,,1024,4,32,3.4042,3.4559,3.5398,289.3644,86.8667,17.1328,efficient_attention,True
+RTX 5080 Laptop (this run),NVIDIA GeForce RTX 5080 Laptop GPU,2.11.0+cu128,prefill,inference,1,,2048,2,7,5.9234,5.9843,6.0195,342228.8321,138.7290,,efficient_attention,True
+RTX 5080 Laptop (this run),NVIDIA GeForce RTX 5080 Laptop GPU,2.11.0+cu128,decode,inference,1,,2048,4,32,3.5712,3.6878,3.8337,271.1644,98.4995,33.2578,efficient_attention,True
+RTX 5080 Laptop (this run),NVIDIA GeForce RTX 5080 Laptop GPU,2.11.0+cu128,prefill,inference,1,,10240,2,7,41.3618,41.4697,41.6692,246927.2746,427.2915,,efficient_attention,True
+RTX 5080 Laptop (this run),NVIDIA GeForce RTX 5080 Laptop GPU,2.11.0+cu128,decode,inference,1,,10240,4,32,5.8087,5.8580,6.1166,170.7082,226.0620,162.2578,efficient_attention,True
+RTX 5080 Laptop (this run),NVIDIA GeForce RTX 5080 Laptop GPU,2.11.0+cu128,prefill,inference,4,,1024,2,7,8.1506,8.2472,8.5933,496653.4096,211.9946,,efficient_attention,True
+RTX 5080 Laptop (this run),NVIDIA GeForce RTX 5080 Laptop GPU,2.11.0+cu128,decode,inference,4,,1024,4,32,3.5959,3.6915,3.8174,1083.5557,131.9751,68.1328,efficient_attention,True
+RTX 5080 Laptop (this run),NVIDIA GeForce RTX 5080 Laptop GPU,2.11.0+cu128,prefill,inference,4,,2048,2,7,16.3980,16.4227,16.6067,498821.7528,356.5259,,efficient_attention,True
+RTX 5080 Laptop (this run),NVIDIA GeForce RTX 5080 Laptop GPU,2.11.0+cu128,decode,inference,4,,2048,4,32,3.5800,3.6517,3.7536,1095.3802,196.3813,132.2578,efficient_attention,True
+RTX 5080 Laptop (this run),NVIDIA GeForce RTX 5080 Laptop GPU,2.11.0+cu128,prefill,inference,4,,10240,2,7,170.4384,179.8671,188.5855,227723.6915,1510.5259,,efficient_attention,True
+RTX 5080 Laptop (this run),NVIDIA GeForce RTX 5080 Laptop GPU,2.11.0+cu128,decode,inference,4,,10240,4,32,6.1226,6.1996,6.3061,645.1977,709.3813,645.2578,efficient_attention,True
+RTX 5080 Laptop (this run),NVIDIA GeForce RTX 5080 Laptop GPU,2.11.0+cu128,optimizer_step,run,10,10.0000,1024,2,6,71.8126,72.0076,72.0984,142207.2115,2585.0078,,,True
+RTX 5080 Laptop (this run),NVIDIA GeForce RTX 5080 Laptop GPU,2.11.0+cu128,optimizer_step,run,5,5.0000,2048,2,6,81.5223,84.8108,84.9432,120739.4110,2583.1328,,,True
+RTX 5080 Laptop (this run),NVIDIA GeForce RTX 5080 Laptop GPU,2.11.0+cu128,optimizer_step,run,1,1.0000,10240,2,6,203.5869,207.6108,223.4185,49323.0603,1010.1328,,,True
+RTX 5080 Laptop (this run),NVIDIA GeForce RTX 5080 Laptop GPU,2.11.0+cu128,optimizer_step,common,10,2.0000,1024,2,6,97.4015,109.0721,119.4493,93882.8536,943.5273,,,True
+RTX 5080 Laptop (this run),NVIDIA GeForce RTX 5080 Laptop GPU,2.11.0+cu128,optimizer_step,common,5,2.0000,2048,2,6,135.9958,138.1457,146.8830,74124.6380,720.1836,,,True
+RTX 5080 Laptop (this run),NVIDIA GeForce RTX 5080 Laptop GPU,2.11.0+cu128,optimizer_step,common,1,1.0000,10240,2,6,204.6995,209.8145,223.4558,48805.0042,1010.1328,,,True

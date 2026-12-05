@@ -14,6 +14,10 @@
 
 [Демонстрация для защиты](results/attention-regimes/demo/README.md) включает [три слайда](results/attention-regimes/demo/slides.pdf), запуск поиска по 256 ключам на CPU и повтор парного замера DSA на GPU.
 
+[Полное внимание через SDPA](results/full-attention/README.md): точность ядер, модель команды, скорость. [Дифференциальное внимание при похожих ключах](results/differential-attention/README.md), [маска с шагом против окна при одинаковом бюджете](results/strided-mask/README.md) и [потоковый кеш с первыми токенами на нашей 27M](results/streaming-cache/README.md). Скрипты лежат в [experiments/attention_variants](experiments/attention_variants), по одному на эксперимент.
+
+[Qwen Sparse Attention на MQAR](results/qsa/README.md): выбор микроблоков ключей против выбора токенов DSA и полного внимания, качество при разном размере блока и ширине индексатора, скорость prefill и decode до 32K.
+
 ## Языковая модель на настоящем тексте
 
 [Эксперимент Tiny Shakespeare](results/long-context/README.md) сравнивает обучение с контекстом 1024 и 2048 **символов**. В репозитории есть корпус, тренер, сэмплер и готовые веса гибрида для обеих длин. Для генерации из корня проекта:

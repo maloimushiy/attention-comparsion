@@ -1,0 +1,1436 @@
+{
+ "meta": {
+  "python": "3.12.10",
+  "torch": "2.11.0+cu128",
+  "cuda": "12.8",
+  "cudnn": 91900,
+  "gpu": "NVIDIA GeForce RTX 5080 Laptop GPU",
+  "capability": [
+   12,
+   0
+  ]
+ },
+ "operator": [
+  {
+   "case": "prefill 512, 4×32",
+   "dtype": "float32",
+   "backend": "explicit",
+   "supported": true,
+   "auto_picks": "efficient_attention",
+   "err_out": 6.771206282341069e-07,
+   "err_dq": 6.84913431969747e-07,
+   "err_dk": 4.305290262518469e-06,
+   "err_dv": 4.875435370976788e-06,
+   "ok": true
+  },
+  {
+   "case": "prefill 512, 4×32",
+   "dtype": "float32",
+   "backend": "flash",
+   "supported": false,
+   "reason": "Torch was not compiled with flash attention."
+  },
+  {
+   "case": "prefill 512, 4×32",
+   "dtype": "float32",
+   "backend": "efficient",
+   "supported": true,
+   "err_out": 1.1821685103052815e-06,
+   "err_dq": 2.3662044338346178e-06,
+   "err_dk": 2.4574061361359867e-06,
+   "err_dv": 2.7717168360474886e-06,
+   "worst_ratio_to_explicit": 3.4547496419067665,
+   "ok": true
+  },
+  {
+   "case": "prefill 512, 4×32",
+   "dtype": "float32",
+   "backend": "cudnn",
+   "supported": false,
+   "reason": "Torch was not compiled with flash attention.; Expected query, key and value to all be of dtype: {Half, BFloat16}. Got Query dtype: float, Key dtype: float, and Value dtype: float instead."
+  },
+  {
+   "case": "prefill 512, 4×32",
+   "dtype": "float32",
+   "backend": "math",
+   "supported": true,
+   "err_out": 7.964618524702871e-07,
+   "err_dq": 7.896196434487024e-07,
+   "err_dk": 3.1592782319123103e-06,
+   "err_dv": 4.637016791875226e-06,
+   "worst_ratio_to_explicit": 1.176248100057763,
+   "ok": true
+  },
+  {
+   "case": "prefill 512, 4×32",
+   "dtype": "bfloat16",
+   "backend": "explicit",
+   "supported": true,
+   "auto_picks": "efficient_attention",
+   "err_out": 0.0159817213739033,
+   "err_dq": 0.020440110725562288,
+   "err_dk": 0.02267766944352978,
+   "err_dv": 0.020793234446604192,
+   "ok": true
+  },
+  {
+   "case": "prefill 512, 4×32",
+   "dtype": "bfloat16",
+   "backend": "flash",
+   "supported": false,
+   "reason": "Torch was not compiled with flash attention."
+  },
+  {
+   "case": "prefill 512, 4×32",
+   "dtype": "bfloat16",
+   "backend": "efficient",
+   "supported": true,
+   "err_out": 0.010071483068660347,
+   "err_dq": 0.015753551153278256,
+   "err_dk": 0.019536155838519864,
+   "err_dv": 0.013723715621994703,
+   "worst_ratio_to_explicit": 0.8614710557964224,
+   "ok": true
+  },
+  {
+   "case": "prefill 512, 4×32",
+   "dtype": "bfloat16",
+   "backend": "cudnn",
+   "supported": true,
+   "err_out": 0.010071483068660347,
+   "err_dq": 0.01371468909500062,
+   "err_dk": 0.017481172759781227,
+   "err_dv": 0.013723715621994703,
+   "worst_ratio_to_explicit": 0.7708540246303318,
+   "ok": true
+  },
+  {
+   "case": "prefill 512, 4×32",
+   "dtype": "bfloat16",
+   "backend": "math",
+   "supported": true,
+   "err_out": 0.0094671937531976,
+   "err_dq": 0.010977223373610734,
+   "err_dk": 0.013508525483415301,
+   "err_dv": 0.013723715621994703,
+   "worst_ratio_to_explicit": 0.660008699331333,
+   "ok": true
+  },
+  {
+   "case": "prefill 512, 4×32",
+   "dtype": "float16",
+   "backend": "explicit",
+   "supported": true,
+   "auto_picks": "efficient_attention",
+   "err_out": 0.0023157551770335294,
+   "err_dq": 0.0017043999416221922,
+   "err_dk": 0.0021739482242555397,
+   "err_dv": 0.002293411310096083,
+   "ok": true
+  },
+  {
+   "case": "prefill 512, 4×32",
+   "dtype": "float16",
+   "backend": "flash",
+   "supported": false,
+   "reason": "Torch was not compiled with flash attention."
+  },
+  {
+   "case": "prefill 512, 4×32",
+   "dtype": "float16",
+   "backend": "efficient",
+   "supported": true,
+   "err_out": 0.0014545032497648158,
+   "err_dq": 0.002452015439068589,
+   "err_dk": 0.0022233580881172443,
+   "err_dv": 0.002019695718976866,
+   "worst_ratio_to_explicit": 1.43863853734637,
+   "ok": true
+  },
+  {
+   "case": "prefill 512, 4×32",
+   "dtype": "float16",
+   "backend": "cudnn",
+   "supported": true,
+   "err_out": 0.0014545032497648158,
+   "err_dq": 0.0019057655797016793,
+   "err_dk": 0.0019670881179957578,
+   "err_dv": 0.002019695718976866,
+   "worst_ratio_to_explicit": 1.1181445933915215,
+   "ok": true
+  },
+  {
+   "case": "prefill 512, 4×32",
+   "dtype": "float16",
+   "backend": "math",
+   "supported": true,
+   "err_out": 0.0014545032497648158,
+   "err_dq": 0.001285355315509884,
+   "err_dk": 0.0015566773611156437,
+   "err_dv": 0.001915036209405141,
+   "worst_ratio_to_explicit": 0.8350164669436946,
+   "ok": true
+  },
+  {
+   "case": "prefill 2048, 8×64",
+   "dtype": "float32",
+   "backend": "explicit",
+   "supported": true,
+   "auto_picks": "efficient_attention",
+   "err_out": 1.0402856375213432e-06,
+   "err_dq": 1.0033271847786907e-06,
+   "err_dk": 4.692920271942569e-06,
+   "err_dv": 9.007648618553077e-06,
+   "ok": true
+  },
+  {
+   "case": "prefill 2048, 8×64",
+   "dtype": "float32",
+   "backend": "flash",
+   "supported": false,
+   "reason": "Torch was not compiled with flash attention."
+  },
+  {
+   "case": "prefill 2048, 8×64",
+   "dtype": "float32",
+   "backend": "efficient",
+   "supported": true,
+   "err_out": 1.3940047914884346e-06,
+   "err_dq": 2.4119276531564537e-06,
+   "err_dk": 5.715816179585609e-06,
+   "err_dv": 2.2508157266898365e-06,
+   "worst_ratio_to_explicit": 2.4039293360604654,
+   "ok": true
+  },
+  {
+   "case": "prefill 2048, 8×64",
+   "dtype": "float32",
+   "backend": "cudnn",
+   "supported": false,
+   "reason": "Torch was not compiled with flash attention.; Expected query, key and value to all be of dtype: {Half, BFloat16}. Got Query dtype: float, Key dtype: float, and Value dtype: float instead."
+  },
+  {
+   "case": "prefill 2048, 8×64",
+   "dtype": "float32",
+   "backend": "math",
+   "supported": true,
+   "err_out": 1.0402856375213432e-06,
+   "err_dq": 9.504464400511559e-07,
+   "err_dk": 5.985113923578922e-06,
+   "err_dv": 8.769230039451514e-06,
+   "worst_ratio_to_explicit": 1.275349585494123,
+   "ok": true
+  },
+  {
+   "case": "prefill 2048, 8×64",
+   "dtype": "bfloat16",
+   "backend": "explicit",
+   "supported": true,
+   "auto_picks": "efficient_attention",
+   "err_out": 0.011951177090705811,
+   "err_dq": 0.01496549037958994,
+   "err_dk": 0.018502147161826854,
+   "err_dv": 0.027062447292828473,
+   "ok": true
+  },
+  {
+   "case": "prefill 2048, 8×64",
+   "dtype": "bfloat16",
+   "backend": "flash",
+   "supported": false,
+   "reason": "Torch was not compiled with flash attention."
+  },
+  {
+   "case": "prefill 2048, 8×64",
+   "dtype": "bfloat16",
+   "backend": "efficient",
+   "supported": true,
+   "err_out": 0.01352677581165973,
+   "err_dq": 0.011725317578626604,
+   "err_dk": 0.014144725061295715,
+   "err_dv": 0.01635728604250586,
+   "worst_ratio_to_explicit": 1.1318362793050092,
+   "ok": true
+  },
+  {
+   "case": "prefill 2048, 8×64",
+   "dtype": "bfloat16",
+   "backend": "cudnn",
+   "supported": true,
+   "err_out": 0.01352677581165973,
+   "err_dq": 0.011830904826055644,
+   "err_dk": 0.01334778996500674,
+   "err_dv": 0.01635728604250586,
+   "worst_ratio_to_explicit": 1.1318362793050092,
+   "ok": true
+  },
+  {
+   "case": "prefill 2048, 8×64",
+   "dtype": "bfloat16",
+   "backend": "math",
+   "supported": true,
+   "err_out": 0.01352677581165973,
+   "err_dq": 0.008527794253243293,
+   "err_dk": 0.011556307708291413,
+   "err_dv": 0.01635728604250586,
+   "worst_ratio_to_explicit": 1.1318362793050092,
+   "ok": true
+  },
+  {
+   "case": "prefill 2048, 8×64",
+   "dtype": "float16",
+   "backend": "explicit",
+   "supported": true,
+   "auto_picks": "efficient_attention",
+   "err_out": 0.0014346091716279652,
+   "err_dq": 0.002323408332865373,
+   "err_dk": 0.002005665338173146,
+   "err_dv": 0.0025610381175993346,
+   "ok": true
+  },
+  {
+   "case": "prefill 2048, 8×64",
+   "dtype": "float16",
+   "backend": "flash",
+   "supported": false,
+   "reason": "Torch was not compiled with flash attention."
+  },
+  {
+   "case": "prefill 2048, 8×64",
+   "dtype": "float16",
+   "backend": "efficient",
+   "supported": true,
+   "err_out": 0.0014857742284073716,
+   "err_dq": 0.001898238283764675,
+   "err_dk": 0.0016471931979202825,
+   "err_dv": 0.001992147275767575,
+   "worst_ratio_to_explicit": 1.035664805294215,
+   "ok": true
+  },
+  {
+   "case": "prefill 2048, 8×64",
+   "dtype": "float16",
+   "backend": "cudnn",
+   "supported": true,
+   "err_out": 0.0014857742284073716,
+   "err_dq": 0.0014615457383369002,
+   "err_dk": 0.0020802685693812606,
+   "err_dv": 0.001992147275767575,
+   "worst_ratio_to_explicit": 1.0371962509339003,
+   "ok": true
+  },
+  {
+   "case": "prefill 2048, 8×64",
+   "dtype": "float16",
+   "backend": "math",
+   "supported": true,
+   "err_out": 0.0014346091716279652,
+   "err_dq": 0.001064141421355247,
+   "err_dk": 0.0016471931979202825,
+   "err_dv": 0.0017123416213005171,
+   "worst_ratio_to_explicit": 1.0,
+   "ok": true
+  },
+  {
+   "case": "prefill 1000, 4×64 (not a block multiple)",
+   "dtype": "float32",
+   "backend": "explicit",
+   "supported": true,
+   "auto_picks": "efficient_attention",
+   "err_out": 6.075074820977022e-07,
+   "err_dq": 1.2043904806802175e-06,
+   "err_dk": 5.281215075925161e-06,
+   "err_dv": 4.1837965039093206e-06,
+   "ok": true
+  },
+  {
+   "case": "prefill 1000, 4×64 (not a block multiple)",
+   "dtype": "float32",
+   "backend": "flash",
+   "supported": false,
+   "reason": "Torch was not compiled with flash attention."
+  },
+  {
+   "case": "prefill 1000, 4×64 (not a block multiple)",
+   "dtype": "float32",
+   "backend": "efficient",
+   "supported": true,
+   "err_out": 9.605672410817334e-07,
+   "err_dq": 2.1090104382892605e-06,
+   "err_dk": 3.3276895299305664e-06,
+   "err_dv": 2.5469878996986495e-06,
+   "worst_ratio_to_explicit": 1.7511018827532832,
+   "ok": true
+  },
+  {
+   "case": "prefill 1000, 4×64 (not a block multiple)",
+   "dtype": "float32",
+   "backend": "cudnn",
+   "supported": false,
+   "reason": "Torch was not compiled with flash attention.; Expected query, key and value to all be of dtype: {Half, BFloat16}. Got Query dtype: float, Key dtype: float, and Value dtype: float instead."
+  },
+  {
+   "case": "prefill 1000, 4×64 (not a block multiple)",
+   "dtype": "float32",
+   "backend": "math",
+   "supported": true,
+   "err_out": 5.3895666804471e-07,
+   "err_dq": 7.487569863018351e-07,
+   "err_dk": 3.750113094946883e-06,
+   "err_dv": 4.896770654294613e-06,
+   "worst_ratio_to_explicit": 1.170413200001265,
+   "ok": true
+  },
+  {
+   "case": "prefill 1000, 4×64 (not a block multiple)",
+   "dtype": "bfloat16",
+   "backend": "explicit",
+   "supported": true,
+   "auto_picks": "efficient_attention",
+   "err_out": 0.014399204970985569,
+   "err_dq": 0.019256245828965568,
+   "err_dk": 0.0212146315397429,
+   "err_dv": 0.019168454476958363,
+   "ok": true
+  },
+  {
+   "case": "prefill 1000, 4×64 (not a block multiple)",
+   "dtype": "bfloat16",
+   "backend": "flash",
+   "supported": false,
+   "reason": "Torch was not compiled with flash attention."
+  },
+  {
+   "case": "prefill 1000, 4×64 (not a block multiple)",
+   "dtype": "bfloat16",
+   "backend": "efficient",
+   "supported": true,
+   "err_out": 0.009946776060131501,
+   "err_dq": 0.013389728619050967,
+   "err_dk": 0.015802801451115567,
+   "err_dv": 0.014747996247880923,
+   "worst_ratio_to_explicit": 0.7693889074682001,
+   "ok": true
+  },
+  {
+   "case": "prefill 1000, 4×64 (not a block multiple)",
+   "dtype": "bfloat16",
+   "backend": "cudnn",
+   "supported": true,
+   "err_out": 0.009946776060131501,
+   "err_dq": 0.01360549534415778,
+   "err_dk": 0.01630553937288637,
+   "err_dv": 0.014747996247880923,
+   "worst_ratio_to_explicit": 0.7693889074682001,
+   "ok": true
+  },
+  {
+   "case": "prefill 1000, 4×64 (not a block multiple)",
+   "dtype": "bfloat16",
+   "backend": "math",
+   "supported": true,
+   "err_out": 0.009946776060131501,
+   "err_dq": 0.009130131266925412,
+   "err_dk": 0.012539185442713485,
+   "err_dv": 0.014747996247880923,
+   "worst_ratio_to_explicit": 0.7693889074682001,
+   "ok": true
+  },
+  {
+   "case": "prefill 1000, 4×64 (not a block multiple)",
+   "dtype": "float16",
+   "backend": "explicit",
+   "supported": true,
+   "auto_picks": "efficient_attention",
+   "err_out": 0.0017833062188885584,
+   "err_dq": 0.0024164378610560533,
+   "err_dk": 0.0019026398097295727,
+   "err_dv": 0.002434458421496366,
+   "ok": true
+  },
+  {
+   "case": "prefill 1000, 4×64 (not a block multiple)",
+   "dtype": "float16",
+   "backend": "flash",
+   "supported": false,
+   "reason": "Torch was not compiled with flash attention."
+  },
+  {
+   "case": "prefill 1000, 4×64 (not a block multiple)",
+   "dtype": "float16",
+   "backend": "efficient",
+   "supported": true,
+   "err_out": 0.001237145841084697,
+   "err_dq": 0.002248667170011487,
+   "err_dk": 0.002176813260116983,
+   "err_dv": 0.0019806860127538073,
+   "worst_ratio_to_explicit": 1.1441016050359945,
+   "ok": true
+  },
+  {
+   "case": "prefill 1000, 4×64 (not a block multiple)",
+   "dtype": "float16",
+   "backend": "cudnn",
+   "supported": true,
+   "err_out": 0.001237145841084697,
+   "err_dq": 0.0024164378610560533,
+   "err_dk": 0.0017609659365072083,
+   "err_dv": 0.0019806860127538073,
+   "worst_ratio_to_explicit": 1.0,
+   "ok": true
+  },
+  {
+   "case": "prefill 1000, 4×64 (not a block multiple)",
+   "dtype": "float16",
+   "backend": "math",
+   "supported": true,
+   "err_out": 0.001237145841084697,
+   "err_dq": 0.0012721046700114869,
+   "err_dk": 0.0017609659365072083,
+   "err_dv": 0.0016995785988065393,
+   "worst_ratio_to_explicit": 0.9255382587403651,
+   "ok": true
+  },
+  {
+   "case": "prefill 17, 4×32 (shorter than a block)",
+   "dtype": "float32",
+   "backend": "explicit",
+   "supported": true,
+   "auto_picks": "efficient_attention",
+   "err_out": 3.8442622263268333e-07,
+   "err_dq": 6.016045772661016e-07,
+   "err_dk": 6.086539945382441e-07,
+   "err_dv": 5.996066931857058e-07,
+   "ok": true
+  },
+  {
+   "case": "prefill 17, 4×32 (shorter than a block)",
+   "dtype": "float32",
+   "backend": "flash",
+   "supported": false,
+   "reason": "Torch was not compiled with flash attention."
+  },
+  {
+   "case": "prefill 17, 4×32 (shorter than a block)",
+   "dtype": "float32",
+   "backend": "efficient",
+   "supported": true,
+   "err_out": 9.025042344568135e-07,
+   "err_dq": 2.252334184049687e-06,
+   "err_dk": 3.0178636352129473e-06,
+   "err_dv": 1.2738256878197518e-06,
+   "worst_ratio_to_explicit": 4.958258160290975,
+   "ok": true
+  },
+  {
+   "case": "prefill 17, 4×32 (shorter than a block)",
+   "dtype": "float32",
+   "backend": "cudnn",
+   "supported": false,
+   "reason": "Torch was not compiled with flash attention.; Expected query, key and value to all be of dtype: {Half, BFloat16}. Got Query dtype: float, Key dtype: float, and Value dtype: float instead."
+  },
+  {
+   "case": "prefill 17, 4×32 (shorter than a block)",
+   "dtype": "float32",
+   "backend": "math",
+   "supported": true,
+   "err_out": 5.318158315947841e-07,
+   "err_dq": 5.03265725537716e-07,
+   "err_dk": 6.086539945382441e-07,
+   "err_dv": 8.817194490085001e-07,
+   "worst_ratio_to_explicit": 1.4704963420670496,
+   "ok": true
+  },
+  {
+   "case": "prefill 17, 4×32 (shorter than a block)",
+   "dtype": "bfloat16",
+   "backend": "explicit",
+   "supported": true,
+   "auto_picks": "efficient_attention",
+   "err_out": 0.014325276285607647,
+   "err_dq": 0.014551137412182918,
+   "err_dk": 0.018026877708094524,
+   "err_dv": 0.020595390761005472,
+   "ok": true
+  },
+  {
+   "case": "prefill 17, 4×32 (shorter than a block)",
+   "dtype": "bfloat16",
+   "backend": "flash",
+   "supported": false,
+   "reason": "Torch was not compiled with flash attention."
+  },
+  {
+   "case": "prefill 17, 4×32 (shorter than a block)",
+   "dtype": "bfloat16",
+   "backend": "efficient",
+   "supported": true,
+   "err_out": 0.014325276285607647,
+   "err_dq": 0.014019496677982302,
+   "err_dk": 0.011138943032156234,
+   "err_dv": 0.015139651693131029,
+   "worst_ratio_to_explicit": 1.0,
+   "ok": true
+  },
+  {
+   "case": "prefill 17, 4×32 (shorter than a block)",
+   "dtype": "bfloat16",
+   "backend": "cudnn",
+   "supported": true,
+   "err_out": 0.014325276285607647,
+   "err_dq": 0.014019496677982302,
+   "err_dk": 0.016469490857098146,
+   "err_dv": 0.015139651693131029,
+   "worst_ratio_to_explicit": 1.0,
+   "ok": true
+  },
+  {
+   "case": "prefill 17, 4×32 (shorter than a block)",
+   "dtype": "bfloat16",
+   "backend": "math",
+   "supported": true,
+   "err_out": 0.014325276285607647,
+   "err_dq": 0.012351494905570526,
+   "err_dk": 0.010569620958870596,
+   "err_dv": 0.015139651693131029,
+   "worst_ratio_to_explicit": 1.0,
+   "ok": true
+  },
+  {
+   "case": "prefill 17, 4×32 (shorter than a block)",
+   "dtype": "float16",
+   "backend": "explicit",
+   "supported": true,
+   "auto_picks": "efficient_attention",
+   "err_out": 0.001981786399574137,
+   "err_dq": 0.002642103782392047,
+   "err_dk": 0.0026285522270479422,
+   "err_dv": 0.002433315828853644,
+   "ok": true
+  },
+  {
+   "case": "prefill 17, 4×32 (shorter than a block)",
+   "dtype": "float16",
+   "backend": "flash",
+   "supported": false,
+   "reason": "Torch was not compiled with flash attention."
+  },
+  {
+   "case": "prefill 17, 4×32 (shorter than a block)",
+   "dtype": "float16",
+   "backend": "efficient",
+   "supported": true,
+   "err_out": 0.0011897550492137032,
+   "err_dq": 0.0023278410593725596,
+   "err_dk": 0.0016163281533003726,
+   "err_dv": 0.0017089357936321825,
+   "worst_ratio_to_explicit": 0.8810558748245054,
+   "ok": true
+  },
+  {
+   "case": "prefill 17, 4×32 (shorter than a block)",
+   "dtype": "float16",
+   "backend": "cudnn",
+   "supported": true,
+   "err_out": 0.0011897550492137032,
+   "err_dq": 0.0019241203880624447,
+   "err_dk": 0.0015043722919054758,
+   "err_dv": 0.0017089357936321825,
+   "worst_ratio_to_explicit": 0.7282531446665691,
+   "ok": true
+  },
+  {
+   "case": "prefill 17, 4×32 (shorter than a block)",
+   "dtype": "float16",
+   "backend": "math",
+   "supported": true,
+   "err_out": 0.0011897550492137032,
+   "err_dq": 0.0023278410593725596,
+   "err_dk": 0.0015043722919054758,
+   "err_dv": 0.002433315828853644,
+   "worst_ratio_to_explicit": 1.0,
+   "ok": true
+  },
+  {
+   "case": "GQA prefill 1024, 8 q / 2 kv heads × 64",
+   "dtype": "float32",
+   "backend": "explicit",
+   "supported": true,
+   "auto_picks": "math",
+   "err_out": 6.54904376728993e-07,
+   "err_dq": 9.529201094871098e-07,
+   "err_dk": 4.672462825094925e-06,
+   "err_dv": 9.306662753783002e-06,
+   "ok": true
+  },
+  {
+   "case": "GQA prefill 1024, 8 q / 2 kv heads × 64",
+   "dtype": "float32",
+   "backend": "flash",
+   "supported": false,
+   "reason": "Torch was not compiled with flash attention."
+  },
+  {
+   "case": "GQA prefill 1024, 8 q / 2 kv heads × 64",
+   "dtype": "float32",
+   "backend": "efficient",
+   "supported": false,
+   "reason": "For dense input, both fused kernels require query, key and value to have the same num_heads. Query.sizes(): [2, 8, 1024, 64], Key sizes(): [2, 2, 1024, 64], Value sizes(): [2, 2, 1024, 64] instead. To broadcast dense inputs, try using unsqueeze and expand_to before passing them into the kernel.; Tor"
+  },
+  {
+   "case": "GQA prefill 1024, 8 q / 2 kv heads × 64",
+   "dtype": "float32",
+   "backend": "cudnn",
+   "supported": false,
+   "reason": "Torch was not compiled with flash attention.; Expected query, key and value to all be of dtype: {Half, BFloat16}. Got Query dtype: float, Key dtype: float, and Value dtype: float instead."
+  },
+  {
+   "case": "GQA prefill 1024, 8 q / 2 kv heads × 64",
+   "dtype": "float32",
+   "backend": "math",
+   "supported": true,
+   "err_out": 6.653109134724389e-07,
+   "err_dq": 7.829605571108011e-07,
+   "err_dk": 6.2290625195693394e-06,
+   "err_dv": 9.783499911986127e-06,
+   "worst_ratio_to_explicit": 1.333143302096318,
+   "ok": true
+  },
+  {
+   "case": "GQA prefill 1024, 8 q / 2 kv heads × 64",
+   "dtype": "bfloat16",
+   "backend": "explicit",
+   "supported": true,
+   "auto_picks": "math",
+   "err_out": 0.01445309568728037,
+   "err_dq": 0.019742483132085153,
+   "err_dk": 0.02422084419201953,
+   "err_dv": 0.03219945138065494,
+   "ok": true
+  },
+  {
+   "case": "GQA prefill 1024, 8 q / 2 kv heads × 64",
+   "dtype": "bfloat16",
+   "backend": "flash",
+   "supported": false,
+   "reason": "Torch was not compiled with flash attention."
+  },
+  {
+   "case": "GQA prefill 1024, 8 q / 2 kv heads × 64",
+   "dtype": "bfloat16",
+   "backend": "efficient",
+   "supported": false,
+   "reason": "For dense input, both fused kernels require query, key and value to have the same num_heads. Query.sizes(): [2, 8, 1024, 64], Key sizes(): [2, 2, 1024, 64], Value sizes(): [2, 2, 1024, 64] instead. To broadcast dense inputs, try using unsqueeze and expand_to before passing them into the kernel.; Tor"
+  },
+  {
+   "case": "GQA prefill 1024, 8 q / 2 kv heads × 64",
+   "dtype": "bfloat16",
+   "backend": "cudnn",
+   "supported": true,
+   "err_out": 0.012592948071538768,
+   "err_dq": 0.015343365739671988,
+   "err_dk": 0.02445561789253725,
+   "err_dv": 0.031120286995022006,
+   "worst_ratio_to_explicit": 1.00969304367166,
+   "ok": true
+  },
+  {
+   "case": "GQA prefill 1024, 8 q / 2 kv heads × 64",
+   "dtype": "bfloat16",
+   "backend": "math",
+   "supported": true,
+   "err_out": 0.012592948071538768,
+   "err_dq": 0.013033180837093372,
+   "err_dk": 0.019329681224096618,
+   "err_dv": 0.03033474267012437,
+   "worst_ratio_to_explicit": 0.94208880491514,
+   "ok": true
+  },
+  {
+   "case": "GQA prefill 1024, 8 q / 2 kv heads × 64",
+   "dtype": "float16",
+   "backend": "explicit",
+   "supported": true,
+   "auto_picks": "math",
+   "err_out": 0.0021008805682112275,
+   "err_dq": 0.0025415037239091554,
+   "err_dk": 0.004133362341664615,
+   "err_dv": 0.00395545511044304,
+   "ok": true
+  },
+  {
+   "case": "GQA prefill 1024, 8 q / 2 kv heads × 64",
+   "dtype": "float16",
+   "backend": "flash",
+   "supported": false,
+   "reason": "Torch was not compiled with flash attention."
+  },
+  {
+   "case": "GQA prefill 1024, 8 q / 2 kv heads × 64",
+   "dtype": "float16",
+   "backend": "efficient",
+   "supported": false,
+   "reason": "For dense input, both fused kernels require query, key and value to have the same num_heads. Query.sizes(): [2, 8, 1024, 64], Key sizes(): [2, 2, 1024, 64], Value sizes(): [2, 2, 1024, 64] instead. To broadcast dense inputs, try using unsqueeze and expand_to before passing them into the kernel.; Tor"
+  },
+  {
+   "case": "GQA prefill 1024, 8 q / 2 kv heads × 64",
+   "dtype": "float16",
+   "backend": "cudnn",
+   "supported": true,
+   "err_out": 0.001712012031523269,
+   "err_dq": 0.0019616790626675318,
+   "err_dk": 0.00274968551875332,
+   "err_dv": 0.00385704488955696,
+   "worst_ratio_to_explicit": 0.9751203797949163,
+   "ok": true
+  },
+  {
+   "case": "GQA prefill 1024, 8 q / 2 kv heads × 64",
+   "dtype": "float16",
+   "backend": "math",
+   "supported": true,
+   "err_out": 0.001712012031523269,
+   "err_dq": 0.0015649412239091554,
+   "err_dk": 0.00236878112828931,
+   "err_dv": 0.00385704488955696,
+   "worst_ratio_to_explicit": 0.9751203797949163,
+   "ok": true
+  },
+  {
+   "case": "MQA prefill 1024, 8 q / 1 kv head × 64",
+   "dtype": "float32",
+   "backend": "explicit",
+   "supported": true,
+   "auto_picks": "math",
+   "err_out": 1.2573823779948867e-06,
+   "err_dq": 7.895743470154315e-07,
+   "err_dk": 5.268851969386645e-06,
+   "err_dv": 1.145833246241068e-05,
+   "ok": true
+  },
+  {
+   "case": "MQA prefill 1024, 8 q / 1 kv head × 64",
+   "dtype": "float32",
+   "backend": "flash",
+   "supported": false,
+   "reason": "Torch was not compiled with flash attention."
+  },
+  {
+   "case": "MQA prefill 1024, 8 q / 1 kv head × 64",
+   "dtype": "float32",
+   "backend": "efficient",
+   "supported": false,
+   "reason": "For dense input, both fused kernels require query, key and value to have the same num_heads. Query.sizes(): [2, 8, 1024, 64], Key sizes(): [2, 1, 1024, 64], Value sizes(): [2, 1, 1024, 64] instead. To broadcast dense inputs, try using unsqueeze and expand_to before passing them into the kernel.; Tor"
+  },
+  {
+   "case": "MQA prefill 1024, 8 q / 1 kv head × 64",
+   "dtype": "float32",
+   "backend": "cudnn",
+   "supported": false,
+   "reason": "Torch was not compiled with flash attention.; Expected query, key and value to all be of dtype: {Half, BFloat16}. Got Query dtype: float, Key dtype: float, and Value dtype: float instead."
+  },
+  {
+   "case": "MQA prefill 1024, 8 q / 1 kv head × 64",
+   "dtype": "float32",
+   "backend": "math",
+   "supported": true,
+   "err_out": 1.4958009570964492e-06,
+   "err_dq": 9.343118669846717e-07,
+   "err_dk": 5.5485904937313535e-06,
+   "err_dv": 1.2069609589548946e-05,
+   "worst_ratio_to_explicit": 1.1896150155068677,
+   "ok": true
+  },
+  {
+   "case": "MQA prefill 1024, 8 q / 1 kv head × 64",
+   "dtype": "bfloat16",
+   "backend": "explicit",
+   "supported": true,
+   "auto_picks": "math",
+   "err_out": 0.014445516792833235,
+   "err_dq": 0.014280907632739148,
+   "err_dk": 0.04383816911134897,
+   "err_dv": 0.0459956180880976,
+   "ok": true
+  },
+  {
+   "case": "MQA prefill 1024, 8 q / 1 kv head × 64",
+   "dtype": "bfloat16",
+   "backend": "flash",
+   "supported": false,
+   "reason": "Torch was not compiled with flash attention."
+  },
+  {
+   "case": "MQA prefill 1024, 8 q / 1 kv head × 64",
+   "dtype": "bfloat16",
+   "backend": "efficient",
+   "supported": false,
+   "reason": "For dense input, both fused kernels require query, key and value to have the same num_heads. Query.sizes(): [2, 8, 1024, 64], Key sizes(): [2, 1, 1024, 64], Value sizes(): [2, 1, 1024, 64] instead. To broadcast dense inputs, try using unsqueeze and expand_to before passing them into the kernel.; Tor"
+  },
+  {
+   "case": "MQA prefill 1024, 8 q / 1 kv head × 64",
+   "dtype": "bfloat16",
+   "backend": "cudnn",
+   "supported": true,
+   "err_out": 0.013173756582315121,
+   "err_dq": 0.018187157632739148,
+   "err_dk": 0.03660020210304005,
+   "err_dv": 0.0459956180880976,
+   "worst_ratio_to_explicit": 1.2735295333081544,
+   "ok": true
+  },
+  {
+   "case": "MQA prefill 1024, 8 q / 1 kv head × 64",
+   "dtype": "bfloat16",
+   "backend": "math",
+   "supported": true,
+   "err_out": 0.013173756582315121,
+   "err_dq": 0.011893492726499089,
+   "err_dk": 0.021721596222211925,
+   "err_dv": 0.03846223169943208,
+   "worst_ratio_to_explicit": 0.9119615982760088,
+   "ok": true
+  },
+  {
+   "case": "MQA prefill 1024, 8 q / 1 kv head × 64",
+   "dtype": "float16",
+   "backend": "explicit",
+   "supported": true,
+   "auto_picks": "math",
+   "err_out": 0.0015948823788560773,
+   "err_dq": 0.0023375271835937017,
+   "err_dk": 0.007526306309802777,
+   "err_dv": 0.004750721880300901,
+   "ok": true
+  },
+  {
+   "case": "MQA prefill 1024, 8 q / 1 kv head × 64",
+   "dtype": "float16",
+   "backend": "flash",
+   "supported": false,
+   "reason": "Torch was not compiled with flash attention."
+  },
+  {
+   "case": "MQA prefill 1024, 8 q / 1 kv head × 64",
+   "dtype": "float16",
+   "backend": "efficient",
+   "supported": false,
+   "reason": "For dense input, both fused kernels require query, key and value to have the same num_heads. Query.sizes(): [2, 8, 1024, 64], Key sizes(): [2, 1, 1024, 64], Value sizes(): [2, 1, 1024, 64] instead. To broadcast dense inputs, try using unsqueeze and expand_to before passing them into the kernel.; Tor"
+  },
+  {
+   "case": "MQA prefill 1024, 8 q / 1 kv head × 64",
+   "dtype": "float16",
+   "backend": "cudnn",
+   "supported": true,
+   "err_out": 0.0015948823788560773,
+   "err_dq": 0.0018134664676705547,
+   "err_dk": 0.003898219262997049,
+   "err_dv": 0.004750721880300901,
+   "worst_ratio_to_explicit": 1.0,
+   "ok": true
+  },
+  {
+   "case": "MQA prefill 1024, 8 q / 1 kv head × 64",
+   "dtype": "float16",
+   "backend": "math",
+   "supported": true,
+   "err_out": 0.0015948823788560773,
+   "err_dq": 0.0017643859739528978,
+   "err_dk": 0.003620056309802777,
+   "err_dv": 0.0040737628582903085,
+   "worst_ratio_to_explicit": 1.0,
+   "ok": true
+  },
+  {
+   "case": "decode 1 query over 4096, 8×64",
+   "dtype": "float32",
+   "backend": "explicit",
+   "supported": true,
+   "auto_picks": "efficient_attention",
+   "err_out": 1.2180176459097858e-07,
+   "err_dq": 1.2941370042263145e-07,
+   "err_dk": 2.1150297443983668e-08,
+   "err_dv": 1.2127929261557258e-08,
+   "ok": true
+  },
+  {
+   "case": "decode 1 query over 4096, 8×64",
+   "dtype": "float32",
+   "backend": "flash",
+   "supported": false,
+   "reason": "Torch was not compiled with flash attention."
+  },
+  {
+   "case": "decode 1 query over 4096, 8×64",
+   "dtype": "float32",
+   "backend": "efficient",
+   "supported": true,
+   "err_out": 9.271480527761611e-08,
+   "err_dq": 1.3640400350900528e-07,
+   "err_dk": 1.7608286620451885e-07,
+   "err_dv": 9.708528377061487e-08,
+   "worst_ratio_to_explicit": 8.325313942788389,
+   "ok": true
+  },
+  {
+   "case": "decode 1 query over 4096, 8×64",
+   "dtype": "float32",
+   "backend": "cudnn",
+   "supported": false,
+   "reason": "Torch was not compiled with flash attention.; Expected query, key and value to all be of dtype: {Half, BFloat16}. Got Query dtype: float, Key dtype: float, and Value dtype: float instead."
+  },
+  {
+   "case": "decode 1 query over 4096, 8×64",
+   "dtype": "float32",
+   "backend": "math",
+   "supported": true,
+   "err_out": 1.3670292578482623e-07,
+   "err_dq": 1.4119187306815828e-07,
+   "err_dk": 2.3601258183902907e-08,
+   "err_dv": 1.3518845601995233e-08,
+   "worst_ratio_to_explicit": 1.122339452502081,
+   "ok": true
+  },
+  {
+   "case": "decode 1 query over 4096, 8×64",
+   "dtype": "bfloat16",
+   "backend": "explicit",
+   "supported": true,
+   "auto_picks": "efficient_attention",
+   "err_out": 0.0009545508953018311,
+   "err_dq": 0.0009797698809434624,
+   "err_dk": 0.0007516450713331291,
+   "err_dv": 0.0008531364095673705,
+   "ok": true
+  },
+  {
+   "case": "decode 1 query over 4096, 8×64",
+   "dtype": "bfloat16",
+   "backend": "flash",
+   "supported": false,
+   "reason": "Torch was not compiled with flash attention."
+  },
+  {
+   "case": "decode 1 query over 4096, 8×64",
+   "dtype": "bfloat16",
+   "backend": "efficient",
+   "supported": true,
+   "err_out": 0.00048789600978377257,
+   "err_dq": 0.0011570481182101577,
+   "err_dk": 0.0007516450713331291,
+   "err_dv": 0.0004579311970792921,
+   "worst_ratio_to_explicit": 1.1809386476505959,
+   "ok": true
+  },
+  {
+   "case": "decode 1 query over 4096, 8×64",
+   "dtype": "bfloat16",
+   "backend": "cudnn",
+   "supported": true,
+   "err_out": 0.00048789600978377257,
+   "err_dq": 0.0011570481182101577,
+   "err_dk": 0.0007516450713331291,
+   "err_dv": 0.0004579311970792921,
+   "worst_ratio_to_explicit": 1.1809386476505959,
+   "ok": true
+  },
+  {
+   "case": "decode 1 query over 4096, 8×64",
+   "dtype": "bfloat16",
+   "backend": "math",
+   "supported": true,
+   "err_out": 0.00048789600978377257,
+   "err_dq": 0.0006895136478760888,
+   "err_dk": 0.00035824743743026466,
+   "err_dv": 0.00036485515956737047,
+   "worst_ratio_to_explicit": 0.703750606430284,
+   "ok": true
+  },
+  {
+   "case": "decode 1 query over 4096, 8×64",
+   "dtype": "float16",
+   "backend": "explicit",
+   "supported": true,
+   "auto_picks": "efficient_attention",
+   "err_out": 7.590600870659853e-05,
+   "err_dq": 0.0001657925514406966,
+   "err_dk": 0.00015198911310912444,
+   "err_dv": 7.754540988400005e-05,
+   "ok": true
+  },
+  {
+   "case": "decode 1 query over 4096, 8×64",
+   "dtype": "float16",
+   "backend": "flash",
+   "supported": false,
+   "reason": "Torch was not compiled with flash attention."
+  },
+  {
+   "case": "decode 1 query over 4096, 8×64",
+   "dtype": "float16",
+   "backend": "efficient",
+   "supported": true,
+   "err_out": 0.00010005870780183113,
+   "err_dq": 0.0001222903425401045,
+   "err_dk": 0.00015198911310912444,
+   "err_dv": 7.754540988400005e-05,
+   "worst_ratio_to_explicit": 1.3181921893507884,
+   "ok": true
+  },
+  {
+   "case": "decode 1 query over 4096, 8×64",
+   "dtype": "float16",
+   "backend": "cudnn",
+   "supported": true,
+   "err_out": 0.00010005870780183113,
+   "err_dq": 0.0001222903425401045,
+   "err_dk": 0.00015198911310912444,
+   "err_dv": 7.754540988400005e-05,
+   "worst_ratio_to_explicit": 1.3181921893507884,
+   "ok": true
+  },
+  {
+   "case": "decode 1 query over 4096, 8×64",
+   "dtype": "float16",
+   "backend": "math",
+   "supported": true,
+   "err_out": 0.00010005870780183113,
+   "err_dq": 0.0001352749733156966,
+   "err_dk": 0.00015198911310912444,
+   "err_dv": 7.754540988400005e-05,
+   "worst_ratio_to_explicit": 1.3181921893507884,
+   "ok": true
+  },
+  {
+   "case": "GQA decode 1 query over 4096, 8 q / 2 kv",
+   "dtype": "float32",
+   "backend": "explicit",
+   "supported": true,
+   "auto_picks": "math",
+   "err_out": 1.5610049741709986e-07,
+   "err_dq": 1.4474474204634324e-07,
+   "err_dk": 1.4556214789074318e-08,
+   "err_dv": 1.1582972400669966e-08,
+   "ok": true
+  },
+  {
+   "case": "GQA decode 1 query over 4096, 8 q / 2 kv",
+   "dtype": "float32",
+   "backend": "flash",
+   "supported": false,
+   "reason": "Torch was not compiled with flash attention."
+  },
+  {
+   "case": "GQA decode 1 query over 4096, 8 q / 2 kv",
+   "dtype": "float32",
+   "backend": "efficient",
+   "supported": false,
+   "reason": "For dense input, both fused kernels require query, key and value to have the same num_heads. Query.sizes(): [8, 8, 1, 64], Key sizes(): [8, 2, 4096, 64], Value sizes(): [8, 2, 4096, 64] instead. To broadcast dense inputs, try using unsqueeze and expand_to before passing them into the kernel.; Torch "
+  },
+  {
+   "case": "GQA decode 1 query over 4096, 8 q / 2 kv",
+   "dtype": "float32",
+   "backend": "cudnn",
+   "supported": false,
+   "reason": "Torch was not compiled with flash attention.; Expected query, key and value to all be of dtype: {Half, BFloat16}. Got Query dtype: float, Key dtype: float, and Value dtype: float instead."
+  },
+  {
+   "case": "GQA decode 1 query over 4096, 8 q / 2 kv",
+   "dtype": "float32",
+   "backend": "math",
+   "supported": true,
+   "err_out": 1.7845223920787134e-07,
+   "err_dq": 1.333900171568425e-07,
+   "err_dk": 1.4556214789074318e-08,
+   "err_dv": 1.2862822106052274e-08,
+   "worst_ratio_to_explicit": 1.1431881522519927,
+   "ok": true
+  },
+  {
+   "case": "GQA decode 1 query over 4096, 8 q / 2 kv",
+   "dtype": "bfloat16",
+   "backend": "explicit",
+   "supported": true,
+   "auto_picks": "math",
+   "err_out": 0.0006895376432879546,
+   "err_dq": 0.0007557329988862656,
+   "err_dk": 0.0006393245648678436,
+   "err_dv": 0.0005946937602740593,
+   "ok": true
+  },
+  {
+   "case": "GQA decode 1 query over 4096, 8 q / 2 kv",
+   "dtype": "bfloat16",
+   "backend": "flash",
+   "supported": false,
+   "reason": "Torch was not compiled with flash attention."
+  },
+  {
+   "case": "GQA decode 1 query over 4096, 8 q / 2 kv",
+   "dtype": "bfloat16",
+   "backend": "efficient",
+   "supported": false,
+   "reason": "For dense input, both fused kernels require query, key and value to have the same num_heads. Query.sizes(): [8, 8, 1, 64], Key sizes(): [8, 2, 4096, 64], Value sizes(): [8, 2, 4096, 64] instead. To broadcast dense inputs, try using unsqueeze and expand_to before passing them into the kernel.; Torch "
+  },
+  {
+   "case": "GQA decode 1 query over 4096, 8 q / 2 kv",
+   "dtype": "bfloat16",
+   "backend": "cudnn",
+   "supported": true,
+   "err_out": 0.00044539701828795464,
+   "err_dq": 0.0005618387324227425,
+   "err_dk": 0.0003377403474480248,
+   "err_dv": 0.0002806179813455434,
+   "worst_ratio_to_explicit": 0.7434354901145407,
+   "ok": true
+  },
+  {
+   "case": "GQA decode 1 query over 4096, 8 q / 2 kv",
+   "dtype": "bfloat16",
+   "backend": "math",
+   "supported": true,
+   "err_out": 0.00044539701828795464,
+   "err_dq": 0.0006502835005186523,
+   "err_dk": 0.0003604352062420435,
+   "err_dv": 0.000267204855360699,
+   "worst_ratio_to_explicit": 0.8604672569240516,
+   "ok": true
+  },
+  {
+   "case": "GQA decode 1 query over 4096, 8 q / 2 kv",
+   "dtype": "float16",
+   "backend": "explicit",
+   "supported": true,
+   "auto_picks": "math",
+   "err_out": 0.00010391938796204536,
+   "err_dq": 0.00011644734083025854,
+   "err_dk": 5.188979304758534e-05,
+   "err_dv": 5.336735421149555e-05,
+   "ok": true
+  },
+  {
+   "case": "GQA decode 1 query over 4096, 8 q / 2 kv",
+   "dtype": "float16",
+   "backend": "flash",
+   "supported": false,
+   "reason": "Torch was not compiled with flash attention."
+  },
+  {
+   "case": "GQA decode 1 query over 4096, 8 q / 2 kv",
+   "dtype": "float16",
+   "backend": "efficient",
+   "supported": false,
+   "reason": "For dense input, both fused kernels require query, key and value to have the same num_heads. Query.sizes(): [8, 8, 1, 64], Key sizes(): [8, 2, 4096, 64], Value sizes(): [8, 2, 4096, 64] instead. To broadcast dense inputs, try using unsqueeze and expand_to before passing them into the kernel.; Torch "
+  },
+  {
+   "case": "GQA decode 1 query over 4096, 8 q / 2 kv",
+   "dtype": "float16",
+   "backend": "cudnn",
+   "supported": true,
+   "err_out": 6.086663038098669e-05,
+   "err_dq": 5.70374283856874e-05,
+   "err_dk": 3.663100398508534e-05,
+   "err_dv": 2.9701029016150626e-05,
+   "worst_ratio_to_explicit": 0.7059385253568657,
+   "ok": true
+  },
+  {
+   "case": "GQA decode 1 query over 4096, 8 q / 2 kv",
+   "dtype": "float16",
+   "backend": "math",
+   "supported": true,
+   "err_out": 6.086663038098669e-05,
+   "err_dq": 5.541218458025854e-05,
+   "err_dk": 3.640163632697563e-05,
+   "err_dv": 2.9701029016150626e-05,
+   "worst_ratio_to_explicit": 0.7015182406604251,
+   "ok": true
+  }
+ ],
+ "team_model": [
+  {
+   "model": "full",
+   "backend": "auto",
+   "dtype": "bfloat16 autocast",
+   "check": "prefill + step vs forward",
+   "supported": true,
+   "max_abs": 0.0,
+   "argmax_agreement": 1.0
+  },
+  {
+   "model": "full",
+   "backend": "auto",
+   "dtype": "float32",
+   "check": "prefill + step vs forward",
+   "supported": true,
+   "max_abs": 6.103515625e-05,
+   "argmax_agreement": 1.0
+  },
+  {
+   "model": "full",
+   "backend": "flash",
+   "dtype": "bfloat16 autocast",
+   "check": "prefill + step vs forward",
+   "supported": false,
+   "reason": "Torch was not compiled with flash attention."
+  },
+  {
+   "model": "full",
+   "backend": "flash",
+   "dtype": "float32",
+   "check": "prefill + step vs forward",
+   "supported": false,
+   "reason": "Torch was not compiled with flash attention."
+  },
+  {
+   "model": "full",
+   "backend": "math",
+   "dtype": "bfloat16 autocast",
+   "check": "prefill + step vs forward",
+   "supported": true,
+   "max_abs": 0.0,
+   "argmax_agreement": 1.0
+  },
+  {
+   "model": "full",
+   "backend": "math",
+   "dtype": "float32",
+   "check": "prefill + step vs forward",
+   "supported": true,
+   "max_abs": 6.103515625e-05,
+   "argmax_agreement": 1.0
+  },
+  {
+   "model": "full",
+   "backend": "math vs auto",
+   "dtype": "bfloat16 autocast",
+   "check": "forward logits",
+   "supported": true,
+   "max_abs": 1.0,
+   "argmax_agreement": 1.0
+  },
+  {
+   "model": "gqa",
+   "backend": "auto",
+   "dtype": "bfloat16 autocast",
+   "check": "prefill + step vs forward",
+   "supported": true,
+   "max_abs": 0.0,
+   "argmax_agreement": 1.0
+  },
+  {
+   "model": "gqa",
+   "backend": "auto",
+   "dtype": "float32",
+   "check": "prefill + step vs forward",
+   "supported": true,
+   "max_abs": 6.103515625e-05,
+   "argmax_agreement": 1.0
+  },
+  {
+   "model": "gqa",
+   "backend": "flash",
+   "dtype": "bfloat16 autocast",
+   "check": "prefill + step vs forward",
+   "supported": false,
+   "reason": "Torch was not compiled with flash attention."
+  },
+  {
+   "model": "gqa",
+   "backend": "flash",
+   "dtype": "float32",
+   "check": "prefill + step vs forward",
+   "supported": false,
+   "reason": "Torch was not compiled with flash attention."
+  },
+  {
+   "model": "gqa",
+   "backend": "math",
+   "dtype": "bfloat16 autocast",
+   "check": "prefill + step vs forward",
+   "supported": true,
+   "max_abs": 0.0,
+   "argmax_agreement": 1.0
+  },
+  {
+   "model": "gqa",
+   "backend": "math",
+   "dtype": "float32",
+   "check": "prefill + step vs forward",
+   "supported": true,
+   "max_abs": 6.103515625e-05,
+   "argmax_agreement": 1.0
+  },
+  {
+   "model": "gqa",
+   "backend": "math vs auto",
+   "dtype": "bfloat16 autocast",
+   "check": "forward logits",
+   "supported": true,
+   "max_abs": 0.0,
+   "argmax_agreement": 1.0
+  },
+  {
+   "model": "mqa",
+   "backend": "auto",
+   "dtype": "bfloat16 autocast",
+   "check": "prefill + step vs forward",
+   "supported": true,
+   "max_abs": 0.0,
+   "argmax_agreement": 1.0
+  },
+  {
+   "model": "mqa",
+   "backend": "auto",
+   "dtype": "float32",
+   "check": "prefill + step vs forward",
+   "supported": true,
+   "max_abs": 6.103515625e-05,
+   "argmax_agreement": 1.0
+  },
+  {
+   "model": "mqa",
+   "backend": "flash",
+   "dtype": "bfloat16 autocast",
+   "check": "prefill + step vs forward",
+   "supported": false,
+   "reason": "Torch was not compiled with flash attention."
+  },
+  {
+   "model": "mqa",
+   "backend": "flash",
+   "dtype": "float32",
+   "check": "prefill + step vs forward",
+   "supported": false,
+   "reason": "Torch was not compiled with flash attention."
+  },
+  {
+   "model": "mqa",
+   "backend": "math",
+   "dtype": "bfloat16 autocast",
+   "check": "prefill + step vs forward",
+   "supported": true,
+   "max_abs": 0.0,
+   "argmax_agreement": 1.0
+  },
+  {
+   "model": "mqa",
+   "backend": "math",
+   "dtype": "float32",
+   "check": "prefill + step vs forward",
+   "supported": true,
+   "max_abs": 6.103515625e-05,
+   "argmax_agreement": 1.0
+  },
+  {
+   "model": "mqa",
+   "backend": "math vs auto",
+   "dtype": "bfloat16 autocast",
+   "check": "forward logits",
+   "supported": true,
+   "max_abs": 0.0,
+   "argmax_agreement": 1.0
+  }
+ ],
+ "operator_ok": true
+}
