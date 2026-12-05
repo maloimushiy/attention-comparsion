@@ -2,6 +2,7 @@
 import hashlib
 import json
 from collections import defaultdict
+from pathlib import Path
 
 
 
@@ -34,7 +35,7 @@ def benchmark_rows(raw, old):
             for prefix, pairs in (("", group), ("clean_", [(l, a) for l, a in group if (task, l["idx"]) not in flagged])):
                 row[prefix+"n"] = len(pairs)
                 row[prefix+"letter_hits"] = sum(l["correct"] for l, a in pairs)
-                row[prefix+"length_norm_hits"] = sum(a["norm"]["correct"] for l, a in pairs)
+                row["clean_norm_hits" if prefix else "length_norm_hits"] = sum(a["norm"]["correct"] for l, a in pairs)
                 row[prefix+"pmi_hits"] = sum(a["pmi"]["correct"] for l, a in pairs)
             row["chance_accuracy"] = sum(1 / len(a["norm"]["scores"]) for _, a in group) / len(group)
             rows.append(row)
@@ -62,16 +63,31 @@ def build(raw, old, save, records):
     qa = [dict(r, pretrain_step=6400) for r in records(old/"ten-benchmarks.csv")]
     qa.extend(benchmark_rows(raw/"benchmarks", old))
     save("ten-benchmarks.csv", qa)
-    perf = [dict(r, pretrain_step=6400) for r in records(old/"performance.csv")]
+    timing_step = {}
+    for path in (old/"performance").glob("*.json"):
+        run = json.loads(path.read_text())
+        step = int(Path(run["checkpoint"]).stem.removeprefix("step-"))
+        mode, scale = path.stem.split("-")
+        timing_step[mode, scale] = step
+    perf = [dict(r, pretrain_step=timing_step[r["mode"], r["scale"]]) for r in records(old/"performance.csv")]
     for path in sorted((raw/"performance").glob("*.json")):
         mode, scale, *suffix = path.stem.split("-")
         step = next((int(s[4:]) for s in suffix if s.startswith("step")), 6400)
         run = json.loads(path.read_text())
+        assert int(Path(run["checkpoint"]).stem.removeprefix("step-")) == step
+        cfg = json.loads((raw/"curves"/f"{mode}-{scale}-s723/config.json").read_text())
+        alternate = any(
+            r["microbatch"] != min(r["batch"], cfg["microbatch"])
+            or r.get("checkpoint_from_length", cfg["checkpoint_from_length"]) != cfg["checkpoint_from_length"]
+            for r in run["results"] if r.get("protocol") == "run"
+        )
         for data in run["results"]:
             row = dict(data)
             row["ctx"] = row.pop("context")
             row["repetitions"] = row.pop("repeats")
             row.setdefault("protocol", "inference")
+            if row["protocol"] == "run" and alternate:
+                row["protocol"] = "alternate"
             perf.append(dict(mode=mode, scale=scale, pretrain_step=step, **row))
     save("bpe-performance.csv", perf)
     downstream(raw, old, save)
@@ -82,13 +98,14 @@ def downstream(raw, old, save):
     historical = old.parent / "overnight"
     heldout, instruction = [], []
     expected = hashlib.sha256((historical/"scaling-heldout/protocol.json").read_bytes()).hexdigest()
-    for folder in (historical/"scaling-heldout", raw/"heldout"):
-        for path in sorted(folder.glob("*-s723/step-006400.json")):
+    for folder, pattern in ((historical/"scaling-heldout", "*-s723/step-006400.json"), (raw/"heldout", "*-s723/step-*.json")):
+        for path in sorted(folder.glob(pattern)):
             run = json.loads(path.read_text())
             assert run["protocol_sha256"] == expected
+            assert run["step"] == int(path.stem.removeprefix("step-"))
             for suite, data in run["suites"].items():
                 for length, values in data["scores"].items():
-                    heldout.append(dict(run=run["run"], targets_seen=run["predictions"],
+                    heldout.append(dict(run=run["run"], pretrain_step=run["step"], targets_seen=run["predictions"],
                                         parameters=run["parameters"], suite=suite, length=int(length.split("_")[0]),
                                         condition=length.partition("_")[2] or "intact", **values))
     for folder in (historical/"scaling-sft", raw/"sft"):
@@ -98,7 +115,10 @@ def downstream(raw, old, save):
             if stage not in ("base", "sft"):
                 continue
             run = json.loads(path.read_text())
-            row = dict(model=name, stage=stage, decoder=run["decoder"], decode_cap=run["decode_cap"])
+            training = json.loads((folder/f"{name}-train.json").read_text())
+            assert training["base_sha256"] == run["base_sha256"]
+            row = dict(model=name, pretrain_step=training["base_step"], stage=stage, decoder=run["decoder"],
+                       decode_cap=run["decode_cap"], tool_examples=run["examples"]["tools"])
             for dataset, nll in run["nll"].items():
                 row[dataset+"_nll"] = nll
             for dataset, metrics in run["metrics"].items():
@@ -129,7 +149,7 @@ def coverage(raw, save):
             points = sorted((curves/"metrics").glob("step-*.json"))
             cfg = curves/"config.json"
             step = int(points[-1].stem.split("-")[-1]) if points else None
-            result.append(dict(
+            row = dict(
                 mode=mode, scale=scale, parameters=json.loads(cfg.read_text())["params"] if cfg.exists() else None,
                 last_saved_update=step, target_updates=6400, pretrain_complete=step==6400,
                 heldout=(raw/"heldout"/f"{name}-s723/step-006400.json").is_file(),
@@ -137,7 +157,17 @@ def coverage(raw, save):
                 qa_before=(raw/"benchmarks"/f"{name}-run.json").is_file(),
                 sft_train=(raw/"sft"/f"{name}-train.json").is_file(),
                 sft_tool_eval=(raw/"sft"/f"{name}-sft-test.json").is_file(),
-                qa_after=(raw/"benchmarks"/f"{name}-sft-run.json").is_file()))
+                qa_after=(raw/"benchmarks"/f"{name}-sft-run.json").is_file())
+            for key, directory, suffix in (("qa_before", "benchmarks", "-run.json"), ("qa_after", "benchmarks", "-sft-run.json"),
+                                           ("sft_train", "sft", "-train.json"), ("sft_tool_eval", "sft", "-sft-test.json"),
+                                           ("performance", "performance", ".json")):
+                steps = [6400] if row[key] else []
+                for path in (raw/directory).glob(f"{name}-step*{suffix}"):
+                    number = path.name.removeprefix(f"{name}-step").removesuffix(suffix)
+                    if number.isdigit():
+                        steps.append(int(number))
+                row[key+"_steps"] = " ".join(str(s) for s in sorted(steps))
+            result.append(row)
     save("bpe-coverage.csv", result)
 
 

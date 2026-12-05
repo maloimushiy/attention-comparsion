@@ -159,7 +159,7 @@ def main():
         gc.collect()
         torch.cuda.empty_cache()
         native = train_bench(args.weights,args.microbatch,args.checkpoint_from_length)
-        results.extend(dict(r,protocol="run") for r in native)
+        results.extend(dict(r,protocol="run",checkpoint_from_length=args.checkpoint_from_length) for r in native)
         common = native if (args.microbatch,args.checkpoint_from_length)==(2,2048) else train_bench(args.weights,2,2048)
         results.extend(dict(r,protocol="common",checkpoint_from_length=2048) for r in common)
     with args.weights.open("rb") as stream:

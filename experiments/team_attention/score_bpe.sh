@@ -5,12 +5,20 @@ mode=${1:?team mode}
 scale=${2:?base or 300m}
 microbatch=${3:?pretraining microbatch}
 checkpoint_from=${4:?pretraining activation checkpoint length}
-name="$mode-$scale"
+stem="$mode-$scale"
+step=${5:-6400}
+stages=${6:-all}
+case "$stages" in all|pretrain) ;; *) exit 2 ;; esac
+printf -v milestone 'step-%06d' "$step"
+name="$stem"
+if [[ "$step" != 6400 ]]; then name="$stem-step$step"; fi
 py="${PYTHON_BIN:-python}"
-weights="runs/overnight-scaling/$name-s723/step-006400.pt"
+weights="runs/overnight-scaling/$stem-s723/$milestone.pt"
 tuned="runs/overnight/scaling-sft/$name/best.pt"
 test -s "$weights"
-exec 9>"runs/overnight-scaling/$name-s723/score.lock"
+lock=score.lock
+if [[ "$step" != 6400 ]]; then lock="score-step$step.lock"; fi
+exec 9>"runs/overnight-scaling/$stem-s723/$lock"
 flock -n 9 || exit 75
 mkdir -p runs/overnight-scaling/checks
 # Only reuse stages tied to this checkpoint. The QA runner validates both prediction files.
@@ -25,7 +33,8 @@ def load(path):
     return json.loads(path.read_text()) if path.is_file() else {}
 base = sha(weights)
 heldout = Path("results/overnight/scaling-heldout")
-run = load(heldout/f"{name}-s723/step-006400.json")
+checkpoint = Path(weights)
+run = load(heldout/checkpoint.parent.name/(checkpoint.stem+".json"))
 if run.get("checkpoint_sha256") == base and run.get("protocol_sha256") == sha(heldout/"protocol.json"):
     print("heldout")
 perf = load(Path("results/scaling/performance")/f"{name}.json")
@@ -47,9 +56,11 @@ status=0
 ready heldout || "$py" overnight/scratch_scaling_eval.py --checkpoint "$weights" || status=1
 "$py" overnight/scaling_tasks.py --weights "$weights" --name "$name" || status=1
 ready perf || "$py" overnight/scaling_perf.py --weights "$weights" --output "results/scaling/performance/$name.json" --microbatch "$microbatch" --checkpoint-from-length "$checkpoint_from" || status=1
+if [[ "$stages" == pretrain ]]; then exit "$status"; fi
+export SFT_PRETRAIN_STEP="$step"
 if ready train || bash overnight/scaling_sft_run.sh "$mode" "$scale" train; then
     "$py" overnight/scaling_tasks.py --weights "$tuned" --name "$name-sft" || status=1
-    for stage in base sft; do
+    for stage in sft base; do
         ready "${stage}_test" || SFT_SCORE_STAGE="$stage" bash overnight/scaling_sft_run.sh "$mode" "$scale" score || status=1
     done
 else

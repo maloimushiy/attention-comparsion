@@ -171,6 +171,7 @@ def main():
     parser.add_argument("--seed", type=int, default=723)
     parser.add_argument("--data-seed", type=int, default=19073)
     parser.add_argument("--steps", type=int, default=6400)
+    parser.add_argument("--stop-at", type=int, help="Save at this update and exit, preserving the original training recipe.")
     parser.add_argument("--microbatch", type=int, default=2)
     parser.add_argument("--checkpoint-from-length", type=int, default=2048)
     parser.add_argument("--lr", type=float, default=3e-4)
@@ -179,6 +180,11 @@ def main():
     parser.add_argument("--tag", default="")
     parser.add_argument("--smoke", action="store_true")
     args = parser.parse_args()
+    stop_at = vars(args).pop("stop_at")
+    if stop_at is None:
+        stop_at = args.steps
+    if not 1 <= stop_at <= args.steps:
+        raise ValueError("stop-at must fall within the training schedule")
     if args.microbatch < 1 or args.steps < 1 or args.lr <= 0:
         raise ValueError("invalid batch, steps or learning rate")
     torch.set_num_threads(2)
@@ -265,7 +271,7 @@ def main():
                 seconds=elapsed,
                 validation=saved["validation"],
             )
-        publish(folder, saved, row, args.steps)
+        publish(folder, saved, row, stop_at)
         del saved
     if step0 == 0:
         write_json(
@@ -273,7 +279,7 @@ def main():
             dict(step=0, tokens=0, validation=evaluate(model, sources, args.data_seed)),
         )
     start = time.monotonic()
-    for step in range(step0 + 1, args.steps + 1):
+    for step in range(step0 + 1, stop_at + 1):
         domain, length = recipe(step)
         seq, starts = sources[domain, "train"].windows(
             length,
@@ -297,7 +303,7 @@ def main():
                 ),
                 flush=True,
             )
-        milestone = step in MILESTONES or step == args.steps
+        milestone = step in MILESTONES or step == stop_at
         if not milestone and step % 400 != 0:
             continue
         scores = evaluate(model, sources, args.data_seed)
@@ -327,7 +333,7 @@ def main():
         # Write the optimizer and weights together before exposing derived files.
         # A retry can reconstruct a missing snapshot or JSON from this single state.
         save(last, {**payload, "optimizer": optimizer.state_dict(), "metric_row": row})
-        publish(folder, payload, row, args.steps)
+        publish(folder, payload, row, stop_at)
         print(json.dumps(row), flush=True)
 
 

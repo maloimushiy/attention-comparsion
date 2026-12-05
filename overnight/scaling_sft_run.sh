@@ -11,7 +11,10 @@ evalbatch=${SFT_EVAL_BATCH:-$evalbatch}
 gc=${SFT_CHECKPOINT_FROM_LENGTH:-$gc}
 generation_batch=${SFT_GENERATION_BATCH:-24}
 name="$mode-$scale"
-base="runs/overnight-scaling/$name-s723/step-006400.pt"
+step=${SFT_PRETRAIN_STEP:-6400}
+printf -v milestone 'step-%06d.pt' "$step"
+base="runs/overnight-scaling/$name-s723/$milestone"
+if [[ "$step" != 6400 ]]; then name="$name-step$step"; fi
 mkdir -p "runs/overnight/scaling-sft/$name"
 checks=runs/overnight-scaling/checks
 stage=${SFT_SCORE_STAGE:-both}
@@ -26,7 +29,7 @@ export OMP_NUM_THREADS=2 TOKENIZERS_PARALLELISM=false
 decoder=${SFT_DECODER:-cache}
 if [[ "$mode" == dsa ]]; then decoder=${SFT_DSA_DECODER:-reference}; fi
 "${PYTHON_BIN:-python}" -u overnight/scratch_sft.py \
-    --name "$name" --base "$base" --require-pretrain-step 6400 --phase "$phase" --score-stage "$stage" \
+    --name "$name" --base "$base" --require-pretrain-step "$step" --phase "$phase" --score-stage "$stage" \
     --data runs/overnight/scaling-sft-data --run-root runs/overnight/scaling-sft --output results/overnight/scaling-sft \
     --microbatch "$microbatch" --eval-batch "$evalbatch" --checkpoint-from-length "$gc" \
     --epochs 3 --resume --skip-qa --ifeval-ids results/overnight/scaling-sft/ifeval-ids.json --oracle-arguments --decode-cap 192 --generation-batch "$generation_batch" --decoder "$decoder"

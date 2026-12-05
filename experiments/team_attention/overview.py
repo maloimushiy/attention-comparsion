@@ -28,9 +28,9 @@ def overview(result):
     lines += ["", "[Тест с заменой значений и исходные модели](recall.csv) · [Все длины и батчи](performance.csv) · [Tiny Shakespeare](shakespeare.csv)",
               "", "## Языковые модели с BPE", "",
               "Столбцы NLL показывают валидацию на последнем сохранённом шаге. Для сравнения качества при одинаковом объёме данных "
-              "выберите один шаг в [таблице по бюджетам](bpe-validation.csv). Итоговые QA и tool calling относятся к моделям после 6400 обновлений. "
-              "Доля точных вызовов требует правильных имени функции и аргументов. Прочерк означает отсутствие измерения в этом снимке.", "",
-              "| Механизм | Основа | Параметры, млн | Шаг / 6400 | FineWeb NLL | PG-19 NLL | QA до / после SFT, задач | Точные вызовы после SFT, % |",
+              "выберите один шаг в [таблице по бюджетам](bpe-validation.csv). Колонки QA указывают шаги предобучения для полных прогонов "
+              "десяти задач (1252 вопроса на прогон). Для точного вызова должны совпасть имя и аргументы функции. Прочерк означает отсутствие измерения.", "",
+              "| Механизм | Основа | Параметры, млн | Шаг / 6400 | FineWeb NLL | PG-19 NLL | Шаги QA до / после SFT | Точные вызовы после SFT (шаг) |",
               "|---|---|---:|---:|---:|---:|---:|---:|"]
     split = lines.index("## Языковые модели с BPE")
     char = ["## Tiny Shakespeare", "",
@@ -47,16 +47,42 @@ def overview(result):
             char.append(f'| {series} | {arch} | {b["seeds"]} | {float(a["mean_ppl"]):.2f} | {float(b["mean_ppl"]):.2f} | {float(b["cache_mib_per_sequence"]):.3f} |')
     lines[split:split] = char + [""]
     loss = {(r["mode"], r["scale"], r["step"], r["domain"]): r["nll"] for r in read(result/"bpe-validation.csv")}
-    tools = {r["model"]: r["tools_exact"] for r in read(result/"tool-calling.csv") if r["stage"]=="sft"}
+    tools = {r["model"]: r for r in read(result/"tool-calling.csv") if r["stage"]=="sft"}
     for r in read(result/"bpe-coverage.csv"):
         key = r["mode"], r["scale"], r["last_saved_update"]
         nll = [loss.get((*key, d)) for d in ("fineweb", "pg19")]
-        exact = tools.get(r["mode"]+"-"+r["scale"])
+        name = r["mode"]+"-"+r["scale"]
+        tested = [int(x) for x in r["sft_tool_eval_steps"].split()]
+        tool = tools.get(name if 6400 in tested else f"{name}-step{max(tested)}") if tested else None
         vals = [r["mode"].removeprefix("team_"), "27M" if r["scale"]=="base" else "306M",
                 f'{int(r["parameters"])/1e6:.2f}' if r["parameters"] else "—", r["last_saved_update"] or "—",
                 *[f"{float(v):.3f}" if v else "—" for v in nll],
-                " / ".join("10" if r[k]=="True" else "—" for k in ("qa_before","qa_after")),
-                f"{100*float(exact):.2f}" if exact else "—"]
+                " / ".join(r[k].replace(" ", ", ") or "—" for k in ("qa_before_steps","qa_after_steps")),
+                f'{round(float(tool["tools_exact"])*int(tool["tool_examples"]))}/{tool["tool_examples"]} ({tool["pretrain_step"]})' if tool else "—"]
         lines.append("| " + " | ".join(vals) + " |")
     lines += ["", "[QA по задачам](ten-benchmarks.csv) · [Tool calling](tool-calling.csv) · [Время и память](bpe-performance.csv) · [Отложенные корпуса](bpe-heldout.csv)"]
+    lines += ["", "## Сравнение при 1 024 000 обучающих токенов", "",
+              "У всех моделей один поток из 100 обновлений. NLL приведён для FineWeb-Edu и PG-19 по отдельности. "
+              "QA — доля верных ответов из 1252 при выборе по нормализованному правдоподобию. "
+              "Это ранняя стадия обучения с одним seed.", "",
+              "| Механизм | Малая основа, NLL FW / PG-19 | Большая основа, NLL FW / PG-19 | QA малая | QA большая |",
+              "|---|---:|---:|---:|---:|"]
+    qa100 = {}
+    for row in read(result/"ten-benchmarks.csv"):
+        if row["pretrain_step"] == "100" and row["phase"] == "pretrain":
+            totals = qa100.setdefault((row["mode"], row["scale"]), [0, 0])
+            totals[0] += int(row["length_norm_hits"])
+            totals[1] += int(row["n"])
+    for mode in ["full", *sorted({r["mode"] for r in read(result/"bpe-coverage.csv")})]:
+        values = [mode.removeprefix("team_")]
+        for scale in ("base", "300m"):
+            nll = [loss.get((mode, scale, "100", domain)) for domain in ("fineweb", "pg19")]
+            values.append(" / ".join(f"{float(x):.3f}" for x in nll) if all(nll) else "—")
+        for scale in ("base", "300m"):
+            counts = qa100.get((mode, scale))
+            if counts:
+                assert counts[1] == 1252
+            values.append(f"{100*counts[0]/counts[1]:.1f}%" if counts else "—")
+        if any(x != "—" for x in values[1:]):
+            lines.append("| " + " | ".join(values) + " |")
     (result/"overview.md").write_text("\n".join(lines)+"\n")
