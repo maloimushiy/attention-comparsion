@@ -1,0 +1,10 @@
+{
+  "checkpoint": "/home/grinchenkoeg/efficient-attention/runs/overnight-scaling/full-base-s723/step-000100.pt",
+  "sha256": "5b7151cfbd7a87f8391526d8b43cedf283d395bd5fadefd92ede152767a6d13c",
+  "questions_sha256": "69fe2abd454951bee54dfaae567fc809a3e68303869f6e08c82c51e6c43c516f",
+  "n": 1252,
+  "prediction_sha256": {
+    "full-base-step100-letter.jsonl": "cbd30409aa1e8293533e6bf17e930dbc9d2bbb6363daed6891410eb747c403c1",
+    "full-base-step100-answers.jsonl": "ee6c62a702f4e760a8231d9aafb9db6d7dba72459e921c44f19c7452005b04e6"
+  }
+}

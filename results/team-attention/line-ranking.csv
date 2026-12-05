@@ -53,6 +53,8 @@ recurrent,gdn2,512,55,192,40,1024,101
 recurrent,gdn2,512,56,192,40,2048,101
 recurrent,kda,512,57,192,40,1024,101
 recurrent,kda,512,57,192,40,2048,101
+recurrent,mamba3,512,61,192,40,1024,101
+recurrent,mamba3,512,61,192,40,2048,101
 recurrent,course_gdn,512,62,192,40,1024,137
 recurrent,course_gdn,512,63,192,40,2048,137
 recurrent,full,512,46,192,40,1024,137

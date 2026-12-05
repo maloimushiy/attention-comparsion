@@ -1,0 +1,10 @@
+{
+  "checkpoint": "/home/grinchenkoeg/attention-compare-main/runs/overnight-scaling/team_kda-base-s723/step-000400.pt",
+  "sha256": "f1e1b7ba8ff126d6856c4e059e936616a501b0c9ef9c175003d71c040cc3db37",
+  "questions_sha256": "69fe2abd454951bee54dfaae567fc809a3e68303869f6e08c82c51e6c43c516f",
+  "n": 1252,
+  "prediction_sha256": {
+    "team_kda-base-step400-letter.jsonl": "910db1af86d6914f648ae4797eb28fc8446b00751d0ba503dbed2084164e69fa",
+    "team_kda-base-step400-answers.jsonl": "80f5d1f83c2905ca68f151abb848dd8c790c6b6d72ceb2be6920a45e2271858c"
+  }
+}

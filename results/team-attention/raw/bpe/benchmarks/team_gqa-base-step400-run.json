@@ -1,0 +1,10 @@
+{
+  "checkpoint": "/home/grinchenkoeg/attention-compare-main/runs/overnight-scaling/team_gqa-base-s723/step-000400.pt",
+  "sha256": "ce05a77e5d69f31c87552f6bf8a67bea63bedb3d75cef2383561e60646cea193",
+  "questions_sha256": "69fe2abd454951bee54dfaae567fc809a3e68303869f6e08c82c51e6c43c516f",
+  "n": 1252,
+  "prediction_sha256": {
+    "team_gqa-base-step400-letter.jsonl": "910db1af86d6914f648ae4797eb28fc8446b00751d0ba503dbed2084164e69fa",
+    "team_gqa-base-step400-answers.jsonl": "8cf42397f6fd982fcb10cbbd6e4077fdd0072845edf6d0ef926d0614c5cea3d4"
+  }
+}
