@@ -1,0 +1,11 @@
+{
+  "examples": 16,
+  "distractor_capacity": 24,
+  "length": 1280,
+  "levels": [
+    0,
+    8,
+    16,
+    24
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "hf_logits_max_abs": 0.010317802429199219,
+  "hf_argmax_agreement": 1.0,
+  "sequential": {
+    "full": {
+      "steps": 416,
+      "logits_max_abs": 0.006939411163330078,
+      "after_eviction_max_abs": 0.0044193267822265625
+    },
+    "window": {
+      "steps": 416,
+      "logits_max_abs": 0.006939411163330078,
+      "after_eviction_max_abs": 0.0048999786376953125
+    },
+    "sink": {
+      "steps": 416,
+      "logits_max_abs": 0.00792694091796875,
+      "after_eviction_max_abs": 0.004545688629150391
+    },
+    "sink_absolute": {
+      "steps": 416,
+      "logits_max_abs": 0.00792694091796875,
+      "after_eviction_max_abs": 0.006121635437011719
+    }
+  }
+}

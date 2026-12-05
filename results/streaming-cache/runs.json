@@ -1,0 +1,21 @@
+{
+  "meta": {
+    "python": "3.13.16",
+    "torch": "2.14.1+cu130",
+    "numpy": "2.4.6",
+    "gpu": "Tesla T4",
+    "capability": [
+      7,
+      5
+    ],
+    "cuda": "13.0"
+  },
+  "model": "EleutherAI/pythia-410m",
+  "cache": 256,
+  "sinks": 4,
+  "books": 20,
+  "tokens_per_book": 8192,
+  "scored_tokens_per_policy": 158700,
+  "first_scored_step": 256,
+  "dtype": "float16"
+}

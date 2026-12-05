@@ -14,6 +14,8 @@
 
 [Демонстрация для защиты](results/attention-regimes/demo/README.md) включает [три слайда](results/attention-regimes/demo/slides.pdf), запуск поиска по 256 ключам на CPU и повтор парного замера DSA на GPU.
 
+Задачи #7–#9 посчитаны в Colab на T4 [одним ноутбуком](experiments/issues_7_9/issues_7_9.ipynb): [дифференциальное внимание при похожих ключах](results/differential-attention/README.md), [маска с шагом против окна при одинаковом бюджете](results/strided-mask/README.md) и [потоковый кеш с первыми токенами](results/streaming-cache/README.md).
+
 ## Языковая модель на настоящем тексте
 
 [Эксперимент Tiny Shakespeare](results/long-context/README.md) сравнивает обучение с контекстом 1024 и 2048 **символов**. В репозитории есть корпус, тренер, сэмплер и готовые веса гибрида для обеих длин. Для генерации из корня проекта:
