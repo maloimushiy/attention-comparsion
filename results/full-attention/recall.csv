@@ -1,0 +1,7 @@
+source,keys,seeds,test_sequences,accuracy_pct,exact_sequences_pct
+results/attention-regimes/recall (RTX A4000),8,3,256,97.9004,84.7656
+results/qsa (RTX 5080 Laptop),8,3,512,98.1283,85.8724
+results/attention-regimes/recall (RTX A4000),32,3,256,98.1934,52.7344
+results/qsa (RTX 5080 Laptop),32,3,512,98.0937,52.9297
+results/attention-regimes/recall (RTX A4000),128,3,256,99.9919,98.9583
+results/qsa (RTX 5080 Laptop),128,3,512,99.9893,98.6328
