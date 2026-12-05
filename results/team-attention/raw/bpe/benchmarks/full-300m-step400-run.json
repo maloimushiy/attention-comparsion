@@ -1,0 +1,10 @@
+{
+  "checkpoint": "/home/grinchenkoeg/efficient-attention/runs/overnight-scaling/full-300m-s723/step-000400.pt",
+  "sha256": "ca5947c3ccebce7ddcd9da6d13e5a4b7a44d790442fb57b429b9009a9cb0fd1a",
+  "questions_sha256": "69fe2abd454951bee54dfaae567fc809a3e68303869f6e08c82c51e6c43c516f",
+  "n": 1252,
+  "prediction_sha256": {
+    "full-300m-step400-letter.jsonl": "910db1af86d6914f648ae4797eb28fc8446b00751d0ba503dbed2084164e69fa",
+    "full-300m-step400-answers.jsonl": "8d47b556876c1c4753589b89f82835db79c2f0c7103c0ffe4bf0cbda534b420c"
+  }
+}

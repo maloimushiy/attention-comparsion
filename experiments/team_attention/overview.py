@@ -46,9 +46,21 @@ def overview(result):
         if a and b:
             char.append(f'| {series} | {arch} | {b["seeds"]} | {float(a["mean_ppl"]):.2f} | {float(b["mean_ppl"]):.2f} | {float(b["cache_mib_per_sequence"]):.3f} |')
     lines[split:split] = char + [""]
-    loss = {(r["mode"], r["scale"], r["step"], r["domain"]): r["nll"] for r in read(result/"bpe-validation.csv")}
+    validation = read(result/"bpe-validation.csv")
+    loss = {(r["mode"], r["scale"], r["step"], r["domain"]): r["nll"] for r in validation}
+    qa_rows = read(result/"ten-benchmarks.csv")
     tools = {r["model"]: r for r in read(result/"tool-calling.csv") if r["stage"]=="sft"}
-    for r in read(result/"bpe-coverage.csv"):
+    reference = []
+    for r in validation:
+        if r["mode"] not in ("full", "hybrid", "dsa") or (r["domain"], r["step"]) != ("fineweb", "6400"):
+            continue
+        name = r["mode"]+"-"+r["scale"]
+        row = dict(r, last_saved_update="6400", sft_tool_eval_steps=tools[name]["pretrain_step"] if name in tools else "")
+        for field, stage in (("qa_before_steps","pretrain"), ("qa_after_steps","sft")):
+            steps = {int(q["pretrain_step"]) for q in qa_rows if (q["mode"], q["scale"], q["phase"]) == (r["mode"], r["scale"], stage)}
+            row[field] = " ".join(map(str, sorted(steps)))
+        reference.append(row)
+    for r in reference + read(result/"bpe-coverage.csv"):
         key = r["mode"], r["scale"], r["last_saved_update"]
         nll = [loss.get((*key, d)) for d in ("fineweb", "pg19")]
         name = r["mode"]+"-"+r["scale"]
@@ -68,7 +80,7 @@ def overview(result):
               "| Механизм | Малая основа, NLL FW / PG-19 | Большая основа, NLL FW / PG-19 | QA малая | QA большая |",
               "|---|---:|---:|---:|---:|"]
     qa100 = {}
-    for row in read(result/"ten-benchmarks.csv"):
+    for row in qa_rows:
         if row["pretrain_step"] == "100" and row["phase"] == "pretrain":
             totals = qa100.setdefault((row["mode"], row["scale"]), [0, 0])
             totals[0] += int(row["length_norm_hits"])

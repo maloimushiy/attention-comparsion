@@ -17,6 +17,11 @@ def benchmark_rows(raw, old):
         mode, scale, *suffix = name.split("-")
         stage = "sft" if "sft" in suffix else "pretrain"
         step = next((int(s[4:]) for s in suffix if s.startswith("step")), 6400)
+        if stage == "pretrain":
+            assert Path(info["checkpoint"]).stem == f"step-{step:06d}"
+        else:
+            train = json.loads((raw.parent/"sft"/(name.removesuffix("-sft")+"-train.json")).read_text())
+            assert train["base_step"] == step and train["output_sha256"] == info["sha256"]
         flagged = {tuple(x) for k, v in overlap.items() if k != "sft" or stage == "sft" for x in v}
         sides = []
         for method in ("letter", "answers"):
@@ -48,17 +53,27 @@ def build(raw, old, save, records):
     for config in (raw/"curves").glob("*/config.json"):
         run = json.loads(config.read_text())
         assert all(run[k] == manifests[k] for k in ("sources", "tokenizer_sha256", "tokens_per_step", "data_seed"))
-    results = []
+    results, training_speed = [], []
+    timing_origins = {}
+    for path in (old/"curves").glob("*/config.json"):
+        config = json.loads(path.read_text())
+        timing_origins[config["mode"], config["scale"]] = config.get("transfer_step", 0) * config["tokens_per_step"]
     for path in sorted([*(old/"curves").glob("*/step-*.json"), *(raw/"curves").glob("*/metrics/step-*.json")]):
         run = json.loads(path.read_text())
         if not run.get("step") or "validation" not in run:
             continue
+        if run.get("seconds", 0) > 0:
+            timed_targets = run["tokens"] - timing_origins.get((run["mode"], run["scale"]), 0)
+            training_speed.append(dict(mode=run["mode"], scale=run["scale"], step=run["step"],
+                                       targets_seen=run["tokens"], seconds=run["seconds"],
+                                       timed_targets=timed_targets, targets_per_second=timed_targets/run["seconds"]))
         for domain, score in run["validation"].items():
             assert score["starts"] == reference[domain]["starts"] and score["tokens"] == reference[domain]["tokens"]
             results.append(dict(mode=run["mode"], scale=run["scale"], step=run["step"], targets_seen=run["tokens"],
                                 parameters=run["params"], domain=domain, validation_targets=score["tokens"],
                                 nll=score["nll"], ppl=score["ppl"], accuracy=score["accuracy"]))
     save("bpe-validation.csv", results)
+    save("bpe-training-throughput.csv", training_speed)
     forecasts(results, old, save, records)
     qa = [dict(r, pretrain_step=6400) for r in records(old/"ten-benchmarks.csv")]
     qa.extend(benchmark_rows(raw/"benchmarks", old))
@@ -71,6 +86,8 @@ def build(raw, old, save, records):
         timing_step[mode, scale] = step
     perf = [dict(r, pretrain_step=timing_step[r["mode"], r["scale"]]) for r in records(old/"performance.csv")]
     for path in sorted((raw/"performance").glob("*.json")):
+        if path.stem.endswith("-inference") and path.with_name(path.stem.removesuffix("-inference")+".json").exists():
+            continue
         mode, scale, *suffix = path.stem.split("-")
         step = next((int(s[4:]) for s in suffix if s.startswith("step")), 6400)
         run = json.loads(path.read_text())
@@ -167,6 +184,11 @@ def coverage(raw, save):
                     if number.isdigit():
                         steps.append(int(number))
                 row[key+"_steps"] = " ".join(str(s) for s in sorted(steps))
+            inference = {int(s) for s in row["performance_steps"].split()}
+            for path in (raw/"performance").glob(f"{name}*-inference.json"):
+                measurement = json.loads(path.read_text())
+                inference.add(int(Path(measurement["checkpoint"]).stem.removeprefix("step-")))
+            row["inference_steps"] = " ".join(str(s) for s in sorted(inference))
             result.append(row)
     save("bpe-coverage.csv", result)
 

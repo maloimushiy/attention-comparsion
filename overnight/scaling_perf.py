@@ -146,15 +146,14 @@ def main():
     parser.add_argument("--microbatch",type=int,default=2)
     parser.add_argument("--checkpoint-from-length",type=int,default=2048)
     parser.add_argument("--verify-only",action="store_true")
+    parser.add_argument("--inference-only",action="store_true",help="Measure all prefill and decode cells without allocating optimizer state.")
     args = parser.parse_args()
     model = load_gpt(args.weights,device="cuda")
     params = sum(p.numel() for p in model.parameters())
     model.bfloat16()
     parity = verify(model)
-    if args.verify_only:
-        results = []
-    else:
-        results = infer(model, all(r["passed"] for r in parity))
+    results = [] if args.verify_only else infer(model, all(r["passed"] for r in parity))
+    if not args.verify_only and not args.inference_only:
         del model
         gc.collect()
         torch.cuda.empty_cache()
@@ -165,7 +164,8 @@ def main():
     with args.weights.open("rb") as stream:
         checkpoint_sha256 = hashlib.file_digest(stream, "sha256").hexdigest()
     out = dict(checkpoint=str(args.weights),checkpoint_sha256=checkpoint_sha256,parameters=params,device=torch.cuda.get_device_name(),
-               torch=torch.__version__,cuda=torch.version.cuda,parity=parity,results=results)
+               torch=torch.__version__,cuda=torch.version.cuda,parity=parity,results=results,
+               inference_only=args.inference_only)
     args.output.parent.mkdir(exist_ok=True,parents=True)
     temp = args.output.with_suffix(".tmp")
     temp.write_text(json.dumps(out,indent=2)+"\n")
