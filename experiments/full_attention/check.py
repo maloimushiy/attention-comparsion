@@ -1,4 +1,4 @@
-"""Issue #1: full attention through SDPA against an explicit softmax.
+"""Full attention through SDPA against an explicit softmax.
 
 1. Operator: every SDPA backend (flash, efficient, cuDNN, math) and an explicit softmax in FP32, BF16
    and FP16 against an explicit FP64 reference: output and gradients by q, k, v. Causal prefill,

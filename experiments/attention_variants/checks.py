@@ -1,4 +1,4 @@
-"""Correctness checks for issues #7–#9. Each returns a JSON-serialisable dict and raises on failure."""
+"""Correctness checks for the differential attention, strided mask and streaming cache experiments. Each returns a JSON-serialisable dict and raises on failure."""
 import numpy as np
 import torch
 

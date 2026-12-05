@@ -1,4 +1,4 @@
-"""Issue #8: a causal local + strided mask against a pure window with the same budget on MQAR v1.
+"""A causal local + strided mask against a pure window with the same budget on MQAR v1.
 
 Every sparse pattern lets a query read at most 47 positions: the window covers distances 0..46,
 the strided patterns cover 0..w-1 and 47-w multiples of the stride starting from w.
@@ -186,7 +186,7 @@ def run_strided(out, seeds=SEEDS, steps=1200, dev=None, log=print, prefill=PREFI
     counts, runs = [], []
     for seed in seeds:
         for name, (window, stride) in PATTERNS.items():
-            log(f"[issue 8] {name}, seed {seed}")
+            log(f"[strided mask] {name}, seed {seed}")
             model = build(name, seed).to(dev)
             info = train(model, train_batches(seed), steps, dev, log)
             for row in predictions(model, dev):
@@ -343,7 +343,7 @@ def prefill_timings(dev, out, seed, lengths=PREFILL, log=print, mask_limit=8192)
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Issue #8: local + strided mask against a window with the same budget.")
+    parser = argparse.ArgumentParser(description="Local + strided mask against a window with the same budget.")
     parser.add_argument("--out", type=Path, default=ROOT / "results/strided-mask")
     parser.add_argument("--seeds", type=int, nargs="+", default=list(SEEDS))
     parser.add_argument("--steps", type=int, default=1200)

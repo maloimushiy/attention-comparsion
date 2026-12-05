@@ -1,6 +1,6 @@
 # Потоковый вывод: окно против окна с первыми токенами
 
-[Issue #9](https://github.com/maloimushiy/attention-comparsion/issues/9): помогают ли фиксированные начальные позиции при генерации длинного текста с ограниченным кешем. Протокол: наш обученный softmax-декодер 27M из [эксперимента с масштабом](../scaling/README.md), его токенизатор и 16 тестовых книг PG-19 из манифеста.
+[Постановка](https://github.com/maloimushiy/attention-comparsion/issues/9): помогают ли фиксированные начальные позиции при генерации длинного текста с ограниченным кешем. Протокол: наш обученный softmax-декодер 27M из [эксперимента с масштабом](../scaling/README.md), его токенизатор и 16 тестовых книг PG-19 из манифеста.
 
 **Итог.** При кеше в 256 токенов окно из последних токенов теряет всего 0,02–0,04 ната на токен относительно полного кеша в пределах длины обучения. Первые 4 токена в кеше ничего не добавляют: разница с окном не больше 0,002 ната в среднем и 0,01 на отдельных книгах. Эффекта attention sink у этой модели нет, она отдаёт первым токенам столько же внимания, сколько при равномерном распределении. За пределами длины обучения 10 240 ломается полный кеш: +0,25 ната на шагах 8K–16K и +0,97 на 16K–32K. Окно и окно с первыми токенами остаются на одном уровне до 32K. Шаг decode при 32K у ограниченного кеша в 3,6 раза быстрее, кеш в 128 раз меньше.
 
@@ -91,9 +91,9 @@ NLL, нат на токен, по 16 книгам. В скобках — раз�
 ```bash
 python overnight/scratch_pg19.py
 python overnight/scaling_data.py      # нужен runs/scaling-data/fineweb/raw/000.parquet, см. REPRODUCE.md
-python experiments/issues_7_9/train_27m.py full --scale base --microbatch 10 --checkpoint-from-length 10240 --steps 6400
-python experiments/issues_7_9/streaming.py                    # checks.json, books.json, summary.csv, decode.csv, nll.png
-python experiments/issues_7_9/streaming.py --sink-attention   # sink-attention.csv
+python experiments/attention_variants/train_27m.py full --scale base --microbatch 10 --checkpoint-from-length 10240 --steps 6400
+python experiments/attention_variants/streaming.py                    # checks.json, books.json, summary.csv, decode.csv, nll.png
+python experiments/attention_variants/streaming.py --sink-attention   # sink-attention.csv
 ```
 
 `train_27m.py` запускает `overnight/scratch_scaling.py` без изменений, только подменяет недоступный на Windows `fcntl`. Скрипты оценки по умолчанию ограничивают себя 60% видеопамяти (`--gpu-fraction`).

@@ -14,7 +14,7 @@
 
 [Демонстрация для защиты](results/attention-regimes/demo/README.md) включает [три слайда](results/attention-regimes/demo/slides.pdf), запуск поиска по 256 ключам на CPU и повтор парного замера DSA на GPU.
 
-Задача #1: [полное внимание через SDPA](results/full-attention/README.md), проверка точности ядер и модели команды, скорость ядер. Задачи #7–#9: [дифференциальное внимание при похожих ключах](results/differential-attention/README.md), [маска с шагом против окна при одинаковом бюджете](results/strided-mask/README.md) и [потоковый кеш с первыми токенами на нашей 27M](results/streaming-cache/README.md). Скрипты лежат в [experiments/issues_7_9](experiments/issues_7_9), по одному на задачу.
+[Полное внимание через SDPA](results/full-attention/README.md): точность ядер, модель команды, скорость. [Дифференциальное внимание при похожих ключах](results/differential-attention/README.md), [маска с шагом против окна при одинаковом бюджете](results/strided-mask/README.md) и [потоковый кеш с первыми токенами на нашей 27M](results/streaming-cache/README.md). Скрипты лежат в [experiments/attention_variants](experiments/attention_variants), по одному на эксперимент.
 
 [Qwen Sparse Attention на MQAR](results/qsa/README.md): выбор микроблоков ключей против выбора токенов DSA и полного внимания, качество при разном размере блока и ширине индексатора, скорость prefill и decode до 32K.
 

@@ -1,4 +1,4 @@
-"""Issue #9: bounded KV cache during decoding of the repository 27M softmax decoder (RoPE).
+"""Streaming with a bounded KV cache during decoding of the repository 27M softmax decoder (RoPE).
 
 The protocol model of results/scaling, its BPE and the 16 PG-19 test books of the manifest.
 
@@ -372,7 +372,7 @@ def first_token_attention(model, corpus, queries=(2048, 4096), firsts=(1, 4)):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Issue #9: bounded KV cache policies on PG-19 with the 27M decoder.")
+    parser = argparse.ArgumentParser(description="Streaming with a bounded KV cache: policies on PG-19 with the 27M decoder.")
     parser.add_argument("--checkpoint", type=Path, default=CHECKPOINT)
     parser.add_argument("--out", type=Path, default=ROOT / "results/streaming-cache")
     parser.add_argument("--tokens", type=int, default=32768, help="tokens per book")

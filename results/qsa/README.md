@@ -145,7 +145,7 @@ KL только по выбранным блокам на стадии 2 (как
 
 ## QSA в языковой модели 27M
 
-Перенос сделан так же, как DSA в [results/scaling/DSA.md](../scaling/DSA.md). Берётся плотная 27M на шаге 3200 вместе с состоянием Adam (повтор первой половины обучения, см. [#9](../streaming-cache/README.md)). Дальше 64 шага плотного внимания с дистилляцией индексатора, затем разреженное внимание до шага 6400. Общие веса учатся на предсказании токенов, индексатор — на своей KL с отсоединённым входом. Плотный контроль и DSA продолжены от того же состояния: повтор первой половины не совпал с исходным прогоном побитово, поэтому контроль нужен свой. QSA устроена по статье: 4 головы запроса и общий ключ, RMSNorm, частичный RoPE (у сжатого ключа — позиция начала блока), блоки по 4, на запрос 4 блока и хвост своего блока. DSA взята из репозитория без изменений: 8 последних позиций и 8 по индексатору. Бюджет у обеих — 16 позиций.
+Перенос сделан так же, как DSA в [results/scaling/DSA.md](../scaling/DSA.md). Берётся плотная 27M на шаге 3200 вместе с состоянием Adam (повтор первой половины обучения, см. [потоковый кеш](../streaming-cache/README.md)). Дальше 64 шага плотного внимания с дистилляцией индексатора, затем разреженное внимание до шага 6400. Общие веса учатся на предсказании токенов, индексатор — на своей KL с отсоединённым входом. Плотный контроль и DSA продолжены от того же состояния: повтор первой половины не совпал с исходным прогоном побитово, поэтому контроль нужен свой. QSA устроена по статье: 4 головы запроса и общий ключ, RMSNorm, частичный RoPE (у сжатого ключа — позиция начала блока), блоки по 4, на запрос 4 блока и хвост своего блока. DSA взята из репозитория без изменений: 8 последних позиций и 8 по индексатору. Бюджет у обеих — 16 позиций.
 
 | Модель | Читает на запрос | Параметры индексатора | FineWeb, валидация 1024 | PG-19, валидация 1024 | PG-19 тест, позиции 1–1023 | 1024–4095 | 4096–10 239 |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -163,9 +163,9 @@ NLL, нат на токен. Валидация — 16 окон по 1024 ток
 
 ```bash
 P=runs/overnight-scaling/full-base-s723-adam3200/last.pt
-python experiments/issues_7_9/train_27m.py full --scale base --microbatch 10 --checkpoint-from-length 10240 --steps 3200 --tag=-adam3200
+python experiments/attention_variants/train_27m.py full --scale base --microbatch 10 --checkpoint-from-length 10240 --steps 3200 --tag=-adam3200
 python experiments/qsa/run_overnight.py scaling_control.py --source $P --destination runs/overnight-scaling/full-base-s723-qsa-control
-python experiments/issues_7_9/train_27m.py full --scale base --microbatch 10 --checkpoint-from-length 10240 --steps 6400 --tag=-qsa-control
+python experiments/attention_variants/train_27m.py full --scale base --microbatch 10 --checkpoint-from-length 10240 --steps 6400 --tag=-qsa-control
 python experiments/qsa/lm.py --parent $P
 python experiments/qsa/run_overnight.py dsa_transfer.py --scale base --parent $P --microbatch 10 --checkpoint-from-length 10240
 python experiments/qsa/lm_eval.py dense runs/overnight-scaling/full-base-s723-qsa-control/step-006400.pt   # и dsa, qsa

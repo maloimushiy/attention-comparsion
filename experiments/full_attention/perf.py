@@ -1,4 +1,4 @@
-"""Issue #1, part 2: the repository timing protocol (overnight/scaling_perf.py) for the 27M full decoder here.
+"""Full attention: the repository timing protocol (overnight/scaling_perf.py) for the 27M full decoder here.
 
 Runs scaling_perf unchanged: decode-vs-forward parity, prefill and cached greedy decode at batch 1 and 4
 for 1024, 2048 and 10 240 tokens, optimizer steps with the run's microbatch and the common one. Adds

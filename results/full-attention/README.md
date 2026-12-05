@@ -1,6 +1,6 @@
 # Полное внимание через SDPA
 
-[Issue #1](https://github.com/maloimushiy/attention-comparsion/issues/1): контроль для сравнения всех вариантов внимания. Три пункта ишью: сверить causal SDPA с явным softmax в FP32 и BF16; повторить замеры шага обучения, prefill и decode моделей из [отчёта по 27M и 306M](../scaling/README.md); свести их с точностью поиска на 8, 32 и 128 ключах. Замеры повторены на нашей RTX 5080 Laptop, а не на RTX A4000. Контрольная модель для сверки — `full` из общего кода команды (`attention_lab/model.py`, ветка `lemeshev`, ревизия `3670006`): внимание через SDPA с выбором ядра `sdpa_backend` = `auto`, `flash` или `math`. По тому же пути идут `gqa` и `mqa`.
+[Постановка](https://github.com/maloimushiy/attention-comparsion/issues/1): контроль для сравнения всех вариантов внимания. Три пункта постановки: сверить causal SDPA с явным softmax в FP32 и BF16; повторить замеры шага обучения, prefill и decode моделей из [отчёта по 27M и 306M](../scaling/README.md); свести их с точностью поиска на 8, 32 и 128 ключах. Замеры повторены на нашей RTX 5080 Laptop, а не на RTX A4000. Контрольная модель для сверки — `full` из общего кода команды (`attention_lab/model.py`, ветка `lemeshev`, ревизия `3670006`): внимание через SDPA с выбором ядра `sdpa_backend` = `auto`, `flash` или `math`. По тому же пути идут `gqa` и `mqa`.
 
 **Итог.**
 1. **Сверка.** Все ядра SDPA, которые есть в этой сборке, численно верны. В BF16 и FP16 ошибка выхода и градиентов не больше двух ошибок явного softmax в том же типе (критерий из тестов FlashAttention), в FP32 — в допусках `torch.testing`. Проверены causal prefill, decode, длины, не кратные блоку ядра, GQA и MQA.
@@ -47,7 +47,7 @@ Argmax совпал на всех позициях. Логиты полного 
 
 ## Замеры 27M по протоколу репозитория
 
-Скрипт `overnight/scaling_perf.py` запущен без изменений на нашей 27M с полным вниманием (шаг 6400, переобучена по `results/scaling/REPRODUCE.md`, см. [#9](../streaming-cache/README.md)). Протокол: BF16, `time.perf_counter` вокруг каждого вызова с синхронизацией CUDA. Prefill — 2 прогрева и 7 повторов, decode — настоящая greedy-генерация, 4 прогрева и 32 шага, шаг обучения — 2 прогрева и 6 повторов на отдельной копии модели. Перед замерами скрипт сверяет decode с кешем с полным проходом: на 5080 совпали все 42 проверки. Колонка A4000 — опубликованные замеры команды ([results/scaling/performance/full-base.json](../scaling/performance/full-base.json)). Ядро SDPA на 5080 — efficient во всех ячейках prefill и decode. Для A4000 ядро не записано, на Linux-сборке по умолчанию это flash.
+Скрипт `overnight/scaling_perf.py` запущен без изменений на нашей 27M с полным вниманием (шаг 6400, переобучена по `results/scaling/REPRODUCE.md`, см. [потоковый кеш](../streaming-cache/README.md)). Протокол: BF16, `time.perf_counter` вокруг каждого вызова с синхронизацией CUDA. Prefill — 2 прогрева и 7 повторов, decode — настоящая greedy-генерация, 4 прогрева и 32 шага, шаг обучения — 2 прогрева и 6 повторов на отдельной копии модели. Перед замерами скрипт сверяет decode с кешем с полным проходом: на 5080 совпали все 42 проверки. Колонка A4000 — опубликованные замеры команды ([results/scaling/performance/full-base.json](../scaling/performance/full-base.json)). Ядро SDPA на 5080 — efficient во всех ячейках prefill и decode. Для A4000 ядро не записано, на Linux-сборке по умолчанию это flash.
 
 Медиана, в скобках 20-й и 80-й процентили, мс.
 
@@ -123,7 +123,7 @@ ctx = sdpa_kernel(ORDER, set_priority=True) if backend == "auto" else ...
 
 ## Воспроизведение
 
-Из корня репозитория, код `attention_lab` — из ветки `lemeshev` (ревизия `3670006`), веса 27M — после `experiments/issues_7_9/train_27m.py` (см. [#9](../streaming-cache/README.md#воспроизведение)):
+Из корня репозитория, код `attention_lab` — из ветки `lemeshev` (ревизия `3670006`), веса 27M — после `experiments/attention_variants/train_27m.py` (см. [потоковый кеш](../streaming-cache/README.md#воспроизведение)):
 
 ```bash
 PYTHONPATH=<checkout lemeshev> python experiments/full_attention/check.py   # checks.json

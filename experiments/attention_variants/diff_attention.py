@@ -1,4 +1,4 @@
-"""Issue #7: differential attention against a softmax control on MQAR with similar keys.
+"""Differential attention against a softmax control on MQAR with similar keys.
 
 Each key is K tokens "t1 … tK", written as "t1 … tK v"; token i of a key comes from its own vocabulary
 range. A similar distractor differs from a queried key in exactly one token, the position cycling from
@@ -247,7 +247,7 @@ def run_differential(out, task=Task(), seeds=SEEDS, steps=1200, batch=16, dev=No
     for seed in seeds:
         x, pos, y = train_set(task, seed, steps * batch)
         for arch in ("softmax", "diff"):
-            log(f"[issue 7] K={task.key_len} {arch}, seed {seed}")
+            log(f"[differential attention] K={task.key_len} {arch}, seed {seed}")
             model = build(arch, seed, task).to(dev)
             info = train(model, lambda i: (x[batch * i:batch * (i + 1)].astype(np.int64),
                                            pos[batch * i:batch * (i + 1)], y[batch * i:batch * (i + 1)]),
@@ -327,7 +327,7 @@ def plot_levels(summary, levels, path, title):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Issue #7: differential attention against softmax on MQAR with similar keys.")
+    parser = argparse.ArgumentParser(description="Differential attention against softmax on MQAR with similar keys.")
     parser.add_argument("--key-len", type=int, default=2, help="tokens per key (2: the first setup)")
     parser.add_argument("--out", type=Path, help="default results/differential-attention, /key<K> for K != 2")
     parser.add_argument("--seeds", type=int, nargs="+", default=list(SEEDS))

@@ -1,4 +1,4 @@
-"""Shared pieces for issues #7–#9: the repository MQAR model, training loop, timing and I/O."""
+"""Shared pieces of the differential attention, strided mask and streaming cache experiments: the repository MQAR model, training loop, timing and I/O."""
 import csv
 import hashlib
 import io

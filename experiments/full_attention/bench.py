@@ -1,4 +1,4 @@
-"""Issue #1: time and memory of every SDPA backend and the explicit softmax, prefill and decode.
+"""Full attention: time and memory of every SDPA backend and the explicit softmax, prefill and decode.
 
 BF16, causal prefill (forward, and forward + backward) and decode (one query per sequence over a
 cache of t tokens), lengths 512 to 32 768, the MQAR head layout (4 × 32) and a language-model one

@@ -1,4 +1,4 @@
-"""Issue #1, part 3: the 27M full-decoder timings on both GPUs next to the full-attention MQAR accuracy.
+"""Full attention: the 27M full-decoder timings on both GPUs next to the full-attention MQAR accuracy.
 
     python experiments/full_attention/report.py   # model-timing.csv, recall.csv, timing.png
 """

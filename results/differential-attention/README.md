@@ -1,6 +1,6 @@
 # Дифференциальное внимание при похожих ключах
 
-[Issue #7](https://github.com/maloimushiy/attention-comparsion/issues/7): помогает ли вычитание двух карт внимания, когда рядом с нужной записью есть похожие ключи.
+[Постановка](https://github.com/maloimushiy/attention-comparsion/issues/7): помогает ли вычитание двух карт внимания, когда рядом с нужной записью есть похожие ключи.
 
 **Итог.** Заметного преимущества у дифференциального внимания в наших постановках нет, потому что обычный softmax почти не ошибается.
 - С ключами из двух токенов обе модели отвечают верно на 99,99–100% запросов, в том числе при втрое большем числе помех, чем в обучении.
@@ -96,8 +96,8 @@
 Из корня репозитория:
 
 ```bash
-python experiments/issues_7_9/diff_attention.py                # K = 2 -> results/differential-attention
-python experiments/issues_7_9/diff_attention.py --key-len 4    # K = 4 -> results/differential-attention/key4
+python experiments/attention_variants/diff_attention.py                # K = 2 -> results/differential-attention
+python experiments/attention_variants/diff_attention.py --key-len 4    # K = 4 -> results/differential-attention/key4
 ```
 
 Скрипт обучает обе модели на трёх seed, считает основной тест и стресс-тест. `--stress-only` повторяет только стресс-тест по готовым весам. По умолчанию скрипт ограничивает себя 60% видеопамяти (`--gpu-fraction`). Веса (`*.pt`) в репозиторий не входят.

@@ -3,7 +3,7 @@
 The trainer uses fcntl only for an exclusive lock on its run folder; here the lock is a no-op,
 so do not start two trainers on the same folder. Everything else runs unchanged. From the root:
 
-    python experiments/issues_7_9/train_27m.py full --scale base --microbatch 10 --checkpoint-from-length 10240 --steps 6400
+    python experiments/attention_variants/train_27m.py full --scale base --microbatch 10 --checkpoint-from-length 10240 --steps 6400
 """
 import runpy
 import sys
