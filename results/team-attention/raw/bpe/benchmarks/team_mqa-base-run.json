@@ -1,0 +1,10 @@
+{
+  "checkpoint": "runs/overnight-scaling/team_mqa-base-s723/step-006400.pt",
+  "sha256": "8ff449d641eeecdf9280c21330c768b36a952dffc3716bcc2e88bfa634c25982",
+  "questions_sha256": "69fe2abd454951bee54dfaae567fc809a3e68303869f6e08c82c51e6c43c516f",
+  "n": 1252,
+  "prediction_sha256": {
+    "team_mqa-base-letter.jsonl": "cbeeaffaf968b29541fba9b29ad1758579a1d9ec6b7237b2dc9f55aa541bfe2c",
+    "team_mqa-base-answers.jsonl": "79df6609d5d1b29c16748967cbde5dbde79e8c5244b7bd48f24fc7134ddeccfa"
+  }
+}

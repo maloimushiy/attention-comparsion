@@ -1,0 +1,10 @@
+{
+  "checkpoint": "runs/overnight/scaling-sft/team_gqa-base/best.pt",
+  "sha256": "10582c15eadbd6d2e96364fdbbc76d46672a998b34dfcb909ac0eeba1d592964",
+  "questions_sha256": "69fe2abd454951bee54dfaae567fc809a3e68303869f6e08c82c51e6c43c516f",
+  "n": 1252,
+  "prediction_sha256": {
+    "team_gqa-base-sft-letter.jsonl": "6efa6abf223485a59e7c36e3774ed4a88a1125eb96a8da4c7017b003e409ac6f",
+    "team_gqa-base-sft-answers.jsonl": "7ca4f1f68a3dad47388acdc09959353d6b99d604de634ff5173c578d08d9c6fe"
+  }
+}

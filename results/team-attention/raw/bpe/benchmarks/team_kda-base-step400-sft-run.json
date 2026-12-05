@@ -1,0 +1,10 @@
+{
+  "checkpoint": "runs/overnight/scaling-sft/team_kda-base-step400/best.pt",
+  "sha256": "c3bc38c1728ee58e5f6efcc0562146c51041988dae35ad1f4ba9bcaca95c0c54",
+  "questions_sha256": "69fe2abd454951bee54dfaae567fc809a3e68303869f6e08c82c51e6c43c516f",
+  "n": 1252,
+  "prediction_sha256": {
+    "team_kda-base-step400-sft-letter.jsonl": "630462d4c34a2a671281657ab3d2659f8af76d31bbc0f2197a5ca6ce08d4e783",
+    "team_kda-base-step400-sft-answers.jsonl": "b331d167357b0071297120dcd00bd9f71e41950a1fe5fae27432bad3d08c8ffe"
+  }
+}

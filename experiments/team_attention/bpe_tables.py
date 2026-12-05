@@ -107,8 +107,8 @@ def build(raw, old, save, records):
                 row["protocol"] = "alternate"
             perf.append(dict(mode=mode, scale=scale, pretrain_step=step, **row))
     save("bpe-performance.csv", perf)
-    downstream(raw, old, save)
-    coverage(raw, save)
+    instruction = downstream(raw, old, save)
+    coverage(raw, save, instruction)
 
 
 def downstream(raw, old, save):
@@ -132,9 +132,14 @@ def downstream(raw, old, save):
             if stage not in ("base", "sft"):
                 continue
             run = json.loads(path.read_text())
-            training = json.loads((folder/f"{name}-train.json").read_text())
-            assert training["base_sha256"] == run["base_sha256"]
-            row = dict(model=name, pretrain_step=training["base_step"], stage=stage, decoder=run["decoder"],
+            training_file = folder/f"{name}-train.json"
+            step = next((int(s[4:]) for s in name.split("-") if s.startswith("step")), 6400)
+            if training_file.is_file():
+                training = json.loads(training_file.read_text())
+                assert training["base_step"] == step and training["base_sha256"] == run["base_sha256"]
+            else:
+                assert stage == "base" and run["score_recipe"]["model_sha256"] == run["base_sha256"]
+            row = dict(model=name, pretrain_step=step, stage=stage, evaluation="full", decoder=run["decoder"],
                        decode_cap=run["decode_cap"], tool_examples=run["examples"]["tools"])
             for dataset, nll in run["nll"].items():
                 row[dataset+"_nll"] = nll
@@ -151,11 +156,44 @@ def downstream(raw, old, save):
             for metric, value in (run.get("ifeval") or {}).items():
                 row["ifeval_"+metric] = value
             instruction.append(row)
+    test_data = historical/"scaling-sft"
+    reference_file = test_data/"full-base-sft-generation.jsonl"
+    expected_ids = {(r["source"], r["id"]) for r in map(json.loads, reference_file.read_text().splitlines())}
+    expected_hash = json.loads((test_data/"full-base-train.json").read_text())["data_sha256"]["test"]
+    finished = {(r["model"], r["stage"]) for r in instruction}
+    for receipt in sorted((raw/"sft-receipts").glob("*/*-generation.digest.json")):
+        prediction = raw/"sft"/receipt.name.replace(".digest.json", ".jsonl")
+        if not prediction.exists():
+            continue
+        name, stage = prediction.stem.removesuffix("-generation").rsplit("-", 1)
+        if (name, stage) in finished:
+            continue
+        meta = json.loads(receipt.read_text())
+        recipe = meta["recipe"]
+        assert recipe["test_sha256"] == expected_hash
+        assert hashlib.sha256(prediction.read_bytes()).hexdigest() == meta["sha256"]
+        if stage == "sft":
+            train = json.loads((raw/"sft"/f"{name}-train.json").read_text())
+            assert (train["output_sha256"], train["base_sha256"]) == (recipe["model_sha256"], recipe["base_sha256"])
+        else:
+            assert stage == "base" and recipe["model_sha256"] == recipe["base_sha256"]
+        examples = [json.loads(line) for line in prediction.read_text().splitlines()]
+        assert len(examples) == len(expected_ids) == 384 and {(r["source"],r["id"]) for r in examples} == expected_ids
+        step = next((int(s[4:]) for s in name.split("-") if s.startswith("step")), 6400)
+        row = dict(model=name, pretrain_step=step, stage=stage, evaluation="generation",
+                   decoder=recipe["decoder"], decode_cap=recipe["cap"], tool_examples=192)
+        for source in ("tools", "dolly"):
+            group = [r for r in examples if r["source"] == source]
+            assert len(group) == 192
+            for metric in sorted(group[0].keys() - {"completion", "id", "source"}):
+                row[source+"_"+metric] = sum(r[metric] for r in group)/len(group)
+        instruction.append(row)
     save("bpe-heldout.csv", heldout)
     save("tool-calling.csv", instruction)
+    return instruction
 
 
-def coverage(raw, save):
+def coverage(raw, save, instruction):
     modes = ("team_gqa", "team_mqa", "team_mla32", "team_mla64", "team_course_gdn",
              "team_gdn", "team_gdn2", "team_kda", "team_mamba3")
     result = []
@@ -189,6 +227,8 @@ def coverage(raw, save):
                 measurement = json.loads(path.read_text())
                 inference.add(int(Path(measurement["checkpoint"]).stem.removeprefix("step-")))
             row["inference_steps"] = " ".join(str(s) for s in sorted(inference))
+            scored = {int(r["pretrain_step"]) for r in instruction if r["stage"]=="sft" and r["model"].split("-step")[0]==name}
+            row["tool_generation_steps"] = " ".join(map(str, sorted(scored)))
             result.append(row)
     save("bpe-coverage.csv", result)
 

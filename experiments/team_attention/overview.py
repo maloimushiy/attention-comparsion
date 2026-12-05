@@ -55,7 +55,7 @@ def overview(result):
         if r["mode"] not in ("full", "hybrid", "dsa") or (r["domain"], r["step"]) != ("fineweb", "6400"):
             continue
         name = r["mode"]+"-"+r["scale"]
-        row = dict(r, last_saved_update="6400", sft_tool_eval_steps=tools[name]["pretrain_step"] if name in tools else "")
+        row = dict(r, last_saved_update="6400", tool_generation_steps=tools[name]["pretrain_step"] if name in tools else "")
         for field, stage in (("qa_before_steps","pretrain"), ("qa_after_steps","sft")):
             steps = {int(q["pretrain_step"]) for q in qa_rows if (q["mode"], q["scale"], q["phase"]) == (r["mode"], r["scale"], stage)}
             row[field] = " ".join(map(str, sorted(steps)))
@@ -64,7 +64,7 @@ def overview(result):
         key = r["mode"], r["scale"], r["last_saved_update"]
         nll = [loss.get((*key, d)) for d in ("fineweb", "pg19")]
         name = r["mode"]+"-"+r["scale"]
-        tested = [int(x) for x in r["sft_tool_eval_steps"].split()]
+        tested = [int(x) for x in r["tool_generation_steps"].split()]
         tool = tools.get(name if 6400 in tested else f"{name}-step{max(tested)}") if tested else None
         vals = [r["mode"].removeprefix("team_"), "27M" if r["scale"]=="base" else "306M",
                 f'{int(r["parameters"])/1e6:.2f}' if r["parameters"] else "—", r["last_saved_update"] or "—",
@@ -97,4 +97,26 @@ def overview(result):
             values.append(f"{100*counts[0]/counts[1]:.1f}%" if counts else "—")
         if any(x != "—" for x in values[1:]):
             lines.append("| " + " | ".join(values) + " |")
+    timings = {}
+    for r in read(result/"bpe-performance.csv"):
+        if r["ctx"] != "2048":
+            continue
+        if (r["batch"]=="1" and r["phase"] in ("prefill","decode")) or (r["phase"]=="optimizer_step" and r["protocol"]=="common"):
+            timings.setdefault((r["mode"], r["scale"]), {}).setdefault(int(r["pretrain_step"]), {})[r["phase"]] = r
+    lines += ["", "## Производительность BPE-моделей при контексте 2048", "",
+              "Медианы на RTX A4000. Prefill и один шаг генерации с кешем измерены при B=1. "
+              "Шаг оптимизатора обрабатывает 10 240 токенов, микробатч 2, порог пересчёта активаций 2048. "
+              "При нескольких снимках выбран последний с замером обучения, иначе последний с замером инференса. "
+              "На общей GPU фоновые задачи влияли на время. Прочерк означает отсутствие сопоставимого замера.", "",
+              "| Механизм | Основа | Шаг | Обучение, мс/шаг | Prefill, мс | Decode, мс/токен | Кеш, МиБ |",
+              "|---|---|---:|---:|---:|---:|---:|"]
+    for (mode, scale), points in sorted(timings.items()):
+        step = max(points, key=lambda s: ("optimizer_step" in points[s], s))
+        p = points[step]
+        vals = [mode.removeprefix("team_"), "27M" if scale=="base" else "306M", str(step)]
+        for phase, field in (("optimizer_step","p50_ms"), ("prefill","p50_ms"), ("decode","p50_ms"), ("decode","cache_mib")):
+            value = p.get(phase,{}).get(field)
+            vals.append(f"{float(value):.2f}" if value else "—")
+        lines.append("| " + " | ".join(vals) + " |")
+    lines += ["", "[Все тайминги и длины](bpe-performance.csv) · [Скорость предобучения по всему потоку](bpe-training-throughput.csv)"]
     (result/"overview.md").write_text("\n".join(lines)+"\n")

@@ -12,5 +12,7 @@ for kind in benchmarks performance; do
     rsync -a --include='team_*' --include='full-*-step*' --exclude='*' "$scaling/results/scaling/$kind/" "$out/bpe/$kind/"
 done
 rsync -a --include='team_*.json' --include='team_*.jsonl' --exclude='*' "$scaling/results/overnight/scaling-sft/" "$out/bpe/sft/"
+mkdir -p "$out/bpe/sft-receipts"
+rsync -a --include='/team_*/' --include='*-generation.digest.json' --exclude='*' "$scaling/runs/overnight/scaling-sft/" "$out/bpe/sft-receipts/"
 rsync -a --include='/team_*/' --include='/team_*/*.json' --include='/team_*/*.csv' --exclude='*' "$scaling/results/overnight/scaling-heldout/" "$out/bpe/heldout/"
 python3 experiments/team_attention/report.py
