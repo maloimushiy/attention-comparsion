@@ -1,0 +1,10 @@
+{
+  "checkpoint": "runs/overnight/scaling-sft/team_mqa-300m-step800/best.pt",
+  "sha256": "be0fe5ebf844e7b2d9b4d62f37087c3ffbf16a54d84196865b0c4fe677f1c29e",
+  "questions_sha256": "69fe2abd454951bee54dfaae567fc809a3e68303869f6e08c82c51e6c43c516f",
+  "n": 1252,
+  "prediction_sha256": {
+    "team_mqa-300m-step800-sft-letter.jsonl": "0be5e3fcdf89295bbc3a689b5922dbb34d2440035e75695b4184036e97f9d55a",
+    "team_mqa-300m-step800-sft-answers.jsonl": "81a2bccb26e33787ed52555b3f767cd8fb4463bd001a5c75ffb816d5e880d588"
+  }
+}

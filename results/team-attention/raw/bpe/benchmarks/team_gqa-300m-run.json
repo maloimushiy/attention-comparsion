@@ -1,0 +1,10 @@
+{
+  "checkpoint": "runs/overnight-scaling/team_gqa-300m-s723/step-006400.pt",
+  "sha256": "82f5e63c1ba7189bf70d65e6a2a0af3cde27e38e18087df5d2ac7b44463457e2",
+  "questions_sha256": "69fe2abd454951bee54dfaae567fc809a3e68303869f6e08c82c51e6c43c516f",
+  "n": 1252,
+  "prediction_sha256": {
+    "team_gqa-300m-letter.jsonl": "910db1af86d6914f648ae4797eb28fc8446b00751d0ba503dbed2084164e69fa",
+    "team_gqa-300m-answers.jsonl": "5ae77b60dc9add1d5051c2d9f9b70ece5542a3fd7cfd658dd5c6a91be1276002"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "checkpoint": "runs/overnight/scaling-sft/team_mla32-300m-step100/best.pt",
+  "sha256": "d2fd9b03f3bf6f36b7352bb5be163e5ceb76c84ba840a9c8bb275037c64dfeee",
+  "questions_sha256": "69fe2abd454951bee54dfaae567fc809a3e68303869f6e08c82c51e6c43c516f",
+  "n": 1252,
+  "prediction_sha256": {
+    "team_mla32-300m-step100-sft-letter.jsonl": "910db1af86d6914f648ae4797eb28fc8446b00751d0ba503dbed2084164e69fa",
+    "team_mla32-300m-step100-sft-answers.jsonl": "6d16b4a0983ddbcc542a0c5a42dce6ae4818484cfc611eb8b05e88d7de3fefa3"
+  }
+}
