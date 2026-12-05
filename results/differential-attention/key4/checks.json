@@ -1,0 +1,22 @@
+{
+  "attention": {
+    "output_max_abs": 6.661338147750939e-16,
+    "grad_max_abs": 3.552713678800501e-15,
+    "gradcheck": true,
+    "layer_output_max_abs": 1.3113021850585938e-06,
+    "layer_grad_max_abs": 1.52587890625e-05
+  },
+  "data": {
+    "key_len": 4,
+    "examples": 64,
+    "distractor_capacity": 8,
+    "length": 880,
+    "levels": [
+      0,
+      1,
+      2,
+      4,
+      8
+    ]
+  }
+}

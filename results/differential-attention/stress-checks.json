@@ -1,4 +1,5 @@
 {
+  "key_len": 2,
   "examples": 16,
   "distractor_capacity": 24,
   "length": 1280,
