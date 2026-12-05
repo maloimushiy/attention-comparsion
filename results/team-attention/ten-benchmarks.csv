@@ -129,3 +129,13 @@ team_gqa,base,pretrain,OpenBookQA,128,27,37,26,0.25,128,27,,26,100,37
 team_gqa,base,pretrain,SST-2,128,61,62,66,0.5,128,61,,66,100,62
 team_gqa,base,pretrain,SciQ,128,31,38,36,0.25,128,31,,36,100,38
 team_gqa,base,pretrain,WinoGrande,128,57,58,61,0.5,128,57,,61,100,58
+team_mla64,base,pretrain,ARC-Challenge,128,33,36,18,0.25130208333333337,128,33,,18,6400,36
+team_mla64,base,pretrain,ARC-Easy,128,31,34,36,0.25,128,31,,36,6400,34
+team_mla64,base,pretrain,BoolQ,128,68,43,59,0.5,124,68,,58,6400,43
+team_mla64,base,pretrain,COPA,100,43,48,52,0.5,100,43,,52,6400,48
+team_mla64,base,pretrain,CommonsenseQA,128,28,29,31,0.19999999999999954,128,28,,31,6400,29
+team_mla64,base,pretrain,HellaSwag,128,29,29,35,0.25,128,29,,35,6400,29
+team_mla64,base,pretrain,OpenBookQA,128,33,37,30,0.25,128,33,,30,6400,37
+team_mla64,base,pretrain,SST-2,128,61,55,58,0.5,128,61,,58,6400,55
+team_mla64,base,pretrain,SciQ,128,35,66,83,0.25,128,35,,83,6400,66
+team_mla64,base,pretrain,WinoGrande,128,57,55,62,0.5,128,57,,62,6400,55

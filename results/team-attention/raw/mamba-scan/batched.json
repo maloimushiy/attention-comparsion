@@ -1,0 +1,53 @@
+{
+  "args": {
+    "mode": "team_mamba3",
+    "scale": "base",
+    "seed": 723,
+    "data_seed": 19073,
+    "steps": 6400,
+    "microbatch": 2,
+    "checkpoint_from_length": 1024,
+    "lr": 0.0003,
+    "fineweb": "runs/scaling-data/fineweb",
+    "pg19": "runs/overnight-scratch/pg19",
+    "tag": "-batched",
+    "smoke": true
+  },
+  "params": 32299264,
+  "rows": [
+    {
+      "context": 1024,
+      "seconds": 4.134867246961221,
+      "tokens_per_second": 2476.5003054271056,
+      "loss": 8.417963981628418,
+      "norm": 1.5578351020812988,
+      "peak_mib": 570.8349609375
+    },
+    {
+      "context": 1024,
+      "seconds": 1.643426685128361,
+      "tokens_per_second": 6230.8833686731805,
+      "loss": 8.426963806152344,
+      "norm": 1.394835352897644,
+      "peak_mib": 823.09423828125
+    },
+    {
+      "context": 2048,
+      "seconds": 1.640834866091609,
+      "tokens_per_second": 6240.725506029254,
+      "loss": 8.422028541564941,
+      "norm": 1.2238056659698486,
+      "peak_mib": 1088.91455078125
+    },
+    {
+      "context": 10240,
+      "seconds": 1.6505154711194336,
+      "tokens_per_second": 6204.122396414071,
+      "loss": 8.414939880371094,
+      "norm": 1.1445846557617188,
+      "peak_mib": 1862.125
+    }
+  ],
+  "gpu": "NVIDIA RTX A4000",
+  "torch": "2.8.0+cu128"
+}

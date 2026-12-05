@@ -1,11 +1,13 @@
 """Rebuild cross-method tables from per-run measurements and verify matched test sets."""
 import csv
 import json
+import sys
 from collections import defaultdict
 from pathlib import Path
 from statistics import mean
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
 RESULT = ROOT / "results/team-attention"
 RAW = RESULT / "raw"
 

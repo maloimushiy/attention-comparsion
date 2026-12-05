@@ -17,8 +17,8 @@ status=0
 "$py" overnight/scaling_tasks.py --weights "$weights" --name "$name" || status=1
 "$py" overnight/scaling_perf.py --weights "$weights" --output "results/scaling/performance/$name.json" --microbatch "$microbatch" --checkpoint-from-length "$checkpoint_from" || status=1
 if bash overnight/scaling_sft_run.sh "$mode" "$scale" train; then
-    bash overnight/scaling_sft_run.sh "$mode" "$scale" score || status=1
     "$py" overnight/scaling_tasks.py --weights "runs/overnight/scaling-sft/$name/best.pt" --name "$name-sft" || status=1
+    bash overnight/scaling_sft_run.sh "$mode" "$scale" score || status=1
 else
     status=1
 fi

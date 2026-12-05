@@ -1,0 +1,53 @@
+{
+  "gpu": "NVIDIA RTX A4000",
+  "torch": "2.8.0+cu128",
+  "scan": [
+    {
+      "length": 31,
+      "output_abs": 0.0,
+      "gradient_abs": 0.0
+    },
+    {
+      "length": 32,
+      "output_abs": 0.0,
+      "gradient_abs": 0.0
+    },
+    {
+      "length": 33,
+      "output_abs": 7.105427357601002e-15,
+      "gradient_abs": 2.842170943040401e-14
+    },
+    {
+      "length": 65,
+      "output_abs": 7.105427357601002e-15,
+      "gradient_abs": 3.552713678800501e-14
+    },
+    {
+      "length": 191,
+      "output_abs": 1.4210854715202004e-14,
+      "gradient_abs": 3.197442310920451e-14
+    },
+    {
+      "length": 1024,
+      "output_abs": 8.526512829121202e-14,
+      "gradient_abs": 6.394884621840902e-14
+    },
+    {
+      "length": 10240,
+      "output_abs": 1.0977885267493548e-12,
+      "gradient_abs": 3.943512183468556e-13
+    }
+  ],
+  "layer": [
+    {
+      "tf32": false,
+      "output_abs": 2.7567148208618164e-07,
+      "gradient_abs": 1.3969838619232178e-09
+    },
+    {
+      "tf32": true,
+      "output_abs": 0.00043964385986328125,
+      "gradient_abs": 1.0796356946229935e-06
+    }
+  ]
+}

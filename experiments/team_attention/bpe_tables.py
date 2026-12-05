@@ -58,6 +58,7 @@ def build(raw, old, save, records):
                                 parameters=run["params"], domain=domain, validation_targets=score["tokens"],
                                 nll=score["nll"], ppl=score["ppl"], accuracy=score["accuracy"]))
     save("bpe-validation.csv", results)
+    forecasts(results, old, save, records)
     qa = [dict(r, pretrain_step=6400) for r in records(old/"ten-benchmarks.csv")]
     qa.extend(benchmark_rows(raw/"benchmarks", old))
     save("ten-benchmarks.csv", qa)
@@ -103,6 +104,13 @@ def downstream(raw, old, save):
             for dataset, metrics in run["metrics"].items():
                 for metric, value in metrics.items():
                     row[dataset+"_"+metric] = value
+            for metric, value in (run.get("oracle_arguments") or {}).items():
+                row["given_function_"+metric] = value
+            parts_path = folder/f"{label}-tool-parts.json"
+            if parts_path.exists():
+                for segment, info in json.loads(parts_path.read_text())["pieces"].items():
+                    row["tool_"+segment+"_nll"] = info["mean_nll"]
+                    row["tool_"+segment+"_tokens"] = info["tokens"]
             for metric, value in (run.get("ifeval") or {}).items():
                 row["ifeval_"+metric] = value
             instruction.append(row)
@@ -131,3 +139,32 @@ def coverage(raw, save):
                 sft_tool_eval=(raw/"sft"/f"{name}-sft-test.json").is_file(),
                 qa_after=(raw/"benchmarks"/f"{name}-sft-run.json").is_file()))
     save("bpe-coverage.csv", result)
+
+
+def forecasts(results, old, save, records):
+    import numpy as np
+    from overnight.scaling_forecast import fit
+
+    lookup = defaultdict(dict)
+    for r in results:
+        if r["mode"].startswith("team_"):
+            key = r["mode"], r["scale"], r["step"]
+            lookup[key][r["domain"]] = float(r["nll"])
+    for values in lookup.values():
+        values["mixture"] = .775*values["fineweb"] + .225*values["pg19"]
+    prediction = records(old/"one-doubling-forecast.csv")
+    comparison = records(old/"same-token-budget.csv")
+    for mode, scale, step in sorted(lookup):
+        for domain, value in lookup[mode, scale, step].items():
+            if scale == "300m" and (mode, "base", step) in lookup:
+                small = lookup[mode, "base", step][domain]
+                comparison.append(dict(mode=mode, tokens=step*10240, domain=domain, nll_27m=small,
+                                       nll_306m=value, larger_minus_smaller=value-small))
+            if step == 6400:
+                train = np.array([lookup[mode, scale, k][domain] for k in (400, 800, 1600, 3200)])
+                pred, exponent = fit(train)
+                prediction.append(dict(mode=mode, scale=scale, domain=domain, actual_65m=value,
+                                       predicted_65m=pred, absolute_error=abs(pred-value),
+                                       flat_baseline_abs_error=abs(train[-1]-value), exponent_grid_b=exponent))
+    save("bpe-forecast.csv", prediction)
+    save("matched-token-budget.csv", comparison)

@@ -11,6 +11,6 @@ rsync -a --include='/team_*/' --include='metrics/' --include='config.json' --inc
 for kind in benchmarks performance; do
     rsync -a --include='team_*' --exclude='*' "$scaling/results/scaling/$kind/" "$out/bpe/$kind/"
 done
-rsync -a --include='team_*.json' --exclude='*' "$scaling/results/overnight/scaling-sft/" "$out/bpe/sft/"
-rsync -a --include='/team_*/' --include='*.json' --include='*.csv' --exclude='*' "$scaling/results/overnight/scaling-heldout/" "$out/bpe/heldout/"
+rsync -a --include='team_*.json' --include='team_*.jsonl' --exclude='*' "$scaling/results/overnight/scaling-sft/" "$out/bpe/sft/"
+rsync -a --include='/team_*/' --include='/team_*/*.json' --include='/team_*/*.csv' --exclude='*' "$scaling/results/overnight/scaling-heldout/" "$out/bpe/heldout/"
 python3 experiments/team_attention/report.py

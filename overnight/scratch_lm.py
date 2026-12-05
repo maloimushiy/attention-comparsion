@@ -149,7 +149,7 @@ class Layer(nn.Module):
         return x + self.mlp(self.ln2(x))
 
 
-TEAM_MODES = ("team_gqa", "team_mqa", "team_mla32", "team_mla64", "team_gdn", "team_gdn2", "team_kda", "team_mamba3", "team_course_gdn")
+TEAM_MODES = ("team_gqa", "team_mqa", "team_mla32", "team_mla64", "team_gdn", "team_gdn2", "team_kda", "team_mamba3", "team_mamba3_reference", "team_course_gdn")
 
 
 class TeamLayer(nn.Module):
@@ -160,7 +160,8 @@ class TeamLayer(nn.Module):
         from attention_lab.mla import MLAMixer
 
         name = mode.removeprefix("team_")
-        config = Config("full" if name.startswith("mla") or name == "course_gdn" else name,
+        config_name = "full" if name.startswith("mla") or name == "course_gdn" else name.removesuffix("_reference")
+        config = Config(config_name,
                         width=width, heads=heads, head_dim=width // heads, kv_heads=2,
                         state_dim=width // heads, layers=layers, vocab=VOCAB, sdpa_backend="flash")
         if name.startswith("mla"):
@@ -173,7 +174,12 @@ class TeamLayer(nn.Module):
                                 scan_kernel="fla", chunk_size=64)
             self.mixer = CourseMixer(course.GatedDeltaNet(cfg, layer_idx=index), course.gated_delta_scan, "fla")
         elif name == "mamba3":
+            from overnight.team_mamba import BatchedMamba3
+
+            self.mixer = BatchedMamba3(config)
+        elif name == "mamba3_reference":
             from attention_lab.mamba_portable import PortableMamba3
+
             self.mixer = PortableMamba3(config)
         elif name in ("gdn", "gdn2", "kda"):
             self.mixer = OfficialMixer(config)
