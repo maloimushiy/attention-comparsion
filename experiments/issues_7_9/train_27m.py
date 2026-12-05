@@ -22,5 +22,9 @@ if "fcntl" not in sys.modules:
         sys.modules["fcntl"] = stub
 
 sys.path[:0] = [str(ROOT / "overnight"), str(ROOT)]
+import torch  # noqa: E402
+
+if torch.cuda.is_available():  # leave room for the display; an over-limit allocation raises in Python
+    torch.cuda.set_per_process_memory_fraction(float(__import__("os").environ.get("GPU_FRACTION", "0.8")))
 sys.argv = [str(ROOT / "overnight/scratch_scaling.py"), *sys.argv[1:]]
 runpy.run_path(sys.argv[0], run_name="__main__")

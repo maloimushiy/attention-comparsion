@@ -1,0 +1,241 @@
+shape,layout,length,batch,backend,auto_picks,mode,peak_extra_mib,median_ms,status
+4×32,MHA,512,16,auto,efficient_attention,prefill forward,2.0,0.07225599884986877,
+4×32,MHA,512,16,auto,efficient_attention,prefill forward + backward,18.2578125,0.3222399950027466,
+4×32,MHA,512,16,efficient,efficient_attention,prefill forward,2.0,0.07366400212049484,
+4×32,MHA,512,16,efficient,efficient_attention,prefill forward + backward,18.2578125,0.32627201080322266,
+4×32,MHA,512,16,cudnn,efficient_attention,prefill forward,2.0009765625,0.05740800127387047,
+4×32,MHA,512,16,cudnn,efficient_attention,prefill forward + backward,18.25146484375,0.2258239984512329,
+4×32,MHA,512,16,math,efficient_attention,prefill forward,169.15673828125,1.145408034324646,
+4×32,MHA,512,16,math,efficient_attention,prefill forward + backward,280.125,2.309823989868164,
+4×32,MHA,512,16,explicit,efficient_attention,prefill forward,66.0,0.37324801087379456,
+4×32,MHA,512,16,explicit,efficient_attention,prefill forward + backward,134.25,1.0437120199203491,
+4×32,MHA,512,16,auto,efficient_attention,decode,0.00390625,0.03580800071358681,
+4×32,MHA,512,16,efficient,efficient_attention,decode,0.00390625,0.032735999673604965,
+4×32,MHA,512,16,cudnn,efficient_attention,decode,0.0048828125,0.010208000428974628,
+4×32,MHA,512,16,math,efficient_attention,decode,12.140625,0.1189119964838028,
+4×32,MHA,512,16,explicit,efficient_attention,decode,0.12890625,0.03062400035560131,
+4×32,MHA,2048,4,auto,efficient_attention,prefill forward,2.0,0.24835200607776642,
+4×32,MHA,2048,4,auto,efficient_attention,prefill forward + backward,18.2578125,1.0434240102767944,
+4×32,MHA,2048,4,efficient,efficient_attention,prefill forward,2.0,0.24886399507522583,
+4×32,MHA,2048,4,efficient,efficient_attention,prefill forward + backward,18.2578125,1.0451200008392334,
+4×32,MHA,2048,4,cudnn,efficient_attention,prefill forward,2.0009765625,0.16607999801635742,
+4×32,MHA,2048,4,cudnn,efficient_attention,prefill forward + backward,18.25146484375,0.6252480149269104,
+4×32,MHA,2048,4,math,efficient_attention,prefill forward,608.03173828125,4.669055938720703,
+4×32,MHA,2048,4,math,efficient_attention,prefill forward + backward,1040.0,8.966464042663574,
+4×32,MHA,2048,4,explicit,efficient_attention,prefill forward,260.0,3.1627840995788574,
+4×32,MHA,2048,4,explicit,efficient_attention,prefill forward + backward,522.0,5.6169281005859375,
+4×32,MHA,2048,16,auto,efficient_attention,decode,0.00390625,0.12160000205039978,
+4×32,MHA,2048,16,efficient,efficient_attention,decode,0.00390625,0.11292800307273865,
+4×32,MHA,2048,16,cudnn,efficient_attention,decode,0.0048828125,0.026528000831604004,
+4×32,MHA,2048,16,math,efficient_attention,decode,48.515625,0.17791999876499176,
+4×32,MHA,2048,16,explicit,efficient_attention,decode,0.50390625,0.05407999828457832,
+4×32,MHA,8192,1,auto,efficient_attention,prefill forward,2.0,0.9134079813957214,
+4×32,MHA,8192,1,auto,efficient_attention,prefill forward + backward,18.2578125,3.7095999717712402,
+4×32,MHA,8192,1,efficient,efficient_attention,prefill forward,2.0,0.9195200204849243,
+4×32,MHA,8192,1,efficient,efficient_attention,prefill forward + backward,18.2578125,4.4224958419799805,
+4×32,MHA,8192,1,cudnn,efficient_attention,prefill forward,2.0009765625,0.5863999724388123,
+4×32,MHA,8192,1,cudnn,efficient_attention,prefill forward + backward,18.25146484375,2.098752021789551,
+4×32,MHA,8192,1,math,efficient_attention,prefill forward,2576.03173828125,19.965984344482422,
+4×32,MHA,8192,1,math,efficient_attention,prefill forward + backward,4112.0,41.49711990356445,
+4×32,MHA,8192,1,explicit,efficient_attention,prefill forward,1088.0,10.172991752624512,
+4×32,MHA,8192,1,explicit,efficient_attention,prefill forward + backward,2118.0,26.464672088623047,
+4×32,MHA,8192,16,auto,efficient_attention,decode,0.00390625,0.4594559967517853,
+4×32,MHA,8192,16,efficient,efficient_attention,decode,0.00390625,0.450655996799469,
+4×32,MHA,8192,16,cudnn,efficient_attention,decode,0.0048828125,0.09411200135946274,
+4×32,MHA,8192,16,math,efficient_attention,decode,194.015625,0.6776000261306763,
+4×32,MHA,8192,16,explicit,efficient_attention,decode,2.00390625,0.14217600226402283,
+4×32,MHA,32768,1,auto,efficient_attention,prefill forward,8.0,12.008543968200684,
+4×32,MHA,32768,1,auto,efficient_attention,prefill forward + backward,73.03125,56.52547073364258,
+4×32,MHA,32768,1,efficient,efficient_attention,prefill forward,8.0,12.27286434173584,
+4×32,MHA,32768,1,efficient,efficient_attention,prefill forward + backward,73.03125,54.474334716796875,
+4×32,MHA,32768,1,cudnn,efficient_attention,prefill forward,8.0009765625,7.79260778427124,
+4×32,MHA,32768,1,cudnn,efficient_attention,prefill forward + backward,73.00146484375,31.098432540893555,
+4×32,MHA,32768,1,math,efficient_attention,prefill forward,,,out of memory (cap)
+4×32,MHA,32768,1,math,efficient_attention,prefill forward + backward,,,out of memory (cap)
+4×32,MHA,32768,1,explicit,efficient_attention,prefill forward,,,out of memory (cap)
+4×32,MHA,32768,1,explicit,efficient_attention,prefill forward + backward,,,out of memory (cap)
+4×32,MHA,32768,16,auto,efficient_attention,decode,0.00390625,1.5971200466156006,
+4×32,MHA,32768,16,efficient,efficient_attention,decode,0.00390625,1.7326079607009888,
+4×32,MHA,32768,16,cudnn,efficient_attention,decode,0.0048828125,0.4166080057621002,
+4×32,MHA,32768,16,math,efficient_attention,decode,776.015625,3.051935911178589,
+4×32,MHA,32768,16,explicit,efficient_attention,decode,8.00390625,0.47203201055526733,
+4×32,GQA 4/2,512,16,auto,math,prefill forward,165.03173828125,1.2042560577392578,
+4×32,GQA 4/2,512,16,auto,math,prefill forward + backward,272.0,3.2629759311676025,
+4×32,GQA 4/2,512,16,efficient,math,prefill forward,,,"For dense input, both fused kernels require query, key and value to have the same num_heads. Query.sizes(): [16, 4, 512,"
+4×32,GQA 4/2,512,16,efficient,math,prefill forward + backward,,,"For dense input, both fused kernels require query, key and value to have the same num_heads. Query.sizes(): [16, 4, 512,"
+4×32,GQA 4/2,512,16,cudnn,math,prefill forward,2.0009765625,0.05728000029921532,
+4×32,GQA 4/2,512,16,cudnn,math,prefill forward + backward,20.25146484375,0.23190400004386902,
+4×32,GQA 4/2,512,16,math,math,prefill forward,165.03173828125,1.178272008895874,
+4×32,GQA 4/2,512,16,math,math,prefill forward + backward,272.0,2.3352959156036377,
+4×32,GQA 4/2,512,16,explicit,math,prefill forward,70.0,0.41046398878097534,
+4×32,GQA 4/2,512,16,explicit,math,prefill forward + backward,136.25,1.0820480585098267,
+4×32,GQA 4/2,512,16,auto,math,decode,16.140625,0.1422400027513504,
+4×32,GQA 4/2,512,16,efficient,math,decode,,,"For dense input, both fused kernels require query, key and value to have the same num_heads. Query.sizes(): [16, 4, 1, 3"
+4×32,GQA 4/2,512,16,cudnn,math,decode,0.0048828125,0.010111999697983265,
+4×32,GQA 4/2,512,16,math,math,decode,16.140625,0.1074879989027977,
+4×32,GQA 4/2,512,16,explicit,math,decode,4.12890625,0.03951999917626381,
+4×32,GQA 4/2,2048,4,auto,math,prefill forward,612.03173828125,4.694591999053955,
+4×32,GQA 4/2,2048,4,auto,math,prefill forward + backward,1040.0,9.233504295349121,
+4×32,GQA 4/2,2048,4,efficient,math,prefill forward,,,"For dense input, both fused kernels require query, key and value to have the same num_heads. Query.sizes(): [4, 4, 2048,"
+4×32,GQA 4/2,2048,4,efficient,math,prefill forward + backward,,,"For dense input, both fused kernels require query, key and value to have the same num_heads. Query.sizes(): [4, 4, 2048,"
+4×32,GQA 4/2,2048,4,cudnn,math,prefill forward,2.0009765625,0.16185599565505981,
+4×32,GQA 4/2,2048,4,cudnn,math,prefill forward + backward,20.25146484375,0.6333439946174622,
+4×32,GQA 4/2,2048,4,math,math,prefill forward,612.03173828125,4.691904067993164,
+4×32,GQA 4/2,2048,4,math,math,prefill forward + backward,1040.0,9.049535751342773,
+4×32,GQA 4/2,2048,4,explicit,math,prefill forward,264.0,2.909759998321533,
+4×32,GQA 4/2,2048,4,explicit,math,prefill forward + backward,524.0,5.654560089111328,
+4×32,GQA 4/2,2048,16,auto,math,decode,64.515625,0.1950400024652481,
+4×32,GQA 4/2,2048,16,efficient,math,decode,,,"For dense input, both fused kernels require query, key and value to have the same num_heads. Query.sizes(): [16, 4, 1, 3"
+4×32,GQA 4/2,2048,16,cudnn,math,decode,0.0048828125,0.024639999493956566,
+4×32,GQA 4/2,2048,16,math,math,decode,64.515625,0.18595199286937714,
+4×32,GQA 4/2,2048,16,explicit,math,decode,16.50390625,0.10099200159311295,
+4×32,GQA 4/2,8192,1,auto,math,prefill forward,2580.03173828125,20.031679153442383,
+4×32,GQA 4/2,8192,1,auto,math,prefill forward + backward,4112.0,45.49827194213867,
+4×32,GQA 4/2,8192,1,efficient,math,prefill forward,,,"For dense input, both fused kernels require query, key and value to have the same num_heads. Query.sizes(): [1, 4, 8192,"
+4×32,GQA 4/2,8192,1,efficient,math,prefill forward + backward,,,"For dense input, both fused kernels require query, key and value to have the same num_heads. Query.sizes(): [1, 4, 8192,"
+4×32,GQA 4/2,8192,1,cudnn,math,prefill forward,2.0009765625,0.586080014705658,
+4×32,GQA 4/2,8192,1,cudnn,math,prefill forward + backward,20.25146484375,2.1098239421844482,
+4×32,GQA 4/2,8192,1,math,math,prefill forward,2580.03173828125,20.11087989807129,
+4×32,GQA 4/2,8192,1,math,math,prefill forward + backward,4112.0,41.33030319213867,
+4×32,GQA 4/2,8192,1,explicit,math,prefill forward,1092.0,10.213184356689453,
+4×32,GQA 4/2,8192,1,explicit,math,prefill forward + backward,2120.0,27.36787223815918,
+4×32,GQA 4/2,8192,16,auto,math,decode,258.015625,0.8395519852638245,
+4×32,GQA 4/2,8192,16,efficient,math,decode,,,"For dense input, both fused kernels require query, key and value to have the same num_heads. Query.sizes(): [16, 4, 1, 3"
+4×32,GQA 4/2,8192,16,cudnn,math,decode,0.0048828125,0.07039999961853027,
+4×32,GQA 4/2,8192,16,math,math,decode,258.015625,0.8012800216674805,
+4×32,GQA 4/2,8192,16,explicit,math,decode,66.00390625,0.30956798791885376,
+4×32,GQA 4/2,32768,1,auto,math,prefill forward,,,out of memory (cap)
+4×32,GQA 4/2,32768,1,auto,math,prefill forward + backward,,,out of memory (cap)
+4×32,GQA 4/2,32768,1,efficient,math,prefill forward,,,"For dense input, both fused kernels require query, key and value to have the same num_heads. Query.sizes(): [1, 4, 32768"
+4×32,GQA 4/2,32768,1,efficient,math,prefill forward + backward,,,"For dense input, both fused kernels require query, key and value to have the same num_heads. Query.sizes(): [1, 4, 32768"
+4×32,GQA 4/2,32768,1,cudnn,math,prefill forward,8.0009765625,7.8633599281311035,
+4×32,GQA 4/2,32768,1,cudnn,math,prefill forward + backward,81.00146484375,31.202943801879883,
+4×32,GQA 4/2,32768,1,math,math,prefill forward,,,out of memory (cap)
+4×32,GQA 4/2,32768,1,math,math,prefill forward + backward,,,out of memory (cap)
+4×32,GQA 4/2,32768,1,explicit,math,prefill forward,,,out of memory (cap)
+4×32,GQA 4/2,32768,1,explicit,math,prefill forward + backward,,,out of memory (cap)
+4×32,GQA 4/2,32768,16,auto,math,decode,1032.015625,3.6667520999908447,
+4×32,GQA 4/2,32768,16,efficient,math,decode,,,"For dense input, both fused kernels require query, key and value to have the same num_heads. Query.sizes(): [16, 4, 1, 3"
+4×32,GQA 4/2,32768,16,cudnn,math,decode,0.0048828125,0.2726080119609833,
+4×32,GQA 4/2,32768,16,math,math,decode,1032.015625,3.649951934814453,
+4×32,GQA 4/2,32768,16,explicit,math,decode,264.00390625,1.381376028060913,
+16×64,MHA,512,16,auto,efficient_attention,prefill forward,16.0,0.36134400963783264,
+16×64,MHA,512,16,auto,efficient_attention,prefill forward + backward,113.03125,1.866655945777893,
+16×64,MHA,512,16,efficient,efficient_attention,prefill forward,16.0,0.43913599848747253,
+16×64,MHA,512,16,efficient,efficient_attention,prefill forward + backward,113.03125,1.7810560464859009,
+16×64,MHA,512,16,cudnn,efficient_attention,prefill forward,16.0009765625,0.22361600399017334,
+16×64,MHA,512,16,cudnn,efficient_attention,prefill forward + backward,145.00146484375,1.182144045829773,
+16×64,MHA,512,16,math,efficient_attention,prefill forward,705.12548828125,5.315968036651611,
+16×64,MHA,512,16,math,efficient_attention,prefill forward + backward,1152.0,12.634783744812012,
+16×64,MHA,512,16,explicit,efficient_attention,prefill forward,272.0,3.037951946258545,
+16×64,MHA,512,16,explicit,efficient_attention,prefill forward + backward,560.25,6.944159984588623,
+16×64,MHA,512,16,auto,efficient_attention,decode,0.03125,0.09507200121879578,
+16×64,MHA,512,16,efficient,efficient_attention,decode,0.03125,0.0862400010228157,
+16×64,MHA,512,16,cudnn,efficient_attention,decode,0.0322265625,0.04915200173854828,
+16×64,MHA,512,16,math,efficient_attention,decode,96.625,0.3598079979419708,
+16×64,MHA,512,16,explicit,efficient_attention,decode,0.53125,0.06972800195217133,
+16×64,MHA,2048,4,auto,efficient_attention,prefill forward,16.0,1.1161600351333618,
+16×64,MHA,2048,4,auto,efficient_attention,prefill forward + backward,113.03125,5.0899200439453125,
+16×64,MHA,2048,4,efficient,efficient_attention,prefill forward,16.0,1.1409920454025269,
+16×64,MHA,2048,4,efficient,efficient_attention,prefill forward + backward,113.03125,6.4345598220825195,
+16×64,MHA,2048,4,cudnn,efficient_attention,prefill forward,16.0009765625,0.591871976852417,
+16×64,MHA,2048,4,cudnn,efficient_attention,prefill forward + backward,145.00146484375,2.584383964538574,
+16×64,MHA,2048,4,math,efficient_attention,prefill forward,2448.12548828125,20.066816329956055,
+16×64,MHA,2048,4,math,efficient_attention,prefill forward + backward,4224.0,44.84025573730469,
+16×64,MHA,2048,4,explicit,efficient_attention,prefill forward,1040.0,9.935392379760742,
+16×64,MHA,2048,4,explicit,efficient_attention,prefill forward + backward,2100.0,30.192895889282227,
+16×64,MHA,2048,16,auto,efficient_attention,decode,0.03125,0.3627839982509613,
+16×64,MHA,2048,16,efficient,efficient_attention,decode,0.03125,0.3258560001850128,
+16×64,MHA,2048,16,cudnn,efficient_attention,decode,0.0322265625,0.1783680021762848,
+16×64,MHA,2048,16,math,efficient_attention,decode,386.125,1.3517760038375854,
+16×64,MHA,2048,16,explicit,efficient_attention,decode,2.03125,0.20905600488185883,
+16×64,MHA,8192,1,auto,efficient_attention,prefill forward,16.0,4.23529577255249,
+16×64,MHA,8192,1,auto,efficient_attention,prefill forward + backward,113.03125,22.43440055847168,
+16×64,MHA,8192,1,efficient,efficient_attention,prefill forward,16.0,4.345183849334717,
+16×64,MHA,8192,1,efficient,efficient_attention,prefill forward + backward,113.03125,19.037952423095703,
+16×64,MHA,8192,1,cudnn,efficient_attention,prefill forward,16.0009765625,2.0912959575653076,
+16×64,MHA,8192,1,cudnn,efficient_attention,prefill forward + backward,145.00146484375,8.03660774230957,
+16×64,MHA,8192,1,math,efficient_attention,prefill forward,,,out of memory (cap)
+16×64,MHA,8192,1,math,efficient_attention,prefill forward + backward,,,out of memory (cap)
+16×64,MHA,8192,1,explicit,efficient_attention,prefill forward,4160.0,49.91267013549805,
+16×64,MHA,8192,1,explicit,efficient_attention,prefill forward + backward,,,out of memory (cap)
+16×64,MHA,8192,16,auto,efficient_attention,decode,0.03125,1.2823359966278076,
+16×64,MHA,8192,16,efficient,efficient_attention,decode,0.03125,1.27839994430542,
+16×64,MHA,8192,16,cudnn,efficient_attention,decode,0.0322265625,0.6951680183410645,
+16×64,MHA,8192,16,math,efficient_attention,decode,1544.125,5.475647926330566,
+16×64,MHA,8192,16,explicit,efficient_attention,decode,8.03125,0.8899199962615967,
+16×64,MHA,32768,1,auto,efficient_attention,prefill forward,64.0,65.25049591064453,
+16×64,MHA,32768,1,auto,efficient_attention,prefill forward + backward,452.125,295.8120422363281,
+16×64,MHA,32768,1,efficient,efficient_attention,prefill forward,64.0,66.129150390625,
+16×64,MHA,32768,1,efficient,efficient_attention,prefill forward + backward,452.125,296.4386291503906,
+16×64,MHA,32768,1,cudnn,efficient_attention,prefill forward,64.0009765625,31.580448150634766,
+16×64,MHA,32768,1,cudnn,efficient_attention,prefill forward + backward,580.00146484375,120.21087646484375,
+16×64,MHA,32768,1,math,efficient_attention,prefill forward,,,out of memory (cap)
+16×64,MHA,32768,1,math,efficient_attention,prefill forward + backward,,,out of memory (cap)
+16×64,MHA,32768,1,explicit,efficient_attention,prefill forward,,,out of memory (cap)
+16×64,MHA,32768,1,explicit,efficient_attention,prefill forward + backward,,,out of memory (cap)
+16×64,MHA,32768,16,auto,efficient_attention,decode,0.03125,5.803264141082764,
+16×64,MHA,32768,16,efficient,efficient_attention,decode,0.03125,5.117216110229492,
+16×64,MHA,32768,16,cudnn,efficient_attention,decode,0.0322265625,3.1835200786590576,
+16×64,MHA,32768,16,math,efficient_attention,decode,6176.125,21.77836799621582,
+16×64,MHA,32768,16,explicit,efficient_attention,decode,32.03125,5.612415790557861,
+16×64,GQA 16/2,512,16,auto,math,prefill forward,713.12548828125,5.479648113250732,
+16×64,GQA 16/2,512,16,auto,math,prefill forward + backward,1152.0,11.906559944152832,
+16×64,GQA 16/2,512,16,efficient,math,prefill forward,,,"For dense input, both fused kernels require query, key and value to have the same num_heads. Query.sizes(): [16, 16, 512"
+16×64,GQA 16/2,512,16,efficient,math,prefill forward + backward,,,"For dense input, both fused kernels require query, key and value to have the same num_heads. Query.sizes(): [16, 16, 512"
+16×64,GQA 16/2,512,16,cudnn,math,prefill forward,16.0009765625,0.2274560034275055,
+16×64,GQA 16/2,512,16,cudnn,math,prefill forward + backward,149.00146484375,1.1170239448547363,
+16×64,GQA 16/2,512,16,math,math,prefill forward,713.12548828125,5.351935863494873,
+16×64,GQA 16/2,512,16,math,math,prefill forward + backward,1152.0,12.146112442016602,
+16×64,GQA 16/2,512,16,explicit,math,prefill forward,304.0,3.0581119060516357,
+16×64,GQA 16/2,512,16,explicit,math,prefill forward + backward,576.25,7.037343978881836,
+16×64,GQA 16/2,512,16,auto,math,decode,104.625,0.3319360017776489,
+16×64,GQA 16/2,512,16,efficient,math,decode,,,"For dense input, both fused kernels require query, key and value to have the same num_heads. Query.sizes(): [16, 16, 1, "
+16×64,GQA 16/2,512,16,cudnn,math,decode,0.0322265625,0.010304000228643417,
+16×64,GQA 16/2,512,16,math,math,decode,104.625,0.32207998633384705,
+16×64,GQA 16/2,512,16,explicit,math,decode,32.53125,0.13583999872207642,
+16×64,GQA 16/2,2048,4,auto,math,prefill forward,2456.12548828125,20.26652717590332,
+16×64,GQA 16/2,2048,4,auto,math,prefill forward + backward,4224.0,46.93452835083008,
+16×64,GQA 16/2,2048,4,efficient,math,prefill forward,,,"For dense input, both fused kernels require query, key and value to have the same num_heads. Query.sizes(): [4, 16, 2048"
+16×64,GQA 16/2,2048,4,efficient,math,prefill forward + backward,,,"For dense input, both fused kernels require query, key and value to have the same num_heads. Query.sizes(): [4, 16, 2048"
+16×64,GQA 16/2,2048,4,cudnn,math,prefill forward,16.0009765625,0.594111979007721,
+16×64,GQA 16/2,2048,4,cudnn,math,prefill forward + backward,149.00146484375,2.5186879634857178,
+16×64,GQA 16/2,2048,4,math,math,prefill forward,2456.12548828125,20.21526336669922,
+16×64,GQA 16/2,2048,4,math,math,prefill forward + backward,4224.0,42.9532470703125,
+16×64,GQA 16/2,2048,4,explicit,math,prefill forward,1072.0,10.079615592956543,
+16×64,GQA 16/2,2048,4,explicit,math,prefill forward + backward,2116.0,26.04457664489746,
+16×64,GQA 16/2,2048,16,auto,math,decode,418.125,1.3666880130767822,
+16×64,GQA 16/2,2048,16,efficient,math,decode,,,"For dense input, both fused kernels require query, key and value to have the same num_heads. Query.sizes(): [16, 16, 1, "
+16×64,GQA 16/2,2048,16,cudnn,math,decode,0.0322265625,0.02502400055527687,
+16×64,GQA 16/2,2048,16,math,math,decode,418.125,1.2928639650344849,
+16×64,GQA 16/2,2048,16,explicit,math,decode,130.03125,0.5310720205307007,
+16×64,GQA 16/2,8192,1,auto,math,prefill forward,,,out of memory (cap)
+16×64,GQA 16/2,8192,1,auto,math,prefill forward + backward,,,out of memory (cap)
+16×64,GQA 16/2,8192,1,efficient,math,prefill forward,,,"For dense input, both fused kernels require query, key and value to have the same num_heads. Query.sizes(): [1, 16, 8192"
+16×64,GQA 16/2,8192,1,efficient,math,prefill forward + backward,,,"For dense input, both fused kernels require query, key and value to have the same num_heads. Query.sizes(): [1, 16, 8192"
+16×64,GQA 16/2,8192,1,cudnn,math,prefill forward,16.0009765625,2.1096320152282715,
+16×64,GQA 16/2,8192,1,cudnn,math,prefill forward + backward,149.00146484375,7.983615875244141,
+16×64,GQA 16/2,8192,1,math,math,prefill forward,,,out of memory (cap)
+16×64,GQA 16/2,8192,1,math,math,prefill forward + backward,,,out of memory (cap)
+16×64,GQA 16/2,8192,1,explicit,math,prefill forward,4192.0,42.757633209228516,
+16×64,GQA 16/2,8192,1,explicit,math,prefill forward + backward,,,out of memory (cap)
+16×64,GQA 16/2,8192,16,auto,math,decode,1672.125,5.353119850158691,
+16×64,GQA 16/2,8192,16,efficient,math,decode,,,"For dense input, both fused kernels require query, key and value to have the same num_heads. Query.sizes(): [16, 16, 1, "
+16×64,GQA 16/2,8192,16,cudnn,math,decode,0.0322265625,0.08972799777984619,
+16×64,GQA 16/2,8192,16,math,math,decode,1672.125,4.964992046356201,
+16×64,GQA 16/2,8192,16,explicit,math,decode,520.03125,2.2781760692596436,
+16×64,GQA 16/2,32768,1,auto,math,prefill forward,,,out of memory (cap)
+16×64,GQA 16/2,32768,1,auto,math,prefill forward + backward,,,out of memory (cap)
+16×64,GQA 16/2,32768,1,efficient,math,prefill forward,,,"For dense input, both fused kernels require query, key and value to have the same num_heads. Query.sizes(): [1, 16, 3276"
+16×64,GQA 16/2,32768,1,efficient,math,prefill forward + backward,,,"For dense input, both fused kernels require query, key and value to have the same num_heads. Query.sizes(): [1, 16, 3276"
+16×64,GQA 16/2,32768,1,cudnn,math,prefill forward,64.0009765625,31.79635238647461,
+16×64,GQA 16/2,32768,1,cudnn,math,prefill forward + backward,596.00146484375,120.43382263183594,
+16×64,GQA 16/2,32768,1,math,math,prefill forward,,,out of memory (cap)
+16×64,GQA 16/2,32768,1,math,math,prefill forward + backward,,,out of memory (cap)
+16×64,GQA 16/2,32768,1,explicit,math,prefill forward,,,out of memory (cap)
+16×64,GQA 16/2,32768,1,explicit,math,prefill forward + backward,,,out of memory (cap)
+16×64,GQA 16/2,32768,16,auto,math,decode,6688.125,26.82316780090332,
+16×64,GQA 16/2,32768,16,efficient,math,decode,,,"For dense input, both fused kernels require query, key and value to have the same num_heads. Query.sizes(): [16, 16, 1, "
+16×64,GQA 16/2,32768,16,cudnn,math,decode,0.0322265625,0.412447988986969,
+16×64,GQA 16/2,32768,16,math,math,decode,6688.125,22.142047882080078,
+16×64,GQA 16/2,32768,16,explicit,math,decode,2080.03125,9.530719757080078,
