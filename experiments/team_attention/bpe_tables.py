@@ -8,9 +8,11 @@ from collections import defaultdict
 def benchmark_rows(raw, old):
     rows = []
     overlap = json.loads((old / "benchmarks/overlap.json").read_text())["flagged"]
+    expected_questions = json.loads((old/"benchmarks/full-base-run.json").read_text())["questions_sha256"]
     for path in sorted(raw.glob("*-run.json")):
         name = path.name.removesuffix("-run.json")
         info = json.loads(path.read_text())
+        assert info["questions_sha256"] == expected_questions
         mode, scale, *suffix = name.split("-")
         stage = "sft" if "sft" in suffix else "pretrain"
         step = next((int(s[4:]) for s in suffix if s.startswith("step")), 6400)
@@ -21,6 +23,7 @@ def benchmark_rows(raw, old):
             assert hashlib.sha256(source.read_bytes()).hexdigest() == info["prediction_sha256"][source.name]
             sides.append([json.loads(line) for line in source.read_text().splitlines()])
         assert len(sides[0]) == len(sides[1]) == info["n"] == 1252
+        assert len({(row["task"], row["idx"]) for row in sides[0]}) == 1252
         tasks = defaultdict(list)
         for letter, answer in zip(*sides):
             assert all(letter[k] == answer[k] for k in ("task", "idx", "gold"))

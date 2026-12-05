@@ -9,6 +9,8 @@ name="$mode-$scale"
 py="${PYTHON_BIN:-python}"
 weights="runs/overnight-scaling/$name-s723/step-006400.pt"
 test -s "$weights"
+exec 9>"runs/overnight-scaling/$name-s723/score.lock"
+flock -n 9 || exit 75
 mkdir -p runs/overnight-scaling/checks
 status=0
 "$py" overnight/scratch_scaling_eval.py --checkpoint "$weights" || status=1

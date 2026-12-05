@@ -77,6 +77,7 @@ def text_probes():
     for rows in (ranking, prefix):
         for row in rows:
             row.setdefault("eval_context", row["train_context"])
+            row.setdefault("seed", 73)
     save("character-language.csv", language)
     save("line-ranking.csv", ranking)
     save("prefix-replacement.csv", prefix)
@@ -121,6 +122,7 @@ def recall():
 
 def main():
     from bpe_tables import build
+    from overview import overview
 
     shakespeare()
     text_probes()
@@ -128,6 +130,7 @@ def main():
     build(RAW/"bpe", ROOT/"results/scaling", save, records)
     save("product-decode.csv", [json.loads(p.read_text()) for p in sorted((RAW/"product-decode").glob("*.json"))])
     save("performance.csv", [json.loads(p.read_text()) for p in sorted((RAW/"performance").glob("*.json"))])
+    overview(RESULT)
 
 
 if __name__ == "__main__":

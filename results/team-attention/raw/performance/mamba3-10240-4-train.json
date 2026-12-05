@@ -5,8 +5,13 @@
   "phase": "train",
   "warmup": 5,
   "reps": 20,
-  "free_bytes_before": 2511732736,
+  "free_bytes_before": 6092226560,
   "gpu": "NVIDIA RTX A4000",
   "torch": "2.8.0+cu128",
-  "status": "oom"
+  "train_ms": 10890.27099609375,
+  "train_p95_ms": 11363.92099609375,
+  "train_tokens_s": 3761.1552563468817,
+  "parameters": 550688,
+  "peak_bytes": 2810353664,
+  "status": "ok"
 }
